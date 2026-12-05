@@ -28,7 +28,7 @@ node bin/tpnil.mjs epic-assess path/to/case
 node bin/tpnil.mjs epic-review path/to/case reviewer-id /offline/review-key.pem
 ```
 
-The assessment result contains the report and its digest. Retain every attempt in order. For a proposed active decision, copy the approved case into the restricted evidence root under that digest and include the two review command outputs as an array in `approvals.json`. The signer reruns the assessor, checks the exact scope, BRC revision, assessment date and digest, then verifies both approvals. Synthetic, failed, incomplete, mismatched and conflicted assessments are ineligible. Preserve reviewers' custody receipts and the underlying artifact/permission records. Public evidence must satisfy the [intake rules](../../../docs/intake.md); production personal data and private keys stay outside publication.
+The assessment result contains the report and its digest. Retain every attempt in order. For a proposed active decision, copy the approved case into the restricted evidence root under that digest and include the two review command outputs as an array in `approvals.json`. The signer reruns the assessor, checks the exact scope, BRC revision, assessment date and digest, then verifies both approvals. Synthetic, failed, incomplete, mismatched and conflicted assessments are ineligible. Preserve reviewers' custody receipts and the underlying artifact/permission records. Public evidence must satisfy the [intake rules](../../../docs/intake.md). Keep production personal data and private keys out of publication.
 
 ## Authenticated register
 
