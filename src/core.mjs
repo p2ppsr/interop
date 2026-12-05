@@ -75,9 +75,16 @@ export function checkCatalog(catalog) {
 const ENVIRONMENTS = ['ITCVE-1', 'ITCVE-2'];
 export function checkRepository() {
   const index = readJson(path.join(ROOT, 'programs/index.json'));
-  checkSchema(index.schemaVersion === '0.2.0' ? 'program-index-v2' : 'program-index', index);
+  const indexVersions = {
+    '0.1.0': { schema: 'program-index', count: 4 },
+    '0.2.0': { schema: 'program-index-v2', count: 6 },
+    '0.3.0': { schema: 'program-index-v3', count: 7 }
+  };
+  const format = Object.hasOwn(indexVersions, index.schemaVersion) ? indexVersions[index.schemaVersion] : null;
+  if (!format) throw new Error('Unknown program index version');
+  checkSchema(format.schema, index);
   unique(index.programs.map(p => p.id), 'program ID');
-  if (index.programs.length !== (index.schemaVersion === '0.2.0' ? 6 : 4)) throw new Error('Incomplete registered program set');
+  if (index.programs.length !== format.count) throw new Error('Incomplete registered program set');
   const catalogs = index.programs.map(p => readJson(path.join(ROOT, 'programs', p.id, p.version, 'catalog.json')));
   const version = fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim();
   if (version !== RELEASE_VERSION || readJson(path.join(ROOT, 'package.json')).version !== RELEASE_VERSION) throw new Error('Laboratory version mismatch');

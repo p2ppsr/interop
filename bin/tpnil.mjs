@@ -14,6 +14,10 @@ import { archiveReferenceQualification, verifyReferenceQualification } from '../
 import { archiveSynthesisStackQualification, verifySynthesisStackQualification } from '../src/synthesis-stack-qualification.mjs';
 import { paymentMatrix } from '../src/payment-journeys.mjs';
 import { evaluateWalletProfileFiles } from '../src/wallet-profiles.mjs';
+import { requiredEpicCases } from '../src/epic-cases.mjs';
+import { assessEpicEvidence, assessmentDigest, createEpicReview, loadDocument } from '../src/epic-evidence.mjs';
+import { issueEpicRegister } from '../src/epic-publication.mjs';
+import { assessEpicEnvelope, MAX_ENVELOPE, trustFromPublicKey, validateScope } from '../src/epic-register.mjs';
 
 try {
   const [command, ...args] = process.argv.slice(2);
@@ -24,6 +28,29 @@ try {
     result = args.length ? { ...matrix, cells: undefined } : matrix;
   }
   else if (command === 'evaluate-wallet-profiles' && args.length === 3) result = evaluateWalletProfileFiles(...args);
+  else if (command === 'epic-cases' && args.length === 1) {
+    const scope = loadDocument(args[0]);
+    validateScope(scope);
+    result = requiredEpicCases(scope);
+  } else if (command === 'epic-assess' && args.length === 1) {
+    const assessment = assessEpicEvidence(args[0]);
+    result = { digest: assessmentDigest(assessment), assessment };
+  } else if (command === 'epic-review' && args.length === 3) {
+    result = createEpicReview(args[0], args[1], fs.readFileSync(args[2]));
+  } else if (command === 'epic-trust' && args.length === 2 && /^(0|[1-9][0-9]*)$/u.test(args[1])) {
+    result = trustFromPublicKey(fs.readFileSync(args[0]), Number(args[1]));
+  } else if (command === 'epic-verify' && args.length === 3) {
+    const [envelope, anchor, checkpoint] = args;
+    const stat = fs.lstatSync(envelope);
+    if (!stat.isFile() || stat.size > MAX_ENVELOPE) throw new Error('Invalid EPIC envelope file');
+    result = assessEpicEnvelope(fs.readFileSync(envelope), loadDocument(anchor),
+      checkpoint === '-' ? null : loadDocument(checkpoint));
+  } else if (command === 'epic-issue' && args.length === 8) {
+    const [state, policy, anchor, previousAnchor, checkpoint, key, candidate, evidenceRoot] = args;
+    result = issueEpicRegister(state, loadDocument(policy), loadDocument(anchor),
+      previousAnchor === '-' ? null : loadDocument(previousAnchor), checkpoint === '-' ? null : loadDocument(checkpoint),
+      fs.readFileSync(key), loadDocument(candidate), evidenceRoot);
+  }
   else if (command === 'qualify-standards' && args.length === 0) result = qualifyStandardFixtures();
   else if (command === 'review-intake' && args.length === 2) {
     result = await reviewIntakeFile(args[0], args[1]);
@@ -87,7 +114,7 @@ try {
     const actual = hash.digest('hex');
     if (actual !== args[1]) throw new Error('Artifact digest mismatch');
     result = { sha256: actual, size, verified: true };
-  } else throw new Error('Usage: tpnil check | evaluate-wallet-profiles <plan> <record> <evidence-root> | payment-matrix [--summary] | qualify-standards | demo [new-directory] | verify <journal> | replay <journal> | verify-prefix <old> <new> | verify-artifact <file> <sha256> | review-intake <record> <artifact> | run-qualification <plan> <artifact-root> <output> <runner-id> | verify-qualification <output> | archive-native-qualification <plan> <evidence> <output> | verify-native-qualification <output> | run-component-qualification <plan> <source-root> <output> <runner-id> | verify-component-qualification <output> | archive-runtime-qualification <profile> <runtime-manifest> <result> <output> | verify-runtime-qualification <output> | archive-reference-qualification <result> <output> | verify-reference-qualification <output> | archive-synthesis-stack <source> <output> | verify-synthesis-stack <output>');
+  } else throw new Error('Usage: tpnil check | evaluate-wallet-profiles <plan> <record> <evidence-root> | payment-matrix [--summary] | qualify-standards | demo [new-directory] | verify <journal> | replay <journal> | verify-prefix <old> <new> | verify-artifact <file> <sha256> | review-intake <record> <artifact> | run-qualification <plan> <artifact-root> <output> <runner-id> | verify-qualification <output> | archive-native-qualification <plan> <evidence> <output> | verify-native-qualification <output> | run-component-qualification <plan> <source-root> <output> <runner-id> | verify-component-qualification <output> | archive-runtime-qualification <profile> <runtime-manifest> <result> <output> | verify-runtime-qualification <output> | archive-reference-qualification <result> <output> | verify-reference-qualification <output> | archive-synthesis-stack <source> <output> | verify-synthesis-stack <output> | epic-cases <scope> | epic-assess <evidence> | epic-review <evidence> <reviewer-id> <review-key> | epic-trust <public-key> <minimum-epoch> | epic-verify <envelope> <anchor> <checkpoint|-> | epic-issue <state> <policy> <anchor> <previous-anchor|-> <checkpoint|-> <key> <candidate> <evidence-root>');
   process.stdout.write(JSON.stringify(result, null, 2) + '\n');
 } catch (error) {
   process.stderr.write(`TPNIL ERROR: ${error.message}\n`);

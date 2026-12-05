@@ -15,3 +15,5 @@ Canonical encoding **TPNIL-JSON-1** is UTF-8 JSON without trailing whitespace; o
 ISI-4 wallet-run and native-observation records use explicit `tpnil-isi4-*` schema identifiers and the verifier in `src/sut-evidence.mjs`. It checks the claim and program boundary, all eight vector outcomes, the exact evidence file set, sizes and SHA-256 digests. The wallet runner additionally compares the semantic projection across clean repetitions.
 
 The additive `catalog-v2` and `program-index-v2` contracts use schemaVersion `0.2.0` and register ISI-5 and optional ISI-6; original v0.1 contracts remain unchanged and dispatched by version. `wallet-profile-plan` and `wallet-profile-record` bind ISI-6 engineering observations to a frozen catalog/oracle and exact evidence digests. The evaluator cannot issue SUT conformance or certification.
+
+`program-index-v3` adds ISI-7 under schemaVersion `0.3.0`. The [EPIC trust, register and assessment contracts](../programs/ISI-7/0.1.0/README.md) define exact signed byte and evidence semantics beyond structural validation.
