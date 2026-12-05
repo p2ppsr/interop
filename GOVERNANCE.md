@@ -16,7 +16,7 @@ Sponsorship, payment, affiliation and contribution history confer no preference 
 
 A result challenge identifies the artifact, requirement and supporting evidence. Maintainers investigate and record the resolution. Where available, an unconflicted reviewer outside the original decision reviews the dispute. Unresolved disputes remain visible. Corrections reference the original evidence; revised software receives a new artifact identity and evaluation.
 
-Current outputs are experimental. Participation announcements and test results do not imply endorsement or certification. A future certification program requires separately published criteria and independent review before any certification claim is issued.
+Laboratory results are experimental. Participation announcements and test results do not imply endorsement or certification. Certification requires separately published criteria, independent review, and a current authenticated decision under an activated program. [ISI-7](programs/ISI-7/0.1.0/README.md) defines the EPIC program and its publication and review controls. The [implementation record](docs/implementation-status.md) records activation status.
 
 ## Custody and continuity
 

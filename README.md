@@ -2,7 +2,7 @@
 
 **TPNIL** is a BSV Blockchain initiative for impartial interoperability evaluation, without fear or favor. The laboratory brings published requirements, canonical software artifacts, integrated test environments, deterministic results, and durable evidence into a common framework open to equal participation.
 
-**Version 0.6.0 candidate adds optional [ISI-6 UMP/profile semantics](programs/ISI-6/0.1.0/README.md).**
+**Version 0.6.0 candidate includes optional [ISI-6 UMP/profile semantics](programs/ISI-6/0.1.0/README.md) and the proposed [ISI-7 EPIC program](programs/ISI-7/0.1.0/README.md).**
 
 **Retained 0.5.0 public experimental release.** The laboratory executes the causally joined transaction-processing reference stack and an admitted production-wallet BRC-100 lane. The latest two clean Yours Wallet 5.1.0 repetitions on the Go-backed ITCVE-1 2.0.0 profile match: V001–V007 pass and V008 fails, with 180 PASS, 99 FAIL and one BLOCKED predicate each. [Native findings and retained workflow boundaries](docs/native-conformance-results-2026-11-09.md) distinguish environment admission, remaining wallet findings and the separately qualified Rust3 reevaluation: 77 integration and 48 Rust checks pass per repetition on the unchanged native observations. The component-only ITCVE-1 3.0.0 profile independently records 584 PASS and six unchanged Go Message Box FAIL observations across 590 assertions. Four controlled-WAB Metanet Explorer runs completed activation, mined-output funding and UMP publication, then submitted a ToDo token; each stopped at the WebView wallet-response and task-visibility boundary. A BSV Browser source candidate reached an authenticated 28-method BRC-100 context and the ToDo funding boundary. These are experimental results and engineering observations. Certification remains unavailable. [Implementation status](docs/implementation-status.md) records the exact boundary.
 
@@ -18,6 +18,7 @@ The [charter](CHARTER.md) defines the mission and principles. [Governance](GOVER
 | [ISI-4](programs/ISI-4/4.0.0/README.md) | Production BRC-100 wallet and application interoperability | 4.0.0 | Draft |
 | [ISI-5](programs/ISI-5/0.1.0/README.md) | Multicast transaction and object delivery | 0.1.0 | Draft |
 | [ISI-6](programs/ISI-6/0.1.0/README.md) | Optional UMP and profile continuity semantics | 0.1.0 | Draft; observation evaluator |
+| [ISI-7](programs/ISI-7/0.1.0/README.md) | EPIC host interoperability and certification | 0.1.0 | Draft; evidence, review and register tooling |
 
 ISI-1 through ISI-4 select versioned ITCVE-1 profiles. The latest ISI-4 lane uses the [native decision and shutdown profile](itcves/ITCVE-1/2.0.0/README.md), and its [original production-wallet profile](itcves/ITCVE-1/1.0.0/README.md) remains separately reproducible. ISI-1 through ISI-3 retain [version 0.1.0](itcves/ITCVE-1/0.1.0/README.md). ISI-5 selects [ITCVE-2](itcves/ITCVE-2/0.1.0/README.md), which places a multicast delivery fabric between transaction-processing services. ISI-6 is an opt-in compatibility selection with an executable evidence evaluator. Native adapter admission for ISI-6 remains separate. Results are specific to the executed profile and artifact combination.
 
