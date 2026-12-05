@@ -14,7 +14,7 @@ import { ISI, assessEpicEnvelope, makeEpicEnvelope, trustFromPublicKey } from '.
 const vector = loadDocument(path.join(ROOT, 'fixtures/epic/register-vector.json'));
 const time = vector.now;
 const scope = { ...vector.scope };
-const brcRevision = '48756d502dbbf41a9327767dc652623507e7224c';
+const brcRevision = 'ffb467beb43af74a5e2bc2cb81089108853ac35f';
 function keys(epoch) {
   const { privateKey, publicKey } = generateKeyPairSync('ed25519');
   return {

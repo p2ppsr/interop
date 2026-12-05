@@ -1,6 +1,6 @@
 # ISI-7 0.1.0 · EPIC hosts
 
-ISI-7 evaluates the product that handles EPIC on a user's or merchant's behalf, including its runtime, transport, trust, wallet custody, settlement and recovery. The certification unit is a named product, the SHA-256 digest of one exact shipping artifact, role, profile URI/version and mode. A dependency's scope does not extend to its host. This program adopts [BRC-265 §8.1 and §9](https://github.com/bsv-blockchain/BRCs/blob/48756d502dbbf41a9327767dc652623507e7224c/payments/0265.md#L353-L436) as its candidate basis. Scored evaluations freeze the approved BRC revision and the published criteria before execution. See [implementation status](../../../docs/implementation-status.md) for activation prerequisites.
+ISI-7 evaluates the product that handles EPIC on a user's or merchant's behalf, including its runtime, transport, trust, wallet custody, settlement and recovery. The certification unit is a named product, the SHA-256 digest of one exact shipping artifact, role, profile URI/version and mode. A dependency's scope does not extend to its host. This program adopts [BRC-265 §8.1 and §9](https://github.com/bsv-blockchain/BRCs/blob/ffb467beb43af74a5e2bc2cb81089108853ac35f/payments/0265.md#L369-L461) as its candidate basis. Scored evaluations freeze the approved BRC revision and the published criteria before execution. See [implementation status](../../../docs/implementation-status.md) for activation prerequisites.
 
 ## Controlled prototypes
 

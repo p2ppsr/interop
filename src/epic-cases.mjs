@@ -13,10 +13,11 @@ const common = {
     'doubleSpendRejected', 'chainReorganizationReconciled'
   ],
   certification: [
-    'unsafeTextOnly', 'unsafeIsolation', 'unsignedOrUntrustedRegisterRejected', 'wrongBuildRejected', 'wrongRoleRejected',
+    'unsafeTextOnly', 'unsafeBinaryRejected', 'unsafeIsolation', 'unsignedOrUntrustedRegisterRejected', 'wrongBuildRejected', 'wrongRoleRejected',
     'wrongProfileRejected', 'wrongModeRejected', 'expiredGrantRejected', 'withdrawnGrantRejected',
     'suspendedGrantRejected', 'futureGrantRejected', 'epochRollbackRejectedAfterRestart', 'epochEquivocationRejected',
-    'unknownRootRejected', 'unavailableDataRejectsNewAction', 'storedPaymentRecoveryAfterStatusChange'
+    'unknownRootRejected', 'unavailableDataRejectsNewAction', 'clockSkewCannotAuthorizeStaleDecision',
+    'storedPaymentRecoveryAfterStatusChange'
   ]
 };
 const endpoint = {
@@ -27,14 +28,21 @@ const endpoint = {
     'chainConflictPreventsNewCredit', 'reorganizationReconciled', 'processorAcceptsOnlyExactTxid',
     'replicaLossRecovers', 'primaryFailoverRecovers', 'authenticatedRestoreRecovers',
     'staleRestoreFenced', 'durableCreditDeduplicates', 'revisionMonotonic', 'incompleteEvidencePending',
-    'personalEvidencePurged', 'pendingClaimsRetained', 'deduplicationRetained', 'versionedKeyRestore',
-    'merchantReleasePolicyAndAccountingReversal'
+    'personalEvidencePurged', 'pendingClaimsRetained', 'terminalStatusRetainedThirtyDays',
+    'deduplicationRetained', 'versionedKeyRestore'
   ],
   crashRecovery: [
-    'beforeAndAfterDurableClaim', 'beforeAndAfterProcessorAcceptance', 'beforeAndAfterTopicAdmission',
+    'beforeAndAfterDurableClaim', 'noEffectBeforeDurableClaim', 'beforeAndAfterExternalPublication',
+    'beforeAndAfterProcessorAcceptance', 'beforeAndAfterTopicAdmission', 'unrelatedTopicCannotAuthorizeCredit',
     'beforeAndAfterInboxWrite', 'beforeAndAfterWalletInsertion', 'beforeAndAfterAcknowledgment',
     'zeroClientRequestsAfterCrash', 'exactSignedTransactionResumed', 'zeroDuplicateCredits',
-    'restartAfterLostResponseAndExpiry', 'parallelDuplicateSubmissions', 'splitBrainOrPartitionFenced'
+    'restartAfterLostResponseAndExpiry', 'parallelDuplicateSubmissions', 'splitBrainOrPartitionFenced',
+    'clockSkewDoesNotPermitNewPublicationAfterExpiry'
+  ],
+  fulfillment: [
+    'processorAcceptanceBeforeThreshold', 'unavailableEvidenceHoldsOrder', 'independentInclusionAndExactDepth',
+    'repeatedRevisionsDoNotDuplicateRelease', 'reorgBeforeFulfillmentHoldsOrder',
+    'reorgAfterFulfillmentReversesAccounting', 'reacceptancePreservesOneOrderHistory'
   ]
 };
 const addressed = {
@@ -55,7 +63,7 @@ const byProfile = {
   'expiring-pay': {
     reusableCancellation: ['canonicalIssuerKeySpend', 'nonCanonicalOrThirdPartyCancellationRejected'],
     expiry: ['beforeDeadlineAccepted', 'atAndAfterDeadlineNoNewApprovalSignatureOrPublication',
-      'signedBytesRemainValid', 'previouslyPublishedPaymentRecovers']
+      'signedBytesRemainValid', 'previouslyPublishedPaymentRecovers', 'thirdPartyPublicationAfterExpiryReconciles']
   },
   'intrinsic-tip': {
     intrinsic: ['exactOneSatoshiBurnSuffix', 'emptyAndTrueStackSpendsFail', 'spendableSubstituteRejected',
@@ -119,6 +127,10 @@ export function requiredEpicCases({ profile, role, mode }) {
     ...(hasEndpoint && ['issuer', 'payer', 'receiver', 'facilitator', 'taker'].includes(role) ? endpoint : {}),
     ...(['bsv-invoice', '1color-invoice'].includes(name) ? addressed : {}),
     ...byProfile[name],
+    ...(name === 'crowdfund' && mode === 'basic' ? {
+      crowdfundingBasic: ['disjointSetsEachCreateExactPayout', 'onlyEachSetsOwnFundsConsumed',
+        'assemblerRejectsExcessFee', 'additionalInputsCannotChangeCommittedPledge']
+    } : {}),
     ...(Object.hasOwn(settlement, mode) ? { settlement: settlement[mode] } : {}),
     ...(mode === 'disclosure' ? privacy : {}),
     ...(role === 'overlay' ? overlay : {})
