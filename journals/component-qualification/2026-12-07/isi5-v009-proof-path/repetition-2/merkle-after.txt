@@ -1,0 +1,906 @@
+# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+# TYPE go_gc_duration_seconds summary
+go_gc_duration_seconds{quantile="0"} 3.8694e-05
+go_gc_duration_seconds{quantile="0.25"} 3.9124e-05
+go_gc_duration_seconds{quantile="0.5"} 4.6087e-05
+go_gc_duration_seconds{quantile="0.75"} 8.8848e-05
+go_gc_duration_seconds{quantile="1"} 9.2685e-05
+go_gc_duration_seconds_sum 0.000344632
+go_gc_duration_seconds_count 6
+# HELP go_gc_gogc_percent Heap size target percentage configured by the user, otherwise 100. This value is set by the GOGC environment variable, and the runtime/debug.SetGCPercent function. Sourced from /gc/gogc:percent.
+# TYPE go_gc_gogc_percent gauge
+go_gc_gogc_percent 100
+# HELP go_gc_gomemlimit_bytes Go runtime memory limit configured by the user, otherwise math.MaxInt64. This value is set by the GOMEMLIMIT environment variable, and the runtime/debug.SetMemoryLimit function. Sourced from /gc/gomemlimit:bytes.
+# TYPE go_gc_gomemlimit_bytes gauge
+go_gc_gomemlimit_bytes 9.223372036854776e+18
+# HELP go_goroutines Number of goroutines that currently exist.
+# TYPE go_goroutines gauge
+go_goroutines 203
+# HELP go_info Information about the Go environment.
+# TYPE go_info gauge
+go_info{version="go1.27.1"} 1
+# HELP go_memstats_alloc_bytes Number of bytes allocated in heap and currently in use. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_alloc_bytes gauge
+go_memstats_alloc_bytes 1.9575176e+07
+# HELP go_memstats_alloc_bytes_total Total number of bytes allocated in heap until now, even if released already. Equals to /gc/heap/allocs:bytes.
+# TYPE go_memstats_alloc_bytes_total counter
+go_memstats_alloc_bytes_total 3.1447304e+07
+# HELP go_memstats_buck_hash_sys_bytes Number of bytes used by the profiling bucket hash table. Equals to /memory/classes/profiling/buckets:bytes.
+# TYPE go_memstats_buck_hash_sys_bytes gauge
+go_memstats_buck_hash_sys_bytes 1.4609e+06
+# HELP go_memstats_frees_total Total number of heap objects frees. Equals to /gc/heap/frees:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_frees_total counter
+go_memstats_frees_total 120451
+# HELP go_memstats_gc_sys_bytes Number of bytes used for garbage collection system metadata. Equals to /memory/classes/metadata/other:bytes.
+# TYPE go_memstats_gc_sys_bytes gauge
+go_memstats_gc_sys_bytes 3.9872e+06
+# HELP go_memstats_heap_alloc_bytes Number of heap bytes allocated and currently in use, same as go_memstats_alloc_bytes. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_heap_alloc_bytes gauge
+go_memstats_heap_alloc_bytes 1.9575176e+07
+# HELP go_memstats_heap_idle_bytes Number of heap bytes waiting to be used. Equals to /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_idle_bytes gauge
+go_memstats_heap_idle_bytes 7.880704e+06
+# HELP go_memstats_heap_inuse_bytes Number of heap bytes that are in use. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes
+# TYPE go_memstats_heap_inuse_bytes gauge
+go_memstats_heap_inuse_bytes 2.3445504e+07
+# HELP go_memstats_heap_objects Number of currently allocated objects. Equals to /gc/heap/objects:objects.
+# TYPE go_memstats_heap_objects gauge
+go_memstats_heap_objects 98415
+# HELP go_memstats_heap_released_bytes Number of heap bytes released to OS. Equals to /memory/classes/heap/released:bytes.
+# TYPE go_memstats_heap_released_bytes gauge
+go_memstats_heap_released_bytes 7.65952e+06
+# HELP go_memstats_heap_sys_bytes Number of heap bytes obtained from system. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes + /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_sys_bytes gauge
+go_memstats_heap_sys_bytes 3.1326208e+07
+# HELP go_memstats_last_gc_time_seconds Number of seconds since 1970 of last garbage collection.
+# TYPE go_memstats_last_gc_time_seconds gauge
+go_memstats_last_gc_time_seconds 1.7966673472077699e+09
+# HELP go_memstats_mallocs_total Total number of heap objects allocated, both live and gc-ed. Semantically a counter version for go_memstats_heap_objects gauge. Equals to /gc/heap/allocs:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_mallocs_total counter
+go_memstats_mallocs_total 218866
+# HELP go_memstats_mcache_inuse_bytes Number of bytes in use by mcache structures. Equals to /memory/classes/metadata/mcache/inuse:bytes.
+# TYPE go_memstats_mcache_inuse_bytes gauge
+go_memstats_mcache_inuse_bytes 36736
+# HELP go_memstats_mcache_sys_bytes Number of bytes used for mcache structures obtained from system. Equals to /memory/classes/metadata/mcache/inuse:bytes + /memory/classes/metadata/mcache/free:bytes.
+# TYPE go_memstats_mcache_sys_bytes gauge
+go_memstats_mcache_sys_bytes 48216
+# HELP go_memstats_mspan_inuse_bytes Number of bytes in use by mspan structures. Equals to /memory/classes/metadata/mspan/inuse:bytes.
+# TYPE go_memstats_mspan_inuse_bytes gauge
+go_memstats_mspan_inuse_bytes 379040
+# HELP go_memstats_mspan_sys_bytes Number of bytes used for mspan structures obtained from system. Equals to /memory/classes/metadata/mspan/inuse:bytes + /memory/classes/metadata/mspan/free:bytes.
+# TYPE go_memstats_mspan_sys_bytes gauge
+go_memstats_mspan_sys_bytes 391680
+# HELP go_memstats_next_gc_bytes Number of heap bytes when next garbage collection will take place. Equals to /gc/heap/goal:bytes.
+# TYPE go_memstats_next_gc_bytes gauge
+go_memstats_next_gc_bytes 2.7828186e+07
+# HELP go_memstats_other_sys_bytes Number of bytes used for other system allocations. Equals to /memory/classes/other:bytes.
+# TYPE go_memstats_other_sys_bytes gauge
+go_memstats_other_sys_bytes 2.740508e+06
+# HELP go_memstats_stack_inuse_bytes Number of bytes obtained from system for stack allocator in non-CGO environments. Equals to /memory/classes/heap/stacks:bytes.
+# TYPE go_memstats_stack_inuse_bytes gauge
+go_memstats_stack_inuse_bytes 2.228224e+06
+# HELP go_memstats_stack_sys_bytes Number of bytes obtained from system for stack allocator. Equals to /memory/classes/heap/stacks:bytes + /memory/classes/os-stacks:bytes.
+# TYPE go_memstats_stack_sys_bytes gauge
+go_memstats_stack_sys_bytes 2.228224e+06
+# HELP go_memstats_sys_bytes Number of bytes obtained from system. Equals to /memory/classes/total:byte.
+# TYPE go_memstats_sys_bytes gauge
+go_memstats_sys_bytes 4.2182936e+07
+# HELP go_sched_gomaxprocs_threads The current runtime.GOMAXPROCS setting, or the number of operating system threads that can execute user-level Go code simultaneously. Sourced from /sched/gomaxprocs:threads.
+# TYPE go_sched_gomaxprocs_threads gauge
+go_sched_gomaxprocs_threads 16
+# HELP go_threads Number of OS threads created.
+# TYPE go_threads gauge
+go_threads 18
+# HELP merkle_blobstore_swept_bytes_total Bytes reclaimed by the blob-store age sweeper.
+# TYPE merkle_blobstore_swept_bytes_total counter
+merkle_blobstore_swept_bytes_total 0
+# HELP merkle_blobstore_swept_files_total Blob files removed by the blob-store age sweeper (orphaned subtree blobs and zero-byte litter).
+# TYPE merkle_blobstore_swept_files_total counter
+merkle_blobstore_swept_files_total 0
+# HELP merkle_bump_build_duration_seconds Duration of STUMP build operations.
+# TYPE merkle_bump_build_duration_seconds histogram
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="0.0001"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="0.00031471693574246755"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="0.0009904674964312846"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="0.0031171689542936728"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="0.009810258614868565"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="0.03087454530112579"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="0.09716742289612308"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="0.30580233587860334"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="0.962411740906029"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="3.0288727402051907"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="9.532375475512685"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="29.99999999999999"} 1
+merkle_bump_build_duration_seconds_bucket{outcome="success",le="+Inf"} 1
+merkle_bump_build_duration_seconds_sum{outcome="success"} 4.829e-06
+merkle_bump_build_duration_seconds_count{outcome="success"} 1
+# HELP merkle_bump_encode_duration_seconds Duration of STUMP encode operations.
+# TYPE merkle_bump_encode_duration_seconds histogram
+merkle_bump_encode_duration_seconds_bucket{le="0.0001"} 1
+merkle_bump_encode_duration_seconds_bucket{le="0.00031471693574246755"} 1
+merkle_bump_encode_duration_seconds_bucket{le="0.0009904674964312846"} 1
+merkle_bump_encode_duration_seconds_bucket{le="0.0031171689542936728"} 1
+merkle_bump_encode_duration_seconds_bucket{le="0.009810258614868565"} 1
+merkle_bump_encode_duration_seconds_bucket{le="0.03087454530112579"} 1
+merkle_bump_encode_duration_seconds_bucket{le="0.09716742289612308"} 1
+merkle_bump_encode_duration_seconds_bucket{le="0.30580233587860334"} 1
+merkle_bump_encode_duration_seconds_bucket{le="0.962411740906029"} 1
+merkle_bump_encode_duration_seconds_bucket{le="3.0288727402051907"} 1
+merkle_bump_encode_duration_seconds_bucket{le="9.532375475512685"} 1
+merkle_bump_encode_duration_seconds_bucket{le="29.99999999999999"} 1
+merkle_bump_encode_duration_seconds_bucket{le="+Inf"} 1
+merkle_bump_encode_duration_seconds_sum 4.7e-07
+merkle_bump_encode_duration_seconds_count 1
+# HELP merkle_bump_encoded_size_bytes Size of encoded STUMP payloads.
+# TYPE merkle_bump_encoded_size_bytes histogram
+merkle_bump_encoded_size_bytes_bucket{le="64"} 0
+merkle_bump_encoded_size_bytes_bucket{le="198.96400406667766"} 1
+merkle_bump_encoded_size_bytes_bucket{le="618.541795535077"} 1
+merkle_bump_encoded_size_bytes_bucket{le="1922.9305050351743"} 1
+merkle_bump_encoded_size_bytes_bucket{le="5978.0305128712025"} 1
+merkle_bump_encoded_size_bytes_bucket{le="18584.576363650453"} 1
+merkle_bump_encoded_size_bytes_bucket{le="57775.96448741923"} 1
+merkle_bump_encoded_size_bytes_bucket{le="179614.64426923599"} 1
+merkle_bump_encoded_size_bytes_bucket{le="558388.2627002989"} 1
+merkle_bump_encoded_size_bytes_bucket{le="1.73592444641699e+06"} 1
+merkle_bump_encoded_size_bytes_bucket{le="5.396663728380549e+06"} 1
+merkle_bump_encoded_size_bytes_bucket{le="1.677721599999999e+07"} 1
+merkle_bump_encoded_size_bytes_bucket{le="+Inf"} 1
+merkle_bump_encoded_size_bytes_sum 71
+merkle_bump_encoded_size_bytes_count 1
+# HELP merkle_bump_leaves_count Number of leaves in the merkle tree per STUMP build.
+# TYPE merkle_bump_leaves_count histogram
+merkle_bump_leaves_count_bucket{le="1"} 0
+merkle_bump_leaves_count_bucket{le="3.5111917342151315"} 1
+merkle_bump_leaves_count_bucket{le="12.328467394420663"} 1
+merkle_bump_leaves_count_bucket{le="43.287612810830595"} 1
+merkle_bump_leaves_count_bucket{le="151.9911082952934"} 1
+merkle_bump_leaves_count_bucket{le="533.6699231206311"} 1
+merkle_bump_leaves_count_bucket{le="1873.8174228603846"} 1
+merkle_bump_leaves_count_bucket{le="6579.332246575683"} 1
+merkle_bump_leaves_count_bucket{le="23101.297000831608"} 1
+merkle_bump_leaves_count_bucket{le="81113.08307896875"} 1
+merkle_bump_leaves_count_bucket{le="284803.58684358036"} 1
+merkle_bump_leaves_count_bucket{le="1.0000000000000007e+06"} 1
+merkle_bump_leaves_count_bucket{le="+Inf"} 1
+merkle_bump_leaves_count_sum 2
+merkle_bump_leaves_count_count 1
+# HELP merkle_bump_registered_indices_count Number of registered leaf indices included in each STUMP.
+# TYPE merkle_bump_registered_indices_count histogram
+merkle_bump_registered_indices_count_bucket{le="1"} 1
+merkle_bump_registered_indices_count_bucket{le="3.5111917342151315"} 1
+merkle_bump_registered_indices_count_bucket{le="12.328467394420663"} 1
+merkle_bump_registered_indices_count_bucket{le="43.287612810830595"} 1
+merkle_bump_registered_indices_count_bucket{le="151.9911082952934"} 1
+merkle_bump_registered_indices_count_bucket{le="533.6699231206311"} 1
+merkle_bump_registered_indices_count_bucket{le="1873.8174228603846"} 1
+merkle_bump_registered_indices_count_bucket{le="6579.332246575683"} 1
+merkle_bump_registered_indices_count_bucket{le="23101.297000831608"} 1
+merkle_bump_registered_indices_count_bucket{le="81113.08307896875"} 1
+merkle_bump_registered_indices_count_bucket{le="284803.58684358036"} 1
+merkle_bump_registered_indices_count_bucket{le="1.0000000000000007e+06"} 1
+merkle_bump_registered_indices_count_bucket{le="+Inf"} 1
+merkle_bump_registered_indices_count_sum 1
+merkle_bump_registered_indices_count_count 1
+# HELP merkle_bump_tree_height STUMP merkle tree height.
+# TYPE merkle_bump_tree_height histogram
+merkle_bump_tree_height_bucket{le="0"} 0
+merkle_bump_tree_height_bucket{le="1"} 1
+merkle_bump_tree_height_bucket{le="2"} 1
+merkle_bump_tree_height_bucket{le="3"} 1
+merkle_bump_tree_height_bucket{le="4"} 1
+merkle_bump_tree_height_bucket{le="5"} 1
+merkle_bump_tree_height_bucket{le="6"} 1
+merkle_bump_tree_height_bucket{le="7"} 1
+merkle_bump_tree_height_bucket{le="8"} 1
+merkle_bump_tree_height_bucket{le="9"} 1
+merkle_bump_tree_height_bucket{le="10"} 1
+merkle_bump_tree_height_bucket{le="11"} 1
+merkle_bump_tree_height_bucket{le="12"} 1
+merkle_bump_tree_height_bucket{le="13"} 1
+merkle_bump_tree_height_bucket{le="14"} 1
+merkle_bump_tree_height_bucket{le="15"} 1
+merkle_bump_tree_height_bucket{le="16"} 1
+merkle_bump_tree_height_bucket{le="17"} 1
+merkle_bump_tree_height_bucket{le="18"} 1
+merkle_bump_tree_height_bucket{le="19"} 1
+merkle_bump_tree_height_bucket{le="20"} 1
+merkle_bump_tree_height_bucket{le="21"} 1
+merkle_bump_tree_height_bucket{le="22"} 1
+merkle_bump_tree_height_bucket{le="23"} 1
+merkle_bump_tree_height_bucket{le="24"} 1
+merkle_bump_tree_height_bucket{le="25"} 1
+merkle_bump_tree_height_bucket{le="26"} 1
+merkle_bump_tree_height_bucket{le="27"} 1
+merkle_bump_tree_height_bucket{le="28"} 1
+merkle_bump_tree_height_bucket{le="29"} 1
+merkle_bump_tree_height_bucket{le="30"} 1
+merkle_bump_tree_height_bucket{le="31"} 1
+merkle_bump_tree_height_bucket{le="32"} 1
+merkle_bump_tree_height_bucket{le="+Inf"} 1
+merkle_bump_tree_height_sum 1
+merkle_bump_tree_height_count 1
+# HELP merkle_callback_dedup_check_duration_seconds Duration of the dedup Exists check.
+# TYPE merkle_callback_dedup_check_duration_seconds histogram
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="0.0001"} 0
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="0.00031471693574246755"} 0
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="0.0009904674964312846"} 2
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="0.0031171689542936728"} 3
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="0.009810258614868565"} 3
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="0.03087454530112579"} 3
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="0.09716742289612308"} 3
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="0.30580233587860334"} 3
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="0.962411740906029"} 3
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="3.0288727402051907"} 3
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="9.532375475512685"} 3
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="29.99999999999999"} 3
+merkle_callback_dedup_check_duration_seconds_bucket{outcome="miss",le="+Inf"} 3
+merkle_callback_dedup_check_duration_seconds_sum{outcome="miss"} 0.002783387
+merkle_callback_dedup_check_duration_seconds_count{outcome="miss"} 3
+# HELP merkle_callback_dedup_record_duration_seconds Duration of the dedup Record write after a successful delivery.
+# TYPE merkle_callback_dedup_record_duration_seconds histogram
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="0.0001"} 0
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="0.00031471693574246755"} 0
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="0.0009904674964312846"} 0
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="0.0031171689542936728"} 3
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="0.009810258614868565"} 3
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="0.03087454530112579"} 3
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="0.09716742289612308"} 3
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="0.30580233587860334"} 3
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="0.962411740906029"} 3
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="3.0288727402051907"} 3
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="9.532375475512685"} 3
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="29.99999999999999"} 3
+merkle_callback_dedup_record_duration_seconds_bucket{outcome="success",le="+Inf"} 3
+merkle_callback_dedup_record_duration_seconds_sum{outcome="success"} 0.0051979470000000005
+merkle_callback_dedup_record_duration_seconds_count{outcome="success"} 3
+# HELP merkle_callback_delivery_duration_seconds HTTP POST duration for callback deliveries, by callback host and status class.
+# TYPE merkle_callback_delivery_duration_seconds histogram
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="0.005"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="0.01"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="0.025"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="0.05"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="0.1"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="0.25"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="0.5"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="1"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="2.5"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="5"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="10"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="30"} 3
+merkle_callback_delivery_duration_seconds_bucket{callback_host="api-server",status_class="2xx",le="+Inf"} 3
+merkle_callback_delivery_duration_seconds_sum{callback_host="api-server",status_class="2xx"} 0.008017172
+merkle_callback_delivery_duration_seconds_count{callback_host="api-server",status_class="2xx"} 3
+# HELP merkle_callback_messages_total Callback delivery messages classified by outcome.
+# TYPE merkle_callback_messages_total counter
+merkle_callback_messages_total{outcome="dedup_hit"} 0
+merkle_callback_messages_total{outcome="delivered"} 3
+merkle_callback_messages_total{outcome="dlq"} 0
+merkle_callback_messages_total{outcome="retry_scheduled"} 0
+# HELP merkle_callback_payload_size_bytes Size of the JSON body POSTed to a callback URL.
+# TYPE merkle_callback_payload_size_bytes histogram
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="64"} 0
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="198.96400406667766"} 1
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="618.541795535077"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="1922.9305050351743"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="5978.0305128712025"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="18584.576363650453"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="57775.96448741923"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="179614.64426923599"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="558388.2627002989"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="1.73592444641699e+06"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="5.396663728380549e+06"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="1.677721599999999e+07"} 3
+merkle_callback_payload_size_bytes_bucket{callback_host="api-server",le="+Inf"} 3
+merkle_callback_payload_size_bytes_sum{callback_host="api-server"} 827
+merkle_callback_payload_size_bytes_count{callback_host="api-server"} 3
+# HELP merkle_callback_retry_attempt RetryCount observed at the moment a callback delivery succeeded.
+# TYPE merkle_callback_retry_attempt histogram
+merkle_callback_retry_attempt_bucket{le="0"} 3
+merkle_callback_retry_attempt_bucket{le="1"} 3
+merkle_callback_retry_attempt_bucket{le="2"} 3
+merkle_callback_retry_attempt_bucket{le="3"} 3
+merkle_callback_retry_attempt_bucket{le="4"} 3
+merkle_callback_retry_attempt_bucket{le="5"} 3
+merkle_callback_retry_attempt_bucket{le="6"} 3
+merkle_callback_retry_attempt_bucket{le="7"} 3
+merkle_callback_retry_attempt_bucket{le="8"} 3
+merkle_callback_retry_attempt_bucket{le="9"} 3
+merkle_callback_retry_attempt_bucket{le="10"} 3
+merkle_callback_retry_attempt_bucket{le="+Inf"} 3
+merkle_callback_retry_attempt_sum 0
+merkle_callback_retry_attempt_count 3
+# HELP merkle_callback_stump_fetch_duration_seconds Duration of STUMP blob fetches from the claim-check store.
+# TYPE merkle_callback_stump_fetch_duration_seconds histogram
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="0.0001"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="0.00031471693574246755"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="0.0009904674964312846"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="0.0031171689542936728"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="0.009810258614868565"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="0.03087454530112579"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="0.09716742289612308"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="0.30580233587860334"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="0.962411740906029"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="3.0288727402051907"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="9.532375475512685"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="29.99999999999999"} 1
+merkle_callback_stump_fetch_duration_seconds_bucket{outcome="success",le="+Inf"} 1
+merkle_callback_stump_fetch_duration_seconds_sum{outcome="success"} 5.4012e-05
+merkle_callback_stump_fetch_duration_seconds_count{outcome="success"} 1
+# HELP merkle_coinbase_bump_validation_failures_total Coinbase BUMPs withheld from BLOCK_PROCESSED because their folded root did not match the header merkle root.
+# TYPE merkle_coinbase_bump_validation_failures_total counter
+merkle_coinbase_bump_validation_failures_total 0
+# HELP merkle_datahub_peer_healthy Whether a DataHub peer is currently considered healthy (1) or in its unhealthy cooldown (0).
+# TYPE merkle_datahub_peer_healthy gauge
+merkle_datahub_peer_healthy{peer_host="172.17.0.1"} 1
+merkle_datahub_peer_healthy{peer_host="arcade-bridge"} 1
+# HELP merkle_db_batch_size Number of keys per batch database operation.
+# TYPE merkle_db_batch_size histogram
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="1"} 0
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="3.5111917342151315"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="12.328467394420663"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="43.287612810830595"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="151.9911082952934"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="533.6699231206311"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="1873.8174228603846"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="6579.332246575683"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="23101.297000831608"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="81113.08307896875"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="284803.58684358036"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="1.0000000000000007e+06"} 1
+merkle_db_batch_size_bucket{op="batchget",store="registration",le="+Inf"} 1
+merkle_db_batch_size_sum{op="batchget",store="registration"} 2
+merkle_db_batch_size_count{op="batchget",store="registration"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="1"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="3.5111917342151315"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="12.328467394420663"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="43.287612810830595"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="151.9911082952934"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="533.6699231206311"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="1873.8174228603846"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="6579.332246575683"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="23101.297000831608"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="81113.08307896875"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="284803.58684358036"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="1.0000000000000007e+06"} 1
+merkle_db_batch_size_bucket{op="increment",store="seen_counter",le="+Inf"} 1
+merkle_db_batch_size_sum{op="increment",store="seen_counter"} 1
+merkle_db_batch_size_count{op="increment",store="seen_counter"} 1
+# HELP merkle_db_operation_duration_seconds Database operation duration in seconds.
+# TYPE merkle_db_operation_duration_seconds histogram
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="0.0001"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="0.00031471693574246755"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="0.0009904674964312846"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="0.0031171689542936728"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="0.009810258614868565"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="0.03087454530112579"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="0.09716742289612308"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="0.30580233587860334"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="0.962411740906029"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="3.0288727402051907"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="9.532375475512685"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="29.99999999999999"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="callback_url_registry",le="+Inf"} 1
+merkle_db_operation_duration_seconds_sum{backend="sql",op="add",outcome="success",store="callback_url_registry"} 0.001634497
+merkle_db_operation_duration_seconds_count{backend="sql",op="add",outcome="success",store="callback_url_registry"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="0.0001"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="0.00031471693574246755"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="0.0009904674964312846"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="0.0031171689542936728"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="0.009810258614868565"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="0.03087454530112579"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="0.09716742289612308"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="0.30580233587860334"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="0.962411740906029"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="3.0288727402051907"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="9.532375475512685"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="29.99999999999999"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="add",outcome="success",store="registration",le="+Inf"} 1
+merkle_db_operation_duration_seconds_sum{backend="sql",op="add",outcome="success",store="registration"} 0.004698674
+merkle_db_operation_duration_seconds_count{backend="sql",op="add",outcome="success",store="registration"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="0.0001"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="0.00031471693574246755"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="0.0009904674964312846"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="0.0031171689542936728"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="0.009810258614868565"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="0.03087454530112579"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="0.09716742289612308"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="0.30580233587860334"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="0.962411740906029"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="3.0288727402051907"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="9.532375475512685"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="29.99999999999999"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="batchget",outcome="success",store="registration",le="+Inf"} 1
+merkle_db_operation_duration_seconds_sum{backend="sql",op="batchget",outcome="success",store="registration"} 0.000667901
+merkle_db_operation_duration_seconds_count{backend="sql",op="batchget",outcome="success",store="registration"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="0.0001"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="0.00031471693574246755"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="0.0009904674964312846"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="0.0031171689542936728"} 0
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="0.009810258614868565"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="0.03087454530112579"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="0.09716742289612308"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="0.30580233587860334"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="0.962411740906029"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="3.0288727402051907"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="9.532375475512685"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="29.99999999999999"} 1
+merkle_db_operation_duration_seconds_bucket{backend="sql",op="increment",outcome="success",store="seen_counter",le="+Inf"} 1
+merkle_db_operation_duration_seconds_sum{backend="sql",op="increment",outcome="success",store="seen_counter"} 0.004245679
+merkle_db_operation_duration_seconds_count{backend="sql",op="increment",outcome="success",store="seen_counter"} 1
+# HELP merkle_db_operations_total Total database operations.
+# TYPE merkle_db_operations_total counter
+merkle_db_operations_total{backend="sql",op="add",outcome="success",store="callback_url_registry"} 1
+merkle_db_operations_total{backend="sql",op="add",outcome="success",store="registration"} 1
+merkle_db_operations_total{backend="sql",op="batchget",outcome="success",store="registration"} 1
+merkle_db_operations_total{backend="sql",op="increment",outcome="success",store="seen_counter"} 1
+# HELP merkle_db_sql_pool_idle Idle SQL connections.
+# TYPE merkle_db_sql_pool_idle gauge
+merkle_db_sql_pool_idle 2
+# HELP merkle_db_sql_pool_in_use SQL connections currently checked out.
+# TYPE merkle_db_sql_pool_in_use gauge
+merkle_db_sql_pool_in_use 0
+# HELP merkle_db_sql_pool_open Open SQL connections (in use + idle).
+# TYPE merkle_db_sql_pool_open gauge
+merkle_db_sql_pool_open 2
+# HELP merkle_db_sql_pool_wait_count_total Cumulative count of connection waits.
+# TYPE merkle_db_sql_pool_wait_count_total counter
+merkle_db_sql_pool_wait_count_total 0
+# HELP merkle_db_sql_pool_wait_duration_seconds_total Cumulative time spent waiting for a connection, in seconds.
+# TYPE merkle_db_sql_pool_wait_duration_seconds_total counter
+merkle_db_sql_pool_wait_duration_seconds_total 0
+# HELP merkle_http_request_duration_seconds HTTP request duration in seconds.
+# TYPE merkle_http_request_duration_seconds histogram
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="0.005"} 0
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="0.01"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="0.025"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="0.05"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="0.1"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="0.25"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="0.5"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="1"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="2.5"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="5"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="10"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="30"} 1
+merkle_http_request_duration_seconds_bucket{method="POST",route="/watch",status="2xx",le="+Inf"} 1
+merkle_http_request_duration_seconds_sum{method="POST",route="/watch",status="2xx"} 0.006801806
+merkle_http_request_duration_seconds_count{method="POST",route="/watch",status="2xx"} 1
+# HELP merkle_http_request_size_bytes HTTP request body size in bytes.
+# TYPE merkle_http_request_size_bytes histogram
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="64"} 0
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="198.96400406667766"} 0
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="618.541795535077"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="1922.9305050351743"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="5978.0305128712025"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="18584.576363650453"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="57775.96448741923"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="179614.64426923599"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="558388.2627002989"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="1.73592444641699e+06"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="5.396663728380549e+06"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="1.677721599999999e+07"} 1
+merkle_http_request_size_bytes_bucket{method="POST",route="/watch",le="+Inf"} 1
+merkle_http_request_size_bytes_sum{method="POST",route="/watch"} 212
+merkle_http_request_size_bytes_count{method="POST",route="/watch"} 1
+# HELP merkle_http_requests_in_flight HTTP requests currently being served.
+# TYPE merkle_http_requests_in_flight gauge
+merkle_http_requests_in_flight{method="POST",route="in_progress"} 0
+# HELP merkle_http_requests_total Total HTTP requests served by the API server.
+# TYPE merkle_http_requests_total counter
+merkle_http_requests_total{method="POST",route="/watch",status="2xx"} 1
+# HELP merkle_http_response_size_bytes HTTP response body size in bytes.
+# TYPE merkle_http_response_size_bytes histogram
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="64"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="198.96400406667766"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="618.541795535077"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="1922.9305050351743"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="5978.0305128712025"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="18584.576363650453"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="57775.96448741923"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="179614.64426923599"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="558388.2627002989"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="1.73592444641699e+06"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="5.396663728380549e+06"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="1.677721599999999e+07"} 1
+merkle_http_response_size_bytes_bucket{method="POST",route="/watch",le="+Inf"} 1
+merkle_http_response_size_bytes_sum{method="POST",route="/watch"} 51
+merkle_http_response_size_bytes_count{method="POST",route="/watch"} 1
+# HELP merkle_kafka_consume_handle_duration_seconds Duration of consumer message handler by topic and outcome.
+# TYPE merkle_kafka_consume_handle_duration_seconds histogram
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.001"} 32
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.002331041987158314"} 32
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.005433756745894982"} 59
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.012666315122685934"} 61
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.029525712373559224"} 61
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.06882567524352633"} 61
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.16043553878718236"} 61
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.3739819771452884"} 61
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.8717676911661483"} 66
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="2.0321270911563536"} 66
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="4.736973572727351"} 66
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="11.042084290086784"} 66
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="25.739562105933498"} 66
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="60.000000000000064"} 66
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="+Inf"} 66
+merkle_kafka_consume_handle_duration_seconds_sum{outcome="success",topic="block"} 2.6140480490000004
+merkle_kafka_consume_handle_duration_seconds_count{outcome="success",topic="block"} 66
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="0.001"} 0
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="0.002331041987158314"} 0
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="0.005433756745894982"} 2
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="0.012666315122685934"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="0.029525712373559224"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="0.06882567524352633"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="0.16043553878718236"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="0.3739819771452884"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="0.8717676911661483"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="2.0321270911563536"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="4.736973572727351"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="11.042084290086784"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="25.739562105933498"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="60.000000000000064"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="callback",le="+Inf"} 3
+merkle_kafka_consume_handle_duration_seconds_sum{outcome="success",topic="callback"} 0.016474065
+merkle_kafka_consume_handle_duration_seconds_count{outcome="success",topic="callback"} 3
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="0.001"} 0
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="0.002331041987158314"} 0
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="0.005433756745894982"} 0
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="0.012666315122685934"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="0.029525712373559224"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="0.06882567524352633"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="0.16043553878718236"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="0.3739819771452884"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="0.8717676911661483"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="2.0321270911563536"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="4.736973572727351"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="11.042084290086784"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="25.739562105933498"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="60.000000000000064"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree",le="+Inf"} 1
+merkle_kafka_consume_handle_duration_seconds_sum{outcome="success",topic="subtree"} 0.009522636
+merkle_kafka_consume_handle_duration_seconds_count{outcome="success",topic="subtree"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.001"} 0
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.002331041987158314"} 0
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.005433756745894982"} 0
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.012666315122685934"} 0
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.029525712373559224"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.06882567524352633"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.16043553878718236"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.3739819771452884"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.8717676911661483"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="2.0321270911563536"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="4.736973572727351"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="11.042084290086784"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="25.739562105933498"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="60.000000000000064"} 1
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="subtree-work",le="+Inf"} 1
+merkle_kafka_consume_handle_duration_seconds_sum{outcome="success",topic="subtree-work"} 0.01606952
+merkle_kafka_consume_handle_duration_seconds_count{outcome="success",topic="subtree-work"} 1
+# HELP merkle_kafka_in_flight_messages Messages currently being handled per topic + group.
+# TYPE merkle_kafka_in_flight_messages gauge
+merkle_kafka_in_flight_messages{group="merkle-service-block",topic="block"} 0
+merkle_kafka_in_flight_messages{group="merkle-service-callback",topic="callback"} 0
+merkle_kafka_in_flight_messages{group="merkle-service-subtree",topic="subtree"} 0
+merkle_kafka_in_flight_messages{group="merkle-service-subtree-worker",topic="subtree-work"} 0
+# HELP merkle_kafka_message_size_bytes Kafka message payload size by topic and direction.
+# TYPE merkle_kafka_message_size_bytes histogram
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="64"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="198.96400406667766"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="618.541795535077"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="1922.9305050351743"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="5978.0305128712025"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="18584.576363650453"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="57775.96448741923"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="179614.64426923599"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="558388.2627002989"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="1.73592444641699e+06"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="5.396663728380549e+06"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="1.677721599999999e+07"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="+Inf"} 66
+merkle_kafka_message_size_bytes_sum{direction="in",topic="block"} 27315
+merkle_kafka_message_size_bytes_count{direction="in",topic="block"} 66
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="64"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="198.96400406667766"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="618.541795535077"} 2
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="1922.9305050351743"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="5978.0305128712025"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="18584.576363650453"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="57775.96448741923"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="179614.64426923599"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="558388.2627002989"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="1.73592444641699e+06"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="5.396663728380549e+06"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="1.677721599999999e+07"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="callback",le="+Inf"} 3
+merkle_kafka_message_size_bytes_sum{direction="in",topic="callback"} 1436
+merkle_kafka_message_size_bytes_count{direction="in",topic="callback"} 3
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="64"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="198.96400406667766"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="618.541795535077"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="1922.9305050351743"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="5978.0305128712025"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="18584.576363650453"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="57775.96448741923"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="179614.64426923599"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="558388.2627002989"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="1.73592444641699e+06"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="5.396663728380549e+06"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="1.677721599999999e+07"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree",le="+Inf"} 1
+merkle_kafka_message_size_bytes_sum{direction="in",topic="subtree"} 211
+merkle_kafka_message_size_bytes_count{direction="in",topic="subtree"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="64"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="198.96400406667766"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="618.541795535077"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="1922.9305050351743"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="5978.0305128712025"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="18584.576363650453"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="57775.96448741923"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="179614.64426923599"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="558388.2627002989"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="1.73592444641699e+06"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="5.396663728380549e+06"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="1.677721599999999e+07"} 1
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="subtree-work",le="+Inf"} 1
+merkle_kafka_message_size_bytes_sum{direction="in",topic="subtree-work"} 244
+merkle_kafka_message_size_bytes_count{direction="in",topic="subtree-work"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="64"} 0
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="198.96400406667766"} 0
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="618.541795535077"} 2
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="1922.9305050351743"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="5978.0305128712025"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="18584.576363650453"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="57775.96448741923"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="179614.64426923599"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="558388.2627002989"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="1.73592444641699e+06"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="5.396663728380549e+06"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="1.677721599999999e+07"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="callback",le="+Inf"} 3
+merkle_kafka_message_size_bytes_sum{direction="out",topic="callback"} 1436
+merkle_kafka_message_size_bytes_count{direction="out",topic="callback"} 3
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="64"} 0
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="198.96400406667766"} 0
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="618.541795535077"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="1922.9305050351743"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="5978.0305128712025"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="18584.576363650453"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="57775.96448741923"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="179614.64426923599"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="558388.2627002989"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="1.73592444641699e+06"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="5.396663728380549e+06"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="1.677721599999999e+07"} 1
+merkle_kafka_message_size_bytes_bucket{direction="out",topic="subtree-work",le="+Inf"} 1
+merkle_kafka_message_size_bytes_sum{direction="out",topic="subtree-work"} 244
+merkle_kafka_message_size_bytes_count{direction="out",topic="subtree-work"} 1
+# HELP merkle_kafka_messages_consumed_total Messages consumed from Kafka, by topic and consumer group.
+# TYPE merkle_kafka_messages_consumed_total counter
+merkle_kafka_messages_consumed_total{group="merkle-service-block",topic="block"} 66
+merkle_kafka_messages_consumed_total{group="merkle-service-callback",topic="callback"} 3
+merkle_kafka_messages_consumed_total{group="merkle-service-subtree",topic="subtree"} 1
+merkle_kafka_messages_consumed_total{group="merkle-service-subtree-worker",topic="subtree-work"} 1
+# HELP merkle_kafka_messages_produced_total Messages produced to Kafka, by topic and outcome.
+# TYPE merkle_kafka_messages_produced_total counter
+merkle_kafka_messages_produced_total{outcome="success",topic="callback"} 3
+merkle_kafka_messages_produced_total{outcome="success",topic="subtree-work"} 1
+# HELP merkle_kafka_produce_duration_seconds Producer SendMessage duration by topic and outcome.
+# TYPE merkle_kafka_produce_duration_seconds histogram
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="0.0001"} 0
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="0.00031471693574246755"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="0.0009904674964312846"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="0.0031171689542936728"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="0.009810258614868565"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="0.03087454530112579"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="0.09716742289612308"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="0.30580233587860334"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="0.962411740906029"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="3.0288727402051907"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="9.532375475512685"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="29.99999999999999"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="callback",le="+Inf"} 3
+merkle_kafka_produce_duration_seconds_sum{outcome="success",topic="callback"} 0.0050687829999999994
+merkle_kafka_produce_duration_seconds_count{outcome="success",topic="callback"} 3
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.0001"} 0
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.00031471693574246755"} 0
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.0009904674964312846"} 0
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.0031171689542936728"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.009810258614868565"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.03087454530112579"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.09716742289612308"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.30580233587860334"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="0.962411740906029"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="3.0288727402051907"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="9.532375475512685"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="29.99999999999999"} 1
+merkle_kafka_produce_duration_seconds_bucket{outcome="success",topic="subtree-work",le="+Inf"} 1
+merkle_kafka_produce_duration_seconds_sum{outcome="success",topic="subtree-work"} 0.002830185
+merkle_kafka_produce_duration_seconds_count{outcome="success",topic="subtree-work"} 1
+# HELP merkle_kafka_produced_message_size_bytes Size of produced Kafka messages by topic.
+# TYPE merkle_kafka_produced_message_size_bytes histogram
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="64"} 0
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="198.96400406667766"} 0
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="618.541795535077"} 2
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="1922.9305050351743"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="5978.0305128712025"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="18584.576363650453"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="57775.96448741923"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="179614.64426923599"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="558388.2627002989"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="1.73592444641699e+06"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="5.396663728380549e+06"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="1.677721599999999e+07"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="callback",le="+Inf"} 3
+merkle_kafka_produced_message_size_bytes_sum{topic="callback"} 1436
+merkle_kafka_produced_message_size_bytes_count{topic="callback"} 3
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="64"} 0
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="198.96400406667766"} 0
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="618.541795535077"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="1922.9305050351743"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="5978.0305128712025"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="18584.576363650453"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="57775.96448741923"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="179614.64426923599"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="558388.2627002989"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="1.73592444641699e+06"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="5.396663728380549e+06"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="1.677721599999999e+07"} 1
+merkle_kafka_produced_message_size_bytes_bucket{topic="subtree-work",le="+Inf"} 1
+merkle_kafka_produced_message_size_bytes_sum{topic="subtree-work"} 244
+merkle_kafka_produced_message_size_bytes_count{topic="subtree-work"} 1
+# HELP merkle_subtree_attempt_count Retry attempt count at the moment a subtree message was successfully processed.
+# TYPE merkle_subtree_attempt_count histogram
+merkle_subtree_attempt_count_bucket{le="0"} 1
+merkle_subtree_attempt_count_bucket{le="1"} 1
+merkle_subtree_attempt_count_bucket{le="2"} 1
+merkle_subtree_attempt_count_bucket{le="3"} 1
+merkle_subtree_attempt_count_bucket{le="4"} 1
+merkle_subtree_attempt_count_bucket{le="5"} 1
+merkle_subtree_attempt_count_bucket{le="6"} 1
+merkle_subtree_attempt_count_bucket{le="7"} 1
+merkle_subtree_attempt_count_bucket{le="8"} 1
+merkle_subtree_attempt_count_bucket{le="9"} 1
+merkle_subtree_attempt_count_bucket{le="10"} 1
+merkle_subtree_attempt_count_bucket{le="+Inf"} 1
+merkle_subtree_attempt_count_sum 0
+merkle_subtree_attempt_count_count 1
+# HELP merkle_subtree_datahub_fetch_bytes Size of subtree payload fetched from DataHub.
+# TYPE merkle_subtree_datahub_fetch_bytes histogram
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="64"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="198.96400406667766"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="618.541795535077"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="1922.9305050351743"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="5978.0305128712025"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="18584.576363650453"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="57775.96448741923"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="179614.64426923599"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="558388.2627002989"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="1.73592444641699e+06"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="5.396663728380549e+06"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="1.677721599999999e+07"} 1
+merkle_subtree_datahub_fetch_bytes_bucket{peer_host="arcade-bridge",le="+Inf"} 1
+merkle_subtree_datahub_fetch_bytes_sum{peer_host="arcade-bridge"} 64
+merkle_subtree_datahub_fetch_bytes_count{peer_host="arcade-bridge"} 1
+# HELP merkle_subtree_datahub_fetch_duration_seconds Duration of DataHub subtree fetch operations.
+# TYPE merkle_subtree_datahub_fetch_duration_seconds histogram
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="0.001"} 0
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="0.002331041987158314"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="0.005433756745894982"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="0.012666315122685934"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="0.029525712373559224"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="0.06882567524352633"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="0.16043553878718236"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="0.3739819771452884"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="0.8717676911661483"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="2.0321270911563536"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="4.736973572727351"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="11.042084290086784"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="25.739562105933498"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="60.000000000000064"} 1
+merkle_subtree_datahub_fetch_duration_seconds_bucket{outcome="success",peer_host="arcade-bridge",le="+Inf"} 1
+merkle_subtree_datahub_fetch_duration_seconds_sum{outcome="success",peer_host="arcade-bridge"} 0.001293613
+merkle_subtree_datahub_fetch_duration_seconds_count{outcome="success",peer_host="arcade-bridge"} 1
+# HELP merkle_subtree_emit_seen_callbacks_duration_seconds Duration of SEEN callback encode+publish per (callback_host, kind).
+# TYPE merkle_subtree_emit_seen_callbacks_duration_seconds histogram
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="0.0001"} 0
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="0.00031471693574246755"} 0
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="0.0009904674964312846"} 0
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="0.0031171689542936728"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="0.009810258614868565"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="0.03087454530112579"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="0.09716742289612308"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="0.30580233587860334"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="0.962411740906029"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="3.0288727402051907"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="9.532375475512685"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="29.99999999999999"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_bucket{callback_host="api-server",kind="seen_on_network",le="+Inf"} 1
+merkle_subtree_emit_seen_callbacks_duration_seconds_sum{callback_host="api-server",kind="seen_on_network"} 0.00282183
+merkle_subtree_emit_seen_callbacks_duration_seconds_count{callback_host="api-server",kind="seen_on_network"} 1
+# HELP merkle_subtree_messages_total Subtree messages handled by the subtree-fetcher, classified by outcome.
+# TYPE merkle_subtree_messages_total counter
+merkle_subtree_messages_total{outcome="processed"} 1
+# HELP merkle_subtree_processing_duration_seconds End-to-end handleMessage duration for the subtree-fetcher.
+# TYPE merkle_subtree_processing_duration_seconds histogram
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="0.001"} 0
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="0.002331041987158314"} 0
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="0.005433756745894982"} 0
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="0.012666315122685934"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="0.029525712373559224"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="0.06882567524352633"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="0.16043553878718236"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="0.3739819771452884"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="0.8717676911661483"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="2.0321270911563536"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="4.736973572727351"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="11.042084290086784"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="25.739562105933498"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="60.000000000000064"} 1
+merkle_subtree_processing_duration_seconds_bucket{outcome="processed",le="+Inf"} 1
+merkle_subtree_processing_duration_seconds_sum{outcome="processed"} 0.009515151
+merkle_subtree_processing_duration_seconds_count{outcome="processed"} 1
+# HELP merkle_subtree_registered_txid_count Number of registered txids matched per subtree.
+# TYPE merkle_subtree_registered_txid_count histogram
+merkle_subtree_registered_txid_count_bucket{le="1"} 2
+merkle_subtree_registered_txid_count_bucket{le="3.5111917342151315"} 2
+merkle_subtree_registered_txid_count_bucket{le="12.328467394420663"} 2
+merkle_subtree_registered_txid_count_bucket{le="43.287612810830595"} 2
+merkle_subtree_registered_txid_count_bucket{le="151.9911082952934"} 2
+merkle_subtree_registered_txid_count_bucket{le="533.6699231206311"} 2
+merkle_subtree_registered_txid_count_bucket{le="1873.8174228603846"} 2
+merkle_subtree_registered_txid_count_bucket{le="6579.332246575683"} 2
+merkle_subtree_registered_txid_count_bucket{le="23101.297000831608"} 2
+merkle_subtree_registered_txid_count_bucket{le="81113.08307896875"} 2
+merkle_subtree_registered_txid_count_bucket{le="284803.58684358036"} 2
+merkle_subtree_registered_txid_count_bucket{le="1.0000000000000007e+06"} 2
+merkle_subtree_registered_txid_count_bucket{le="+Inf"} 2
+merkle_subtree_registered_txid_count_sum 1
+merkle_subtree_registered_txid_count_count 2
+# HELP merkle_subtree_txid_count Number of txids parsed per subtree.
+# TYPE merkle_subtree_txid_count histogram
+merkle_subtree_txid_count_bucket{le="1"} 0
+merkle_subtree_txid_count_bucket{le="3.5111917342151315"} 1
+merkle_subtree_txid_count_bucket{le="12.328467394420663"} 1
+merkle_subtree_txid_count_bucket{le="43.287612810830595"} 1
+merkle_subtree_txid_count_bucket{le="151.9911082952934"} 1
+merkle_subtree_txid_count_bucket{le="533.6699231206311"} 1
+merkle_subtree_txid_count_bucket{le="1873.8174228603846"} 1
+merkle_subtree_txid_count_bucket{le="6579.332246575683"} 1
+merkle_subtree_txid_count_bucket{le="23101.297000831608"} 1
+merkle_subtree_txid_count_bucket{le="81113.08307896875"} 1
+merkle_subtree_txid_count_bucket{le="284803.58684358036"} 1
+merkle_subtree_txid_count_bucket{le="1.0000000000000007e+06"} 1
+merkle_subtree_txid_count_bucket{le="+Inf"} 1
+merkle_subtree_txid_count_sum 2
+merkle_subtree_txid_count_count 1
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 1.02
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 524287
+# HELP process_network_receive_bytes_total Number of bytes received by the process over the network.
+# TYPE process_network_receive_bytes_total counter
+process_network_receive_bytes_total 369793
+# HELP process_network_transmit_bytes_total Number of bytes sent by the process over the network.
+# TYPE process_network_transmit_bytes_total counter
+process_network_transmit_bytes_total 304176
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 43
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.17850112e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79666733193e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.448173568e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes 1.8446744073709552e+19
+# HELP promhttp_metric_handler_errors_total Total number of internal errors encountered by the promhttp metric handler.
+# TYPE promhttp_metric_handler_errors_total counter
+promhttp_metric_handler_errors_total{cause="encoding"} 0
+promhttp_metric_handler_errors_total{cause="gathering"} 0

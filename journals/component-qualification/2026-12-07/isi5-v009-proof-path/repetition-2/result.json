@@ -1,0 +1,70 @@
+{
+  "assertion": "ISI-5-V009 processor objects and proof through the fabric, with ISI-5-V008 mined bytes",
+  "assertions": {
+    "v008MinedBytes": "PASS",
+    "v009FabricOnly": "PASS",
+    "v009ObjectsFromFabric": "PASS",
+    "v009ProofRoot": "PASS"
+  },
+  "block": "4a382f039e00e0f5f3df05e7e443c48d62b857f3914d07e4ca3f659fd912d2c8",
+  "captureSha256": "1c7181e5c13fb0f376181ef02ed05f69580e67a1f640c7602b14cccf369d495d",
+  "claim": "INFRASTRUCTURE_QUALIFICATION_ONLY",
+  "controls": {
+    "directProcessorFetch": "FAIL",
+    "missingObservation": "BLOCKED",
+    "oneByteChangedObject": "FAIL",
+    "oneByteChangedProof": "FAIL",
+    "oneByteChangedTransaction": "FAIL"
+  },
+  "fetched": [
+    {
+      "bytes": 64,
+      "processorStatus": 200,
+      "sha256": "81393409da37fbee8ba37ac51ada5ae9e4d18cc4c4c46d913519c03b460a492c",
+      "status": 200,
+      "uri": "/api/v1/subtree/57f65f915385116e2645f868fa85c6ebd80616434e5599e29bf81ee69b285e65"
+    },
+    {
+      "bytes": 299,
+      "processorStatus": 200,
+      "sha256": "70dadc0c151bf1bd8798f584a68f1fbd4c2c2c3cf35588e8e0caa3d83f182f07",
+      "status": 200,
+      "uri": "/api/v1/block/4a382f039e00e0f5f3df05e7e443c48d62b857f3914d07e4ca3f659fd912d2c8"
+    },
+    {
+      "bytes": 14,
+      "processorStatus": 200,
+      "sha256": "cea48f3dd0aa02fc618dd64e38948cfacd617ad3d4df9f2b5ff2573b241dc0b5",
+      "status": 404,
+      "uri": "/api/v1/block/26f0b1d70f90e4c6c73b1a37d6e5aa434d9d2fa01d63159e544f17ffff9f6301"
+    },
+    {
+      "bytes": 14,
+      "processorStatus": 200,
+      "sha256": "cea48f3dd0aa02fc618dd64e38948cfacd617ad3d4df9f2b5ff2573b241dc0b5",
+      "status": 404,
+      "uri": "/api/v1/block/7bfbaa82d17bd464ac07614d53b4ad0a3c15504ef197b4e1f43f6ad117efdd23"
+    },
+    {
+      "bytes": 14,
+      "processorStatus": 200,
+      "sha256": "cea48f3dd0aa02fc618dd64e38948cfacd617ad3d4df9f2b5ff2573b241dc0b5",
+      "status": 404,
+      "uri": "/api/v1/block/43823bcb259ff0ddd71223ad9a4a3ce1595b9747e1f665a1b9adbfd8b91d1c3e"
+    }
+  ],
+  "fixtureBytes": 232,
+  "fixtureSha256": "1a634ebdf91d3599f57e3ac681e27062702f9fb8146bda11aa293f2198696640",
+  "outcome": "PASS",
+  "planSha256": "2b3654edf541f3952f2cf78cd7def530bf0ddb8562d1866abfc308bb2cbf2ee1",
+  "proofBridgeConnectionsJoinedMidway": 0,
+  "requestsElsewhere": {
+    "forMinedObjects": [],
+    "peers": [
+      "172.17.0.1:8090",
+      "172.20.0.11:8080"
+    ],
+    "requests": 332
+  },
+  "subtree": "57f65f915385116e2645f868fa85c6ebd80616434e5599e29bf81ee69b285e65"
+}
