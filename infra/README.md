@@ -121,7 +121,7 @@ The 1.1.0 engineering CLI does not issue this qualification by itself.
 ## ITCVE-2 component qualifications
 
 These plans qualify the `harness` configuration of
-[ITCVE-2](../itcves/ITCVE-2/0.1.0/README.md) for
+[ITCVE-2](../itcves/ITCVE-2/0.2.0/README.md) for
 [ISI-5](../programs/ISI-5/0.1.0/README.md). Results are
 `INFRASTRUCTURE_QUALIFICATION_ONLY`; they are not throughput measurements.
 
@@ -129,11 +129,12 @@ These plans qualify the `harness` configuration of
 
 Each `multicast-fabric-*` plan runs the `harness-qualify run` command of
 [`lightwebinc/multicast-test`](https://github.com/lightwebinc/multicast-test)
-at commit `8e553bf81e55484dfb10431ae1e7da63f061dd3c`. The command verifies the
+at commit `b2c69f6147b88f5e61432da02601391cd4aa898b`. The command verifies the
 closure in
-[`tpnil/components.lock.json`](https://github.com/lightwebinc/multicast-test/blob/8e553bf81e55484dfb10431ae1e7da63f061dd3c/tpnil/components.lock.json),
+[`tpnil/components.lock.json`](https://github.com/lightwebinc/multicast-test/blob/b2c69f6147b88f5e61432da02601391cd4aa898b/tpnil/components.lock.json),
 compiles every image from the pinned sources, and runs the selected scenarios.
-The distroless base of each compiled image resolves by its tag at build time. A
+The lock pins the distroless base of each compiled image by digest, and each
+plan requires the line that reports it verified. A
 plan requires one `--- PASS:` line per scenario, so a skipped scenario fails the
 plan.
 
@@ -156,7 +157,7 @@ Prepare once, then run and verify any plan:
 
 ```sh
 git clone https://github.com/lightwebinc/multicast-test.git ws/multicast-test
-git -C ws/multicast-test checkout 8e553bf81e55484dfb10431ae1e7da63f061dd3c
+git -C ws/multicast-test checkout b2c69f6147b88f5e61432da02601391cd4aa898b
 (cd ws/multicast-test && go run ./tpnil/cmd/harness-qualify prepare)
 node bin/tpnil.mjs run-component-qualification \
   infra/plans/multicast-fabric-tx-frames.json ws/multicast-test \
@@ -164,7 +165,7 @@ node bin/tpnil.mjs run-component-qualification \
 node bin/tpnil.mjs verify-component-qualification out/multicast-fabric-tx-frames
 ```
 
-Requirements: Linux/amd64, Docker, Go 1.27.3 and passwordless `sudo`, because
+Requirements: Linux/amd64, Docker, Go 1.27.4 and passwordless `sudo`, because
 the scenarios create network namespaces.
 
 ### Frame conformance vectors
@@ -206,36 +207,36 @@ node bin/tpnil.mjs run-component-qualification \
 ### Joined plans
 
 The `joined` configuration of ITCVE-2 runs from
-[`tpnil/joined`](https://github.com/lightwebinc/multicast-test/tree/4b150b526236b5ad2ad7e80e1c3efdb9ea67683b/tpnil/joined) in `lightwebinc/multicast-test` at commit
-`4b150b526236b5ad2ad7e80e1c3efdb9ea67683b`. Its fixtures come from the run's own regtest chain, so `qualify.sh`
+[`tpnil/joined`](https://github.com/lightwebinc/multicast-test/tree/43bbdefea275f154e37d0322324d0dc7d7a9218d/tpnil/joined) in `lightwebinc/multicast-test` at commit
+`43bbdefea275f154e37d0322324d0dc7d7a9218d`. Its fixtures come from the run's own regtest chain, so `qualify.sh`
 writes the plans for each run, names the fixtures as digest-bound inputs, runs
 them with this repository's runner and verifies every bundle offline. Each
 journal retains its plan.
 
 | Plan | ISI-5 | Source | What it requires |
 | --- | --- | --- | --- |
-| `ISI5-JOINED-PORTABLE-ARCADE-TERANODE-MERKLE` | V008, V009, ready condition | arcade-bridge | Broadcaster's only datahub is the facade; a transaction reaches Teranode through the fabric and is mined; a capture of the transaction lane on the fabric network holds exactly the fixture's Extended Format bytes; the subtree and block the proof bridge serves Merkle Service, which it holds only from its lanes, equal the processor's bytes; the block's objects reach Merkle Service through the fabric only; Broadcaster's proof matches the block header |
+| `ISI5-JOINED-PORTABLE-ARCADE-TERANODE-MERKLE` | V008, V009, ready condition | arcade-bridge | Broadcaster's only datahub is the facade and its watchdog is recorded as off; a transaction reaches Teranode through the fabric and is mined; a capture of the transaction lane on the fabric network holds exactly the fixture's Extended Format bytes; the subtree and block the proof bridge serves Merkle Service, which it holds only from its lanes, equal the processor's bytes; the block's objects reach Merkle Service through the fabric only; Broadcaster's proof matches the block header |
 | `ISI5-JOINED-PORTABLE-V010-REPAIR-UNDER-LOSS` | V010 | multicast-test | After a lossless warmup, under a declared loss on IPv6 UDP into the delivery edge and through a lossless trailer, every gap is detected and repaired or reported, each transaction crosses its lane once, and the submission and proof paths complete |
 | `ISI5-JOINED-PORTABLE-V011-OVERLAY-DELIVERY` | V011 | overlay-bridge | An object submitted to one host is delivered over the BEEF object plane and admitted by the other; both hosts answer the same lookup; a repeat creates no second admission |
 | `ISI5-JOINED-PORTABLE-STANDING-RESTORE` | Restore condition | arcade-bridge | Broadcaster's discovery and Merkle Service's own libp2p source return |
 
 ```sh
 git clone https://github.com/lightwebinc/multicast-test.git ws/multicast-test
-git -C ws/multicast-test checkout 4b150b526236b5ad2ad7e80e1c3efdb9ea67683b
+git -C ws/multicast-test checkout 43bbdefea275f154e37d0322324d0dc7d7a9218d
 cd ws/multicast-test
 tpnil/joined/processor/up.sh "$WORK"
 tpnil/joined/broadcaster/up.sh standing "$WORK"
 tpnil/joined/fabric/up.sh "$WORK"
 tpnil/joined/overlay/up.sh "$WORK"
 RUNNER_ID=independent-operator \
-MULTICAST_TEST_COMMIT=4b150b526236b5ad2ad7e80e1c3efdb9ea67683b \
+MULTICAST_TEST_COMMIT=43bbdefea275f154e37d0322324d0dc7d7a9218d \
 OVERLAY_BRIDGE_COMMIT=56c030a707251ef5f5cae8fd83e63274f49bb932 \
   tpnil/joined/qualify.sh "$WORK"
 ```
 
-Requirements: Linux/amd64, Docker with Compose, `tcpdump`, about 12 GB of free
+Requirements: Linux/amd64, Docker Engine 28.1 or later with Compose, `tcpdump`, about 12 GB of free
 memory, passwordless `sudo` (V010 applies its loss with `tc`, and the joined
-path captures the transaction lane with `tcpdump`), Node.js 24 and Go 1.27.3.
+path captures the transaction lane with `tcpdump`), Node.js 24 and Go 1.27.4.
 
 ### Independent V008 transaction-lane observation
 
