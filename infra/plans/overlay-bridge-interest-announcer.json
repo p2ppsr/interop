@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "OVERLAY-BRIDGE-INTEREST-ANNOUNCER",
+  "claim": "INFRASTRUCTURE_QUALIFICATION_ONLY",
+  "source": {
+    "repository": "https://github.com/lightwebinc/overlay-bridge.git",
+    "commit": "e2c9cd208c6d75204d4f59a3bc72d1628eb60a18"
+  },
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOFLAGS": "-mod=readonly",
+    "GOWORK": "off"
+  },
+  "command": [
+    "go",
+    "test",
+    "-race",
+    "-count=1",
+    "-v",
+    "-run",
+    "^(TestAnnouncerOffByDefault|TestAnnouncerRejectsBadFlags|TestAnnouncerReportsWhatIsNotDelivered|TestAnnouncerSurvivesItsSocket|TestAnnouncerSaysWhenTheEdgeStopsAnswering|TestAnnouncerStandbyIsQuiet|TestAnnouncerEdgeMovedIsQuiet|TestEdgeWatch|TestAnnouncerNamesItsLane|TestAnnouncerDeliverToWarnings|TestFollowerFollowsTheEngine|TestFollowerKeepsWhatAnEngineLastListed|TestFollowerTakesEachTopicFromItsRoute|TestFollowerStaticPrimary|TestFollowerPrimeWaitsForTheEngine|TestFollowerRefusesAnAnswerThatIsNotAList|TestAnnouncerFollowsTopicChanges|TestFollowerA404AfterAListIsAFailure|TestFollowerRefusesBrokenLists|TestFollowerStopIsQuiet|TestFollowerPrimeKeepsItsWait)$",
+    "./cmd/overlay-bridge/"
+  ],
+  "timeoutSeconds": 900,
+  "requiredOutput": [
+    "--- PASS: TestAnnouncerOffByDefault",
+    "--- PASS: TestAnnouncerRejectsBadFlags",
+    "--- PASS: TestAnnouncerReportsWhatIsNotDelivered",
+    "--- PASS: TestAnnouncerSurvivesItsSocket",
+    "--- PASS: TestAnnouncerSaysWhenTheEdgeStopsAnswering",
+    "--- PASS: TestAnnouncerStandbyIsQuiet",
+    "--- PASS: TestAnnouncerEdgeMovedIsQuiet",
+    "--- PASS: TestEdgeWatch",
+    "--- PASS: TestAnnouncerNamesItsLane",
+    "--- PASS: TestAnnouncerDeliverToWarnings",
+    "--- PASS: TestFollowerFollowsTheEngine",
+    "--- PASS: TestFollowerKeepsWhatAnEngineLastListed",
+    "--- PASS: TestFollowerTakesEachTopicFromItsRoute",
+    "--- PASS: TestFollowerStaticPrimary",
+    "--- PASS: TestFollowerPrimeWaitsForTheEngine",
+    "--- PASS: TestFollowerRefusesAnAnswerThatIsNotAList",
+    "--- PASS: TestAnnouncerFollowsTopicChanges",
+    "--- PASS: TestFollowerA404AfterAListIsAFailure",
+    "--- PASS: TestFollowerRefusesBrokenLists",
+    "--- PASS: TestFollowerStopIsQuiet",
+    "--- PASS: TestFollowerPrimeKeepsItsWait",
+    "ok  \tgithub.com/lightwebinc/overlay-bridge/cmd/overlay-bridge\t"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "INTEREST-RELAY",
+  "claim": "INFRASTRUCTURE_QUALIFICATION_ONLY",
+  "source": {
+    "repository": "https://github.com/lightwebinc/interest-relay.git",
+    "commit": "08c012e89c88a1125369a67d3b6201930de674f7"
+  },
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOFLAGS": "-mod=readonly",
+    "GOWORK": "off"
+  },
+  "command": [
+    "go",
+    "test",
+    "-race",
+    "-count=1",
+    "-v",
+    "./relay/",
+    "./distributor/",
+    "./publish/"
+  ],
+  "timeoutSeconds": 900,
+  "requiredOutput": [
+    "--- PASS: TestDistributor",
+    "--- PASS: TestChain",
+    "--- PASS: TestScopeReachesTheHost",
+    "--- PASS: TestTerminusRestart",
+    "--- PASS: TestRelayRestartDropsNothing",
+    "--- PASS: TestRelayRestartWithoutHold",
+    "--- PASS: TestWhoMayAnnounce",
+    "--- PASS: TestRingDoesNotKeepATopicAlive",
+    "--- PASS: TestNewRejects",
+    "--- PASS: TestDownstreamNote",
+    "--- PASS: TestFanOut",
+    "--- PASS: TestUnroutedAndMalformed",
+    "--- PASS: TestSlowHostIsShed",
+    "--- PASS: TestHostReconnects",
+    "--- PASS: TestNoHostOutlivesServe",
+    "--- PASS: TestRecordLargerThanTheQueue",
+    "--- PASS: TestWriteRecordPaced",
+    "--- PASS: TestStopDoesNotWaitForADial",
+    "--- PASS: TestAcceptErrorIsWaitedOut",
+    "--- PASS: TestOnlyUnicastRecords",
+    "--- PASS: TestRoutedByDeliverableNames",
+    "--- PASS: TestCopySkipsThePublisher",
+    "--- PASS: TestPublishGoesUpAndToSiblings",
+    "--- PASS: TestCopiedOnDeliverableNames",
+    "--- PASS: TestBoundsApplied",
+    "--- PASS: TestNotCopiedWhenNotSentUp",
+    "--- PASS: TestRefusedStreams",
+    "--- PASS: TestUpTunnelFromTheConsumersAddress",
+    "--- PASS: TestNewRequires",
+    "--- PASS: TestServeListenerEndsWhenTheListenerCloses",
+    "--- PASS: TestSourcesAreNotStartedOver",
+    "ok  \tgithub.com/lightwebinc/interest-relay/relay\t",
+    "ok  \tgithub.com/lightwebinc/interest-relay/distributor\t",
+    "ok  \tgithub.com/lightwebinc/interest-relay/publish\t"
+  ]
+}
