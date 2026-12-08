@@ -1,0 +1,1056 @@
+{
+  "id": "overlays.brc24-lookup-boundary-v1",
+  "name": "BRC-24 lookup boundary: the question a node accepts and the answer it returns",
+  "brc": [
+    "BRC-24"
+  ],
+  "standard": "BRC-24",
+  "version": "0.1.0",
+  "status": "PROPOSED",
+  "contributor": "Lightweb Inc.",
+  "license": "Apache-2.0",
+  "standardSource": {
+    "repository": "https://github.com/bsv-blockchain/BRCs",
+    "commit": "99ee33ea5980313a5c2b01a02a1e42569d981fd6",
+    "path": "overlays/0024.md"
+  },
+  "implementations": [
+    {
+      "id": "go-overlay-services",
+      "role": "server",
+      "repository": "https://github.com/bsv-blockchain/go-overlay-services",
+      "version": "v1.3.10",
+      "commit": "9767795af0fae69820e635e0f1f9bbdacc3c7d98"
+    },
+    {
+      "id": "overlay-express",
+      "role": "server",
+      "package": "@bsv/overlay-express",
+      "versions": [
+        "2.8.0",
+        "2.9.1"
+      ],
+      "repository": "https://github.com/bsv-blockchain/ts-stack",
+      "path": "packages/overlays/overlay-express"
+    },
+    {
+      "id": "go-sdk-facilitator",
+      "role": "client",
+      "repository": "https://github.com/bsv-blockchain/go-sdk",
+      "version": "v1.7.8",
+      "path": "overlay/lookup/facilitator.go"
+    }
+  ],
+  "evidence": "Runtime observations, except where a vector says source. tests/tpnil/brc24 in lightwebinc/overlay-bridge sends every vector through go-overlay-services' HTTP routes, under both route registration functions, in front of an engine that records the question it is asked and answers what the vector states, and points go-sdk's facilitator at the running server. tests/tpnil/overlay-express does the same through the POST /lookup route of the released @bsv/overlay-express package.",
+  "setup": "Start the server under test with its BRC-24 POST /lookup route in front of a stand-in engine. The engine records the question it is asked and returns the vector's engineAnswer (the fixed answer of brc24.response.output-list when a vector states none), or refuses with the vector's engineError. Each vector sends its body as the request body with Content-Type application/json and any headers it lists. No chain, storage or lookup service is involved; only brc24.response.octet-stream carries a real transaction.",
+  "teardown": "Stop the server. The stand-in engine keeps no state beyond the run.",
+  "vectors": [
+    {
+      "id": "brc24.request.service-and-query",
+      "classification": "standard",
+      "clause": "Specification, API Endpoint and Parameters: the node accepts a JSON request body of the form { service, query } (overlays/0024.md); Specification, Overlay Network Node Processing Steps, step 2: pass the query object to the selected lookup service",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":{\"topic\":\"tm_example\",\"search\":\"example_search_criteria\"}}"
+      },
+      "expected": {
+        "engineAsked": {
+          "service": "ls_example",
+          "query": {
+            "topic": "tm_example",
+            "search": "example_search_criteria"
+          }
+        }
+      },
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {
+                "topic": "tm_example",
+                "search": "example_search_criteria"
+              }
+            },
+            "meetsExpected": true
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L53-L64",
+          "evidence": "runtime",
+          "note": "the query reaches the engine re-encoded from a map, so its member order is not the request's"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {
+                "topic": "tm_example",
+                "search": "example_search_criteria"
+              }
+            },
+            "meetsExpected": true
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Servers implementing BRC-24 POST /lookup. A result other than the expected one deviates from BRC-24.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.request.empty-query-object",
+      "classification": "standard",
+      "clause": "Specification, API Endpoint and Parameters: the node accepts a JSON request body of the form { service, query } (overlays/0024.md); Specification, Overlay Network Node Processing Steps, step 2: pass the query object to the selected lookup service",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":{}}"
+      },
+      "expected": {
+        "engineAsked": {
+          "service": "ls_example",
+          "query": {}
+        }
+      },
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "meetsExpected": true
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L53-L64",
+          "evidence": "runtime"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "meetsExpected": true
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Servers implementing BRC-24 POST /lookup. A result other than the expected one deviates from BRC-24.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.request.missing-service",
+      "classification": "standard",
+      "clause": "Specification, API Endpoint and Parameters: the node accepts a JSON request body of the form { service, query } (overlays/0024.md); Specification, Overlay Network Node Processing Steps, step 1: check that the requested service is supported; if not, return an error",
+      "input": {
+        "body": "{\"query\":{}}"
+      },
+      "expected": {
+        "rejected": true
+      },
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "rejected": true,
+            "httpStatus": {
+              "RegisterRoutes": 500,
+              "RegisterRoutesWithErrorHandler": 400
+            },
+            "meetsExpected": true
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L44-L52",
+          "evidence": "runtime",
+          "note": "the server's incorrect-input error; RegisterRoutes keeps Fiber's default error handler and answers 500"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "rejected": true,
+            "httpStatus": 400,
+            "meetsExpected": true
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Servers implementing BRC-24 POST /lookup. A result other than the expected one deviates from BRC-24. Step 1 speaks of a service the node does not support; a question that names none names no supported one.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.request.legacy-provider-field",
+      "classification": "open-interpretation",
+      "clause": "Specification, Status Note: current behavior uses service instead of provider; the older provider framing SHOULD be treated as deprecated unless required for legacy compatibility",
+      "input": {
+        "body": "{\"provider\":\"ls_example\",\"query\":{}}"
+      },
+      "expected": null,
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "rejected": true,
+            "httpStatus": {
+              "RegisterRoutes": 500,
+              "RegisterRoutesWithErrorHandler": 400
+            }
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L44-L52",
+          "evidence": "runtime",
+          "note": "the request names no service"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "rejected": true,
+            "httpStatus": 400
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Recorded, not scored: BRC-24 does not state the required behavior. The text deprecates the provider member and allows it for legacy compatibility; neither server reads it.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.request.missing-query",
+      "classification": "open-interpretation",
+      "clause": "Specification, API Endpoint and Parameters: the node accepts a JSON request body of the form { service, query } (overlays/0024.md)",
+      "input": {
+        "body": "{\"service\":\"ls_example\"}"
+      },
+      "expected": null,
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "rejected": true,
+            "httpStatus": {
+              "RegisterRoutes": 500,
+              "RegisterRoutesWithErrorHandler": 400
+            }
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L44-L52",
+          "evidence": "runtime"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "rejected": true,
+            "httpStatus": 400
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Recorded, not scored: BRC-24 does not state the required behavior. The body form shows a query member; neither server passes a question without one to the engine.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.request.query-null",
+      "classification": "open-interpretation",
+      "clause": "Specification, API Endpoint and Parameters: the node accepts a JSON request body of the form { service, query } (overlays/0024.md); Specification, Overlay Network Node Processing Steps, step 2: pass the query object to the selected lookup service",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":null}"
+      },
+      "expected": null,
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "rejected": true,
+            "httpStatus": {
+              "RegisterRoutes": 500,
+              "RegisterRoutesWithErrorHandler": 400
+            }
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L44-L52",
+          "evidence": "runtime",
+          "note": "a null query is treated as a missing one"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": null
+            }
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime",
+          "note": "null reaches the engine"
+        }
+      ],
+      "applicability": "Recorded, not scored: BRC-24 does not state the required behavior. The text calls the query an object and does not say what a node does with another JSON value.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.request.query-string",
+      "classification": "open-interpretation",
+      "clause": "Specification, API Endpoint and Parameters: the node accepts a JSON request body of the form { service, query } (overlays/0024.md); Specification, Overlay Network Node Processing Steps, step 2: pass the query object to the selected lookup service",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":\"find\"}"
+      },
+      "expected": null,
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "rejected": true,
+            "httpStatus": {
+              "RegisterRoutes": 500,
+              "RegisterRoutesWithErrorHandler": 500
+            }
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47",
+          "evidence": "runtime",
+          "note": "the body does not decode into the route's request type; both registrations answer 500"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": "find"
+            }
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime",
+          "note": "any JSON value reaches the engine"
+        }
+      ],
+      "applicability": "Recorded, not scored: BRC-24 does not state the required behavior. The text calls the query an object and does not say what a node does with another JSON value.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.request.query-array",
+      "classification": "open-interpretation",
+      "clause": "Specification, API Endpoint and Parameters: the node accepts a JSON request body of the form { service, query } (overlays/0024.md); Specification, Overlay Network Node Processing Steps, step 2: pass the query object to the selected lookup service",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":[1]}"
+      },
+      "expected": null,
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "rejected": true,
+            "httpStatus": {
+              "RegisterRoutes": 500,
+              "RegisterRoutesWithErrorHandler": 500
+            }
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47",
+          "evidence": "runtime"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": [
+                1
+              ]
+            }
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Recorded, not scored: BRC-24 does not state the required behavior. The text calls the query an object and does not say what a node does with another JSON value.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.request.not-json",
+      "classification": "open-interpretation",
+      "clause": "Specification, API Endpoint and Parameters: the node accepts a JSON request body of the form { service, query } (overlays/0024.md)",
+      "input": {
+        "body": "service=ls_example"
+      },
+      "expected": null,
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "rejected": true,
+            "httpStatus": {
+              "RegisterRoutes": 500,
+              "RegisterRoutesWithErrorHandler": 500
+            }
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47",
+          "evidence": "runtime",
+          "note": "the body does not decode into the route's request type"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "rejected": true,
+            "httpStatus": 400
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Recorded, not scored: BRC-24 does not state the required behavior. The text says the node accepts a JSON body and does not say what it does with another.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.request.unsupported-service",
+      "classification": "standard",
+      "clause": "Specification, Overlay Network Node Processing Steps, step 1: check that the requested service is supported; if not, return an error",
+      "input": {
+        "body": "{\"service\":\"ls_missing\",\"query\":{}}",
+        "engineError": "no lookup service named ls_missing"
+      },
+      "expected": {
+        "rejected": true
+      },
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "rejected": true,
+            "httpStatus": {
+              "RegisterRoutes": 500,
+              "RegisterRoutesWithErrorHandler": 500
+            },
+            "engineAsked": {
+              "service": "ls_missing",
+              "query": {}
+            },
+            "meetsExpected": true
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L53-L64",
+          "evidence": "runtime",
+          "note": "the engine refuses the service and the route answers with a provider failure"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "rejected": true,
+            "httpStatus": 400,
+            "engineAsked": {
+              "service": "ls_missing",
+              "query": {}
+            },
+            "meetsExpected": true
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Servers implementing BRC-24 POST /lookup. A result other than the expected one deviates from BRC-24. The stand-in engine refuses the service, as an engine without it does.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.response.output-list",
+      "classification": "standard",
+      "clause": "Specification, Overlay Network Node Processing Steps, steps 3 and 4: the node returns a Lookup Answer of type output-list whose outputs carry beef, outputIndex and optional context bytes",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":{}}",
+        "engineAnswer": {
+          "type": "output-list",
+          "outputs": [
+            {
+              "beef": [
+                1,
+                2,
+                3
+              ],
+              "outputIndex": 0
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bodyContains": {
+          "type": "output-list",
+          "outputs": [
+            {
+              "beef": [
+                1,
+                2,
+                3
+              ],
+              "outputIndex": 0
+            }
+          ]
+        }
+      },
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "contentType": "application/json",
+            "body": {
+              "outputs": [
+                {
+                  "beef": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "outputIndex": 0
+                }
+              ],
+              "result": "",
+              "type": "output-list"
+            },
+            "meetsExpected": true
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L82-L108; pkg/server/internal/ports/lookup_question_handler.go#L67-L85",
+          "evidence": "runtime",
+          "note": "the answer also carries a result member, an empty string here"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "contentType": "application/json",
+            "body": {
+              "type": "output-list",
+              "outputs": [
+                {
+                  "beef": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "outputIndex": 0
+                }
+              ]
+            },
+            "meetsExpected": true
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Servers implementing BRC-24 POST /lookup. A result other than the expected one deviates from BRC-24.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.response.context",
+      "classification": "standard",
+      "clause": "Specification, Overlay Network Node Processing Steps, steps 3 and 4: the node returns a Lookup Answer of type output-list whose outputs carry beef, outputIndex and optional context bytes",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":{}}",
+        "engineAnswer": {
+          "type": "output-list",
+          "outputs": [
+            {
+              "beef": [
+                1,
+                2,
+                3
+              ],
+              "outputIndex": 0,
+              "context": [
+                9,
+                8,
+                7
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bodyContains": {
+          "type": "output-list",
+          "outputs": [
+            {
+              "beef": [
+                1,
+                2,
+                3
+              ],
+              "outputIndex": 0,
+              "context": [
+                9,
+                8,
+                7
+              ]
+            }
+          ]
+        }
+      },
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "notExpressible": "the answer type a lookup service returns (go-sdk lookup.OutputListItem: beef, outputIndex) and the route's response type have no context member"
+          },
+          "source": "go-sdk overlay/lookup/types.go#L19-L22; pkg/server/internal/ports/openapi/openapi_non_admin_response_types.gen.go#L61-L65",
+          "evidence": "source",
+          "note": "a lookup service on this server cannot return context bytes"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "contentType": "application/json",
+            "body": {
+              "type": "output-list",
+              "outputs": [
+                {
+                  "beef": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "outputIndex": 0,
+                  "context": [
+                    9,
+                    8,
+                    7
+                  ]
+                }
+              ]
+            },
+            "meetsExpected": true
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Servers implementing BRC-24 POST /lookup whose lookup services produce context. Context is optional in an answer; a node that cannot carry it does not deviate until a service needs it.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.response.empty-output-list",
+      "classification": "open-interpretation",
+      "clause": "Specification, Overlay Network Node Processing Steps, steps 3 and 4: the node returns a Lookup Answer of type output-list whose outputs carry beef, outputIndex and optional context bytes",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":{}}",
+        "engineAnswer": {
+          "type": "output-list",
+          "outputs": []
+        }
+      },
+      "expected": null,
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "contentType": "application/json",
+            "body": {
+              "outputs": null,
+              "result": "",
+              "type": "output-list"
+            }
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L82-L108; pkg/server/internal/ports/lookup_question_handler.go#L67-L85",
+          "evidence": "runtime",
+          "note": "outputs is JSON null, not an empty list"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "contentType": "application/json",
+            "body": {
+              "type": "output-list",
+              "outputs": []
+            }
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime"
+        }
+      ],
+      "applicability": "Recorded, not scored: BRC-24 does not state the required behavior. The text calls the answer a list of outputs and does not show an answer with none; a client must be ready for both forms.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.response.octet-stream",
+      "classification": "open-interpretation",
+      "clause": "Specification, Overlay Network Node Processing Steps, step 5: the node MAY instead return application/octet-stream",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":{}}",
+        "headers": {
+          "X-Aggregation": "yes"
+        },
+        "engineAnswer": {
+          "type": "output-list",
+          "outputs": [
+            {
+              "beefHex": "01010101879e597c59ff5cf88b132a7388ceb8d183a6060935708e63f1f703d88bcc39b20200beef01fd18010b020200c088958f6117d04bc12912afb09ea3a2aa4cbd176b2f79ea7c651885a62e900403029c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d21170100003228fd7ad8f9129d3d9adf31099626f219f14f452e0d510fb5adb4e10d4988d70101000408710461ca8dbf860219884df52282fdcd1bc5301a1e57793223b7bfd5a1180101000e11f4f8008315b426008c58565313aed83de401c417dfb718fc2cb40e04df1f01010067d76f7f8fa73f364654fabc39b56de469e2263f4977e3052a8c0bc30177d4b101010067282e22764407d5acea6f0299f4ae0b7d1c1ff250a53151bedcf806f600b6870101006fe8b6ba5dab27241f2f995156358aca2882334ad7d11446e8129bda1cd02580010100ef121c22c33a43f36664c1a230b461c08c9b0717b30c44469fd965890d8c89360101005bd9096082a72474be4876f3bab3fd63487f4fee91e5531ad4e58dfde95f29f2010100ffca2e6a0121bdd7a4006f48d4f2578285ec642cb57b1e629d6373c521f0edec01010002551fc84a587734784281f553bb144c267f40436f2d5fa8cb94a6e7ed236127020100000000000147a788de233e26ee4cd4448866ed4f9100220e4a7aff9c96b6996a4b10af1c5c000000006b483045022100ff9413f11918506bcea29be1a5926cef1f372125a942b29d7391e0470d60339d022078d98e0be6da34eb25783250d32afc8a7849f2c08b99dd6c6888b4b1cf6aeb764121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff01460c0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac000000000000000000019c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d2117000000006b483045022100d60a0397ef92f0a266cfdb6e8e6578ec02aee747070bfd535741c014a7224b6b0220388e5b5bc9a9df813bd7c6121d2f9522af3762ef6dbd9817aba008ece1ac2d6c4121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff014c0b0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac00000000",
+              "outputIndex": 0,
+              "context": [
+                9,
+                8,
+                7
+              ]
+            }
+          ]
+        },
+        "fixture": {
+          "txid": "b239cc8bd803f7f1638e70350906a683d1b8ce88732a138bf85cff597c599e87",
+          "encoding": "Atomic BEEF of a regtest transaction"
+        }
+      },
+      "expected": null,
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "contentType": "application/json",
+            "bodyOutputs": [
+              {
+                "beefHex": "01010101879e597c59ff5cf88b132a7388ceb8d183a6060935708e63f1f703d88bcc39b20200beef01fd18010b020200c088958f6117d04bc12912afb09ea3a2aa4cbd176b2f79ea7c651885a62e900403029c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d21170100003228fd7ad8f9129d3d9adf31099626f219f14f452e0d510fb5adb4e10d4988d70101000408710461ca8dbf860219884df52282fdcd1bc5301a1e57793223b7bfd5a1180101000e11f4f8008315b426008c58565313aed83de401c417dfb718fc2cb40e04df1f01010067d76f7f8fa73f364654fabc39b56de469e2263f4977e3052a8c0bc30177d4b101010067282e22764407d5acea6f0299f4ae0b7d1c1ff250a53151bedcf806f600b6870101006fe8b6ba5dab27241f2f995156358aca2882334ad7d11446e8129bda1cd02580010100ef121c22c33a43f36664c1a230b461c08c9b0717b30c44469fd965890d8c89360101005bd9096082a72474be4876f3bab3fd63487f4fee91e5531ad4e58dfde95f29f2010100ffca2e6a0121bdd7a4006f48d4f2578285ec642cb57b1e629d6373c521f0edec01010002551fc84a587734784281f553bb144c267f40436f2d5fa8cb94a6e7ed236127020100000000000147a788de233e26ee4cd4448866ed4f9100220e4a7aff9c96b6996a4b10af1c5c000000006b483045022100ff9413f11918506bcea29be1a5926cef1f372125a942b29d7391e0470d60339d022078d98e0be6da34eb25783250d32afc8a7849f2c08b99dd6c6888b4b1cf6aeb764121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff01460c0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac000000000000000000019c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d2117000000006b483045022100d60a0397ef92f0a266cfdb6e8e6578ec02aee747070bfd535741c014a7224b6b0220388e5b5bc9a9df813bd7c6121d2f9522af3762ef6dbd9817aba008ece1ac2d6c4121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff014c0b0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac00000000",
+                "outputIndex": 0
+              }
+            ]
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L82-L108; pkg/server/internal/ports/lookup_question_handler.go#L67-L85",
+          "evidence": "runtime",
+          "note": "the header is not read; the answer is the JSON form, which step 5 permits, with the BEEF the service returned and no context"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "contentType": "application/octet-stream",
+            "layout": [
+              "count: varint",
+              "txid: 32 bytes, as displayed",
+              "outputIndex: varint",
+              "context length: varint",
+              "context bytes",
+              "one BEEF for every output"
+            ],
+            "prefixHex": "01b239cc8bd803f7f1638e70350906a683d1b8ce88732a138bf85cff597c599e870003090807",
+            "beef": {
+              "magicHex": "0200beef",
+              "containsFixtureTransaction": true,
+              "equalsServiceBytes": false
+            },
+            "bodyHex": "01b239cc8bd803f7f1638e70350906a683d1b8ce88732a138bf85cff597c599e8700030908070200beef01fd18010b020200c088958f6117d04bc12912afb09ea3a2aa4cbd176b2f79ea7c651885a62e900403029c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d21170100003228fd7ad8f9129d3d9adf31099626f219f14f452e0d510fb5adb4e10d4988d70101000408710461ca8dbf860219884df52282fdcd1bc5301a1e57793223b7bfd5a1180101000e11f4f8008315b426008c58565313aed83de401c417dfb718fc2cb40e04df1f01010067d76f7f8fa73f364654fabc39b56de469e2263f4977e3052a8c0bc30177d4b101010067282e22764407d5acea6f0299f4ae0b7d1c1ff250a53151bedcf806f600b6870101006fe8b6ba5dab27241f2f995156358aca2882334ad7d11446e8129bda1cd02580010100ef121c22c33a43f36664c1a230b461c08c9b0717b30c44469fd965890d8c89360101005bd9096082a72474be4876f3bab3fd63487f4fee91e5531ad4e58dfde95f29f2010100ffca2e6a0121bdd7a4006f48d4f2578285ec642cb57b1e629d6373c521f0edec01010002551fc84a587734784281f553bb144c267f40436f2d5fa8cb94a6e7ed236127020100000000000147a788de233e26ee4cd4448866ed4f9100220e4a7aff9c96b6996a4b10af1c5c000000006b483045022100ff9413f11918506bcea29be1a5926cef1f372125a942b29d7391e0470d60339d022078d98e0be6da34eb25783250d32afc8a7849f2c08b99dd6c6888b4b1cf6aeb764121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff01460c0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac000000000000000000019c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d2117000000006b483045022100d60a0397ef92f0a266cfdb6e8e6578ec02aee747070bfd535741c014a7224b6b0220388e5b5bc9a9df813bd7c6121d2f9522af3762ef6dbd9817aba008ece1ac2d6c4121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff014c0b0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac00000000"
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime",
+          "note": "the BEEF that follows is the outputs' transactions merged and serialized again, not the bytes the service returned"
+        },
+        {
+          "implementation": "go-sdk-facilitator",
+          "result": {
+            "sends": {
+              "X-Aggregation": "yes"
+            },
+            "decoded": {
+              "go-overlay-services": {
+                "type": "output-list",
+                "outputs": [
+                  {
+                    "beefHex": "01010101879e597c59ff5cf88b132a7388ceb8d183a6060935708e63f1f703d88bcc39b20200beef01fd18010b020200c088958f6117d04bc12912afb09ea3a2aa4cbd176b2f79ea7c651885a62e900403029c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d21170100003228fd7ad8f9129d3d9adf31099626f219f14f452e0d510fb5adb4e10d4988d70101000408710461ca8dbf860219884df52282fdcd1bc5301a1e57793223b7bfd5a1180101000e11f4f8008315b426008c58565313aed83de401c417dfb718fc2cb40e04df1f01010067d76f7f8fa73f364654fabc39b56de469e2263f4977e3052a8c0bc30177d4b101010067282e22764407d5acea6f0299f4ae0b7d1c1ff250a53151bedcf806f600b6870101006fe8b6ba5dab27241f2f995156358aca2882334ad7d11446e8129bda1cd02580010100ef121c22c33a43f36664c1a230b461c08c9b0717b30c44469fd965890d8c89360101005bd9096082a72474be4876f3bab3fd63487f4fee91e5531ad4e58dfde95f29f2010100ffca2e6a0121bdd7a4006f48d4f2578285ec642cb57b1e629d6373c521f0edec01010002551fc84a587734784281f553bb144c267f40436f2d5fa8cb94a6e7ed236127020100000000000147a788de233e26ee4cd4448866ed4f9100220e4a7aff9c96b6996a4b10af1c5c000000006b483045022100ff9413f11918506bcea29be1a5926cef1f372125a942b29d7391e0470d60339d022078d98e0be6da34eb25783250d32afc8a7849f2c08b99dd6c6888b4b1cf6aeb764121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff01460c0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac000000000000000000019c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d2117000000006b483045022100d60a0397ef92f0a266cfdb6e8e6578ec02aee747070bfd535741c014a7224b6b0220388e5b5bc9a9df813bd7c6121d2f9522af3762ef6dbd9817aba008ece1ac2d6c4121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff014c0b0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac00000000",
+                    "outputIndex": 0
+                  }
+                ]
+              },
+              "overlay-express": {
+                "type": "output-list",
+                "outputs": [
+                  {
+                    "beefHex": "0100beef01fd18010b020200c088958f6117d04bc12912afb09ea3a2aa4cbd176b2f79ea7c651885a62e900403029c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d21170100003228fd7ad8f9129d3d9adf31099626f219f14f452e0d510fb5adb4e10d4988d70101000408710461ca8dbf860219884df52282fdcd1bc5301a1e57793223b7bfd5a1180101000e11f4f8008315b426008c58565313aed83de401c417dfb718fc2cb40e04df1f01010067d76f7f8fa73f364654fabc39b56de469e2263f4977e3052a8c0bc30177d4b101010067282e22764407d5acea6f0299f4ae0b7d1c1ff250a53151bedcf806f600b6870101006fe8b6ba5dab27241f2f995156358aca2882334ad7d11446e8129bda1cd02580010100ef121c22c33a43f36664c1a230b461c08c9b0717b30c44469fd965890d8c89360101005bd9096082a72474be4876f3bab3fd63487f4fee91e5531ad4e58dfde95f29f2010100ffca2e6a0121bdd7a4006f48d4f2578285ec642cb57b1e629d6373c521f0edec01010002551fc84a587734784281f553bb144c267f40436f2d5fa8cb94a6e7ed23612702000000000147a788de233e26ee4cd4448866ed4f9100220e4a7aff9c96b6996a4b10af1c5c000000006b483045022100ff9413f11918506bcea29be1a5926cef1f372125a942b29d7391e0470d60339d022078d98e0be6da34eb25783250d32afc8a7849f2c08b99dd6c6888b4b1cf6aeb764121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff01460c0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac00000000010000000000019c432171caf62305e49251bac9a09eed9031e81bfef840d9b69ef6e44c1d2117000000006b483045022100d60a0397ef92f0a266cfdb6e8e6578ec02aee747070bfd535741c014a7224b6b0220388e5b5bc9a9df813bd7c6121d2f9522af3762ef6dbd9817aba008ece1ac2d6c4121025dcdb2e9d00527ee788e5e594ec53c2c0f71f75e2d1193037d6bb0fec3bb64dbffffffff014c0b0300000000001976a91494a8f29496b3671e6ef95ed7cbaba52b7655e17688ac0000000000",
+                    "outputIndex": 0
+                  }
+                ]
+              }
+            }
+          },
+          "source": "overlay/lookup/facilitator.go#L29-L163",
+          "evidence": "runtime",
+          "note": "the client asks every server for the octet-stream form and reads an answer in that form; it matches the content type exactly and its answer type has no context member, so the context bytes are not returned"
+        }
+      ],
+      "applicability": "Recorded, not scored: BRC-24 does not state the required behavior. Step 5 allows the octet-stream form and lists its fields, but names no way for a client to ask for it and no integer encodings or txid byte order.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.response.freeform",
+      "classification": "extension",
+      "clause": "Specification, Status Note: output-list is the current answer type",
+      "input": {
+        "body": "{\"service\":\"ls_example\",\"query\":{}}",
+        "engineAnswer": {
+          "type": "freeform",
+          "result": {
+            "k": "v"
+          }
+        }
+      },
+      "expected": null,
+      "observations": [
+        {
+          "implementation": "go-overlay-services",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "contentType": "application/json",
+            "body": {
+              "outputs": null,
+              "result": "{\"k\":\"v\"}",
+              "type": "freeform"
+            }
+          },
+          "source": "pkg/server/internal/ports/lookup_question_handler.go#L28-L47; pkg/server/internal/app/lookup_question_service.go#L82-L108; pkg/server/internal/ports/lookup_question_handler.go#L67-L85",
+          "evidence": "runtime",
+          "note": "result is the service's value encoded as a JSON string"
+        },
+        {
+          "implementation": "overlay-express",
+          "result": {
+            "httpStatus": 200,
+            "engineAsked": {
+              "service": "ls_example",
+              "query": {}
+            },
+            "contentType": "application/json",
+            "body": {
+              "type": "freeform",
+              "result": {
+                "k": "v"
+              }
+            }
+          },
+          "source": "packages/overlays/overlay-express/src/OverlayExpress.ts, POST /lookup",
+          "evidence": "runtime",
+          "note": "result is the service's value"
+        }
+      ],
+      "applicability": "Recorded so a substitution matrix does not mistake it for a requirement: BRC-24 at this commit defines no freeform answer.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    },
+    {
+      "id": "brc24.response.client-decoding",
+      "classification": "standard",
+      "clause": "Specification, Overlay Network Node Processing Steps, steps 3 and 4: the node returns a Lookup Answer of type output-list whose outputs carry beef, outputIndex and optional context bytes",
+      "input": {
+        "server": "go-overlay-services",
+        "question": {
+          "service": "ls_example",
+          "query": {}
+        },
+        "engineAnswer": {
+          "type": "output-list",
+          "outputs": [
+            {
+              "beef": [
+                1,
+                2,
+                3
+              ],
+              "outputIndex": 0
+            }
+          ]
+        }
+      },
+      "expected": {
+        "type": "output-list",
+        "outputs": [
+          {
+            "beef": [
+              1,
+              2,
+              3
+            ],
+            "outputIndex": 0
+          }
+        ]
+      },
+      "observations": [
+        {
+          "implementation": "go-sdk-facilitator",
+          "result": {
+            "type": "output-list",
+            "outputs": [
+              {
+                "beef": [
+                  1,
+                  2,
+                  3
+                ],
+                "outputIndex": 0
+              }
+            ]
+          },
+          "source": "overlay/lookup/facilitator.go#L29-L72",
+          "evidence": "runtime",
+          "note": "against go-overlay-services, under both registrations; the client's answer type has no context member"
+        }
+      ],
+      "applicability": "Clients of BRC-24 POST /lookup.",
+      "proposedUse": [
+        "ISI-2-V003",
+        "ISI-2-V006"
+      ],
+      "evidence": [
+        "request body and headers",
+        "response status, content type and body",
+        "the question the engine received"
+      ]
+    }
+  ]
+}
