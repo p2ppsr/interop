@@ -52,7 +52,7 @@ PASS requires every applicable mandatory vector to execute successfully in two c
 | Program | Relationship |
 | --- | --- |
 | ISI-1 | The miner tier follows the joined transaction path of [ISI-1 decision 0002](../../ISI-1/decisions/0002-executable-profiles.md). Here the processor's own blockchain notifications drive the announcements to Merkle Service, so that path runs end to end without a laboratory publisher. ISI-1 results and evidence are unchanged. |
-| ISI-2 | The overlay tier ends in a BRC-22 submission. The [BRC-22 submit boundary vectors](../proposals/brc22-submit-boundary/0.1.0/README.md) define V012 and are proposed as inputs to ISI-2 V002 and V006. |
+| ISI-2 | The overlay tier ends in a BRC-22 submission. The canonical [BRC-22 submit boundary vectors](../../ISI-2/proposals/brc22-submit-boundary/0.1.0/README.md) are proposed under ISI-2, for V002 and V006. V012 references that version by path and digest, and still needs its own observation on the integrated ISI-5 path. |
 
 ## Evidence
 
@@ -60,7 +60,7 @@ PASS requires every applicable mandatory vector to execute successfully in two c
 | --- | --- | --- |
 | Twelve harness plans, 55 scenarios | `infra/plans/multicast-fabric-*.json` | `journals/component-qualification/2026-11-07/` |
 | Frame corpus, two independent oracles | `infra/plans/multicast-frame-vectors-*.json` | `journals/component-qualification/2026-11-07/` |
-| BRC-22 runtime observations | `infra/plans/overlay-brc22-submit-boundary-go.json` | `journals/component-qualification/2026-11-08/` |
+| BRC-22 runtime observations | `infra/plans/overlay-brc22-submit-boundary-go.json`, and `overlay-brc22-submit-boundary-go-v1.3.10.json` for go-overlay-services v1.3.10 | `journals/component-qualification/2026-11-24/`, `2026-12-07/`; the run from the vectors' earlier location under `2026-11-08/` |
 | Joined configuration: V008 and V009 with the ready condition, V010, V011, the restore condition | Written per run by `qualify.sh`; each journal retains its plan | `journals/component-qualification/2026-11-09/isi5-joined-portable-*` |
 | Independent V008 transaction-lane byte identity | Frozen per repetition by the [V008 observer](../../../infra/README.md#independent-v008-transaction-lane-observation) | [Two observations and earlier attempts](../../../journals/component-qualification/2026-12-02/isi5-v008-independent/README.md) |
 | Delivery-edge repair (V010) | `infra/plans/multicast-listener-nack-repair.json` | `journals/component-qualification/2026-11-09/multicast-listener-nack-repair` |
@@ -80,4 +80,4 @@ subject to the conflict rules in [governance](../../../GOVERNANCE.md).
 
 ## Changelog
 
-0.1.0: initial program and draft vectors; harness and joined component qualifications and BRC-22 runtime observations retained; V011's repeat expectation made engine-neutral; no SUT conformance result issued.
+0.1.0: initial program and draft vectors; harness and joined component qualifications and BRC-22 runtime observations retained; V011's repeat expectation made engine-neutral; BRC-22 vectors referenced from ISI-2; no SUT conformance result issued.

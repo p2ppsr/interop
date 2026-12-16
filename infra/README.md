@@ -191,7 +191,7 @@ needs Go 1.27.3.
 `overlay-brc22-submit-boundary-go.json` (ISI-5 V012) runs
 [`tests/tpnil/brc22`](https://github.com/lightwebinc/overlay-bridge/tree/2bf3faca12c0b2b25ff3b941083cea2e529f1fca/tests/tpnil/brc22)
 in `lightwebinc/overlay-bridge` against go-overlay-services v1.3.8. It names the
-[BRC-22 submit boundary vectors](../programs/ISI-5/proposals/brc22-submit-boundary/0.1.0/README.md)
+[BRC-22 submit boundary vectors](../programs/ISI-2/proposals/brc22-submit-boundary/0.1.0/README.md)
 as a digest-bound input through `${LAB_ROOT}`, so it runs from this repository.
 It needs Go 1.27.3 and no Docker:
 
@@ -202,6 +202,10 @@ node bin/tpnil.mjs run-component-qualification \
   infra/plans/overlay-brc22-submit-boundary-go.json ws/overlay-bridge \
   out/overlay-brc22-submit-boundary-go independent-operator
 ```
+
+`overlay-brc22-submit-boundary-go-v1.3.10.json` runs the same harness at overlay-bridge commit
+`4cbdb734509b90b718c39693db1c7231992eddb7`, whose test module requires go-overlay-services v1.3.10, and
+requires the same observations.
 
 ### Joined plans
 
