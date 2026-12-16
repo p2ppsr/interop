@@ -1,0 +1,36 @@
+{
+  "assertion": "ISI-5-V010 repair under declared loss on the joined path",
+  "assertions": {
+    "v010AllMined": "PASS",
+    "v010EachDeliveredOnce": "PASS",
+    "v010LossApplied": "PASS",
+    "v010RepairOnTheFabric": "PASS"
+  },
+  "claim": "INFRASTRUCTURE_QUALIFICATION_ONLY",
+  "controls": {
+    "missingObservation": "BLOCKED",
+    "noFixtureRetransmitted": "BLOCKED",
+    "noLossApplied": "BLOCKED",
+    "oneByteChanged": "FAIL",
+    "oneTransactionMissing": "FAIL",
+    "oneTransactionTwice": "FAIL",
+    "otherLossRate": "FAIL"
+  },
+  "declaredLossPercent": 5.0,
+  "fixtures": 116,
+  "fixturesSha256": "1dde0c6a831697e64f2070f64f790c0d9012d1ccf224fcdb238ec8c2a28678d5",
+  "framesSentAgain": 3,
+  "framesSentAgainWithAFixture": 2,
+  "laneCaptureSha256": "64ac1d4bb3d30a833361757eeee88f9f0448d22747ff14ffd9e622b09c00344f",
+  "laneSenders": [
+    "172.21.0.5"
+  ],
+  "laneTransactions": 116,
+  "lossPercentOnTheLink": 5.0,
+  "outcome": "PASS",
+  "packetsDroppedByTheLoss": 4,
+  "planSha256": "cd1f67ae8e009aa5c16aab36bc09ba426b094a482bfe3db9e5948c1f784f9aec",
+  "repairAnswers": 15,
+  "repairCaptureSha256": "fc60b45a451871ced646855740d8ac924591b2a7040ccd0bac395a73205bffc7",
+  "repairRequests": 15
+}
