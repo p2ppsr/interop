@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "OVERLAY-BRC22-SUBMIT-BOUNDARY-EXPRESS-2.8.0",
+  "claim": "INFRASTRUCTURE_QUALIFICATION_ONLY",
+  "source": {
+    "repository": "https://github.com/lightwebinc/overlay-bridge.git",
+    "commit": "002443549a36432836ac56b239dccf84be7c7636"
+  },
+  "environment": {
+    "TPNIL_BRC22_VECTORS": "${LAB_ROOT}/programs/ISI-2/proposals/brc22-submit-boundary/0.1.0/vectors.json"
+  },
+  "inputs": [
+    {
+      "environment": "TPNIL_BRC22_VECTORS",
+      "sha256": "04cb721ce4591db50e9ea599502f7b33578682eaafb4ca9094356532959b85c7",
+      "purpose": "The BRC-22 submit boundary vectors proposed for ISI-2, whose overlay-express observations the run must reproduce on release 2.8.0."
+    }
+  ],
+  "command": [
+    "sh",
+    "-c",
+    "cd tests/tpnil/overlay-express/2.8.0 && npm ci --ignore-scripts --no-audit --no-fund && node ../brc22.mjs"
+  ],
+  "timeoutSeconds": 900,
+  "requiredOutput": [
+    "BRC22 overlay-express 2.8.0 sha512-RatXWCCQjDNXcGLS9xrAqwimd6H94l56Cuc9GAvhSIvoUCSHqB9Adrt4haQN98EXGCoFbB4tPqZVQaW1HapXPQ==",
+    "BRC22 brc22.topics.json-array runtime overlay-express",
+    "BRC22 brc22.topics.comma-list runtime overlay-express",
+    "BRC22 brc22.topics.whitespace-in-json-elements runtime overlay-express",
+    "BRC22 brc22.topics.empty-entry runtime overlay-express",
+    "BRC22 brc22.topics.duplicate runtime overlay-express",
+    "BRC22 brc22.topics.empty-array runtime overlay-express",
+    "BRC22 brc22.topics.non-string-element runtime overlay-express",
+    "BRC22 brc22.response.topic-keyed runtime overlay-express",
+    "BRC22 engine methods the server called while handling a request: submit alone",
+    "BRC22 runtime: 8 vectors observed through overlay-express 2.8.0's HTTP route, each as recorded"
+  ]
+}
