@@ -34,6 +34,44 @@ pass its frozen plan, record and evidence directory to the same evaluator.
 Review the individual outcomes, including BLOCKED and FAIL, even on a
 successful replay. This command makes no network request.
 
+## Check delivery across two receiving services
+
+Run `node --test test/payment-routing.test.mjs` to exercise the
+[routing observer](../src/payment-routing.mjs) and its negative controls.
+This rehearsal runs in the Foundation test suite. It covers selected
+conditions from PAY-01 through PAY-04 and PAY-07 in the
+[proposed profile](../programs/ISI-4/proposals/payment-journeys/0.1.0/profile.json).
+Each of eleven conditions runs twice in both directions with a fresh ledger
+and separate inboxes, for 44 attempts.
+
+| Condition | Independent observation |
+| --- | --- |
+| Missing, unavailable, conflicting or invalid discovery | The sender stops before creating a payment. The sender's own service cannot stand in for an unknown receiving service. |
+| Single advertisement or explicit receiver link | The designated service stores the token. The recipient's ledger remains empty until retrieval. |
+| Stale advertisement | The wrong service accepts the message and the intended inbox is empty. Correcting the route preserves the token digest, transaction ID and output index. A different identity or amount cannot redirect the original. |
+| Alternate inbox | The receiver checks another service only after opting in. The next session returns to the configured service. |
+| Lost relay reply | Retrying the saved delivery yields a duplicate refusal for the same token. One payment was created and submitted. |
+| Lost inbox acknowledgement or a delayed copy under a new ID | A new session acknowledges the existing credit without another credit attempt. The output and value survive the restart. |
+
+For a local source exercise, import `runPaymentRouting(createPair)`.
+The [reference fixture](../test/payment-routing.test.mjs) documents the
+adapter methods. The factory receives the direction, variant, repetition,
+amount and a fresh trace. Populate the trace at the wallet, relay and ledger
+boundaries. Use one row per event, including unsuccessful retries. The
+`stored` and `duplicates` rows bind a route label, SHA-256 digest of the
+canonical remittance token, output reference and amount. Read `balance()`
+from the recipient store independently of the application's success state.
+Recreate clients on `reopen()`, retaining the underlying stores. Simulate
+transport faults only on isolated services. Keep payment bytes, receipt
+links, credentials and personal data out of the report.
+
+An unsupported operation raises `UnsupportedRoute` and records BLOCKED.
+Failed assertions record FAIL. An observer or cleanup error aborts execution.
+Review the returned summary and preserve the complete attempt list and its
+digest. All results carry `LAB_SELF_TEST_ONLY`. Native wallet qualification
+still requires admitted artifacts, controlled funding, authenticated services,
+UI observations and spendability evidence.
+
 ## Application source checks
 
 Two source plans run actual application code and its existing source tests:
