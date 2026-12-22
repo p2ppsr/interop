@@ -81,6 +81,11 @@ and receipt recovery. Each result set retains two attempts at each of 23
 conditions, including both unchanged vendor paths and the provisional adapter.
 These laboratory controls are independent of the 44 routing attempts above.
 
+The [packed client comparison](../infra/payments/packed-candidate/README.md)
+repeats the cases with the released clients, then with local packages on the
+pinned and candidate SDKs. It preserves the original peer failures alongside
+the repair control and checks the same storage and spending outcomes.
+
 ## Reopen the selected primary
 
 The [storage replay](../infra/payments/primary-selection/README.md) exercises
