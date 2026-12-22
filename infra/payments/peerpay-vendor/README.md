@@ -14,7 +14,9 @@ and loopback relay apply. Both directions passed twice.
 The [repair](payment.rs) uses the vendor serializer and vendor libraries from
 [673c531](https://github.com/HandCash/HANDCASH-DESKTOP/commit/673c531717245c6e1b78a3f1bfcd883ca11c9f4c).
 The recorded run pairs it with [TS Stack d372e0d](https://github.com/bsv-blockchain/ts-stack/commit/d372e0dac7c3aee5841974e343f9938cfa20a3d9).
-The base observation retains its four failures. The extra observations
+The [repeat on 2d5846c](single-attempt.json) uses the same Rust binary
+and the later TS client with a single fallback. Both directions again passed
+twice. Each base observation retains its four failures. The extra observations
 are separate and use a different probe binary.
 
 ## Replay locally

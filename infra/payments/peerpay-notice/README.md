@@ -13,7 +13,8 @@ public relay, customer data or vendor account participates.
 | [Published 2.9.0](observations/2026-12-22/published.json) | 20 | 18 | 8 |
 | [First provisional TS Stack #1978](observations/2026-12-22/candidate.json) | 42 | 4 | 0 |
 | [Revised provisional pack](observations/2026-12-22/revised.json) | 42 | 4 | 0 |
-| [Final route check](observations/2026-12-22/route-check.json) | 42 | 4 | 0 |
+| [Route check](observations/2026-12-22/route-check.json) | 42 | 4 | 0 |
+| [Single HTTP fallback](observations/2026-12-22/single-attempt.json) | 42 | 4 | 0 |
 
 [TS Stack d372e0d](https://github.com/bsv-blockchain/ts-stack/commit/d372e0dac7c3aee5841974e343f9938cfa20a3d9)
 repeats the same failures. A [separate repair control](../peerpay-vendor/README.md)
@@ -59,6 +60,17 @@ retry the original until the intended receiver confirms it. The adapter
 demonstrates the encrypted wire format. The two failing controls retain
 the unmodified behavior.
 
+### Loss of the fallback reply
+
+The [additional regression](fallback.mjs) fails the socket join. The relay
+stores the first HTTP notice and returns 503. In two repetitions the
+[published client](observations/2026-12-22/fallback-base.json) submits a second
+POST and receives a duplicate rejection. The [revised client](observations/2026-12-22/fallback-review.json)
+from [2d5846c](https://github.com/bsv-blockchain/ts-stack/commit/2d5846ceea58f3accb8a2498010602e0ad0d8b0f)
+returns the original 503 and sends once. Each run observes one signature,
+one recoverable output, one credit and one acknowledgement. These separate
+checks track duplicate delivery attempts and leave the original matrix intact.
+
 ## Reproduce
 
 Use the repository Node version, Git, npm, Bash, shasum and a recent Rust
@@ -74,6 +86,7 @@ npm ci --ignore-scripts --prefix "$lane"
 bash "$lane/prepare.sh" "$run/probe" "$HANDCASH"
 probe="$run/probe/target/debug/peerpay-notice"
 node "$lane/run.mjs" "$STACK" "$probe" "$run/published.json"
+node "$lane/fallback.mjs" "$STACK" "$run/fallback-published.json"
 node --test test/payment-notice.test.mjs
 ```
 
@@ -83,6 +96,8 @@ recorded digest. Run
 
 ```sh
 node "$lane/run.mjs" "$STACK" "$probe" "$run/candidate.json" "$PACK" "$SHA256"
+# Additional replay for the pinned single-attempt pack only
+node "$lane/fallback.mjs" "$STACK" "$run/fallback-candidate.json" "$PACK"
 ```
 
 The driver executes the package locally. Use a clean build environment.

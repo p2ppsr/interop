@@ -113,12 +113,15 @@ jobs:
           rustc --version
           bash "$lane/prepare.sh" out/probe out/vendor
           node "$lane/run.mjs" out/stack out/probe/target/debug/peerpay-notice out/notice.json
+          node "$lane/fallback.mjs" out/stack out/fallback.json
       - name: Retain the full matrix including failures and blocked cases
         if: always()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:
           name: peerpay-notice-${{ github.run_id }}-${{ github.run_attempt }}
-          path: out/notice.json
+          path: |
+            out/notice.json
+            out/fallback.json
           if-no-files-found: warn
           retention-days: 90
   primary-selection:

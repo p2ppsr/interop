@@ -94,19 +94,22 @@ test('revised notice client repeats the prior controls and original path failure
   assert.deepEqual(comparable(revised), comparable(original));
 });
 
-test('the Rust repair is a separate control on the same TS client and both original failures remain', async () => {
+for (const [source, repaired, sha] of [
+  ['route-check', 'observation', '54041cb5e8e67b3de9c8efc3238c3509ccc4f40b416cc8080f3916c42c40f842'],
+  ['single-attempt', 'single-attempt', 'ffb93ff783d1588fff97f04ce7c47f2875cf31f781092cbcc2b75a359cd70695']
+]) test('the separate Rust control preserves both original failures on ' + source, async () => {
   const { readFile } = await import('node:fs/promises');
   const { digest, hashJson } = await import('../src/json.mjs');
   const dir = new URL('../infra/payments/', import.meta.url);
   const load = file => readFile(new URL(file, dir));
-  const original = JSON.parse(await load('peerpay-notice/observations/2026-12-22/route-check.json'));
+  const original = JSON.parse(await load('peerpay-notice/observations/2026-12-22/' + source + '.json'));
   verifyObservation(original);
-  assert.equal(original.client.sha256, '54041cb5e8e67b3de9c8efc3238c3509ccc4f40b416cc8080f3916c42c40f842');
+  assert.equal(original.client.sha256, sha);
   const prior = JSON.parse(await load('peerpay-notice/observations/2026-12-22/revised.json'));
   for (const key of ['serverIdGate', 'handcash', 'driver', 'probeSha256', 'sdk', 'profile', 'summary']) {
     assert.deepEqual(original[key], prior[key], key);
   }
-  const repair = JSON.parse(await load('peerpay-vendor/observation.json'));
+  const repair = JSON.parse(await load('peerpay-vendor/' + repaired + '.json'));
   assert.equal(repair.claim, 'LAB_SELF_TEST_ONLY');
   assert.equal(repair.profile, 'additional-rust-repair');
   assert.notEqual(repair.probeSha256, original.probeSha256);
@@ -116,7 +119,12 @@ test('the Rust repair is a separate control on the same TS client and both origi
   assert.equal(repair.handcash, original.handcash);
   assert.equal(repair.attemptsSha256, hashJson(repair.attempts));
   for (const name of ['payment.rs', 'prepare.sh', 'run.mjs']) {
-    assert.equal(repair.driver[name], digest(await load('peerpay-vendor/' + name)));
+    // The archived first runner is in 7a2d1f7. The current runner additionally accepts the second pack.
+    if (repaired === 'observation' && name === 'run.mjs') {
+      assert.equal(repair.driver[name], 'a9ceb87c1ecefde68b40abd833868dd65f734c5f5a54a957c685c3391331e354');
+    } else {
+      assert.equal(repair.driver[name], digest(await load('peerpay-vendor/' + name)));
+    }
   }
   assert.deepEqual(repair.attempts.map(r => [r.repetition, r.direction]), [
     [1, 'ts-rust'], [1, 'rust-ts'], [2, 'ts-rust'], [2, 'rust-ts']
@@ -135,5 +143,28 @@ test('the Rust repair is a separate control on the same TS client and both origi
       assert.equal(row.primaryRetained, true);
       assert.equal(row.retriedPostsRefused, 2);
     }
+  }
+});
+
+test('an interrupted HTTP fallback preserves one original and never silently reposts on the revised client', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { digest, hashJson } = await import('../src/json.mjs');
+  const dir = new URL('../infra/payments/peerpay-notice/', import.meta.url);
+  const read = name => readFile(new URL(name, dir));
+  const report = async name => JSON.parse(await read('observations/2026-12-22/' + name + '.json'));
+  for (const [file, source, posts, status, outcome] of [
+    ['fallback-base', 'published', 2, '409', 'FAIL'],
+    ['fallback-review', 'single-attempt', 1, '503', 'PASS']
+  ]) {
+    const observed = await report(file);
+    assert.equal(observed.claim, 'LAB_SELF_TEST_ONLY');
+    assert.deepEqual(observed.client, (await report(source)).client);
+    assert.equal(observed.driver, digest(await read('fallback.mjs')));
+    assert.equal(observed.relay, digest(await read('relay.mjs')));
+    assert.equal(observed.fixture, digest(await read('fixture.mjs')));
+    assert.equal(observed.attemptsSha256, hashJson(observed.attempts));
+    assert.deepEqual(observed.attempts, [1, 2].map(repetition => ({
+      repetition, joins: 1, posts, status, signatures: 1, credits: 1, acknowledgements: 1, outcome
+    })));
   }
 });

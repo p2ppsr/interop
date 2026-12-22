@@ -12,10 +12,13 @@ import { verifyObservation } from '../peerpay-notice/matrix.mjs';
 const [stack, binary, tarball, output, extra] = process.argv.slice(2);
 assert.ok(output && !extra, 'Usage: node run.mjs STACK REPAIRED_PROBE MESSAGE_CLIENT_TGZ OUTPUT.json');
 const baseDir = join(import.meta.dirname, '../peerpay-notice');
-const base = JSON.parse(readFileSync(join(baseDir, 'observations/2026-12-22/route-check.json')));
-verifyObservation(base);
 const archive = readFileSync(tarball);
-assert.equal(digest(archive), base.client.sha256, 'The provisional TS artifact must be unchanged');
+const base = ['single-attempt', 'route-check'].map(name =>
+  JSON.parse(readFileSync(join(baseDir, 'observations/2026-12-22/' + name + '.json'))))
+  .find(run => run.client.sha256 === digest(archive));
+assert.ok(base, 'Use an exact provisional TS client from the comparison');
+verifyObservation(base);
+
 for (const name of ['fixture.mjs', 'relay.mjs', 'peerpay.rs', 'Cargo.lock', 'package-lock.json']) {
   assert.equal(digest(readFileSync(join(baseDir, name))), base.driver[name]);
 }
