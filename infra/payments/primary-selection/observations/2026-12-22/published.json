@@ -1,0 +1,467 @@
+{
+  "schema": "tpnil-primary-selection@1",
+  "claim": "LAB_SELF_TEST_ONLY",
+  "profile": "published",
+  "completed": "2026-12-22T17:33:25.759Z",
+  "node": "v24.22.1",
+  "platform": "darwin-arm64",
+  "driverSha256": "a175344f388adcd089954e43ad1614aad1a523dce3afd03662ba1304efdcae8b",
+  "verifierSha256": "f63912726a45f05cf5f7226983d4cb332d24dcb496e0dc3bdceeeacf4199f91d",
+  "lockSha256": "7ed37f9ca49f87728364f1860b74ffcbf98344fb266d93b61ac18d8929d6a572",
+  "client": {
+    "name": "@bsv/wallet-toolbox-client",
+    "version": "2.18.2",
+    "integrity": "sha512-19B6siXdkrvoVKQ0Q+MoK0WrhuFTEdLRg7A5KNzRLUL8hhY7AdcUdC/P9/KZbBH10LuLsc3Xb72yDH0BpkYu2w=="
+  },
+  "externalRequests": 0,
+  "summary": {
+    "PASS": 2,
+    "FAIL": 14,
+    "BLOCKED": 0
+  },
+  "attemptsSha256": "c2520098629881e79b6ba283e249a0cc2c1f9fa1f3e348cc1faf93036b32b7f8",
+  "attempts": [
+    {
+      "variant": "same-primary",
+      "repetition": 1,
+      "outcome": "PASS",
+      "calls": [],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "clock-ahead",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Selected primary did not persist in both stores"
+    },
+    {
+      "variant": "accepted-without-writing",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    },
+    {
+      "variant": "changed-before-switch",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    },
+    {
+      "variant": "changed-before-noop",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "calls": [],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    },
+    {
+      "variant": "changed-during-copy",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "injected": true,
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    },
+    {
+      "variant": "source-drops-selection",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Source failed to persist the change"
+    },
+    {
+      "variant": "source-changed-during-copy",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "injected": true,
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "external",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "external",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    },
+    {
+      "variant": "same-primary",
+      "repetition": 2,
+      "outcome": "PASS",
+      "calls": [],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "clock-ahead",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Selected primary did not persist in both stores"
+    },
+    {
+      "variant": "accepted-without-writing",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    },
+    {
+      "variant": "changed-before-switch",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    },
+    {
+      "variant": "changed-before-noop",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "calls": [],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    },
+    {
+      "variant": "changed-during-copy",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "injected": true,
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    },
+    {
+      "variant": "source-drops-selection",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Source failed to persist the change"
+    },
+    {
+      "variant": "source-changed-during-copy",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "calls": [
+        "local"
+      ],
+      "injected": true,
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "external",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "external",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Acknowledged selection despite disagreement"
+    }
+  ]
+}

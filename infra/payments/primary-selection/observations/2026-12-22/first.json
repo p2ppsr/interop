@@ -1,0 +1,532 @@
+{
+  "schema": "tpnil-primary-selection@1",
+  "claim": "LAB_SELF_TEST_ONLY",
+  "profile": "first",
+  "completed": "2026-12-22T17:33:26.362Z",
+  "node": "v24.22.1",
+  "platform": "darwin-arm64",
+  "driverSha256": "a175344f388adcd089954e43ad1614aad1a523dce3afd03662ba1304efdcae8b",
+  "verifierSha256": "f63912726a45f05cf5f7226983d4cb332d24dcb496e0dc3bdceeeacf4199f91d",
+  "lockSha256": "7ed37f9ca49f87728364f1860b74ffcbf98344fb266d93b61ac18d8929d6a572",
+  "client": {
+    "name": "@bsv/wallet-toolbox-client",
+    "sha256": "36d4cc04745604733a40fdfe070c404101d1971e8b116a04dc2f5af0281a8d78"
+  },
+  "externalRequests": 0,
+  "summary": {
+    "PASS": 12,
+    "FAIL": 4,
+    "BLOCKED": 0
+  },
+  "attemptsSha256": "66cc4aaff404dd9e129c45e14fa0cee96ec94a483ba7388283dd10d52d16cfb2",
+  "attempts": [
+    {
+      "variant": "same-primary",
+      "repetition": 1,
+      "outcome": "PASS",
+      "calls": [],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "clock-ahead",
+      "repetition": 1,
+      "outcome": "PASS",
+      "calls": [
+        "local",
+        "backup"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "backup"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "backup"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reconciled": {
+        "stores": [
+          "backup",
+          "backup"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "returned": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "accepted-without-writing",
+      "repetition": 1,
+      "outcome": "PASS",
+      "calls": [
+        "local",
+        "backup"
+      ],
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reconciled": {
+        "stores": [
+          "backup",
+          "backup"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "returned": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "changed-before-switch",
+      "repetition": 1,
+      "outcome": "PASS",
+      "calls": [],
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "changed-before-noop",
+      "repetition": 1,
+      "outcome": "PASS",
+      "calls": [],
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "changed-during-copy",
+      "repetition": 1,
+      "outcome": "PASS",
+      "calls": [
+        "local"
+      ],
+      "injected": true,
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "source-drops-selection",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "calls": [
+        "local",
+        "backup"
+      ],
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "local",
+          "backup"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "backup"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Destination was promoted before the source agreed"
+    },
+    {
+      "variant": "source-changed-during-copy",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "calls": [
+        "local",
+        "backup"
+      ],
+      "injected": true,
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "external",
+          "backup"
+        ],
+        "authorization": false,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "external",
+          "backup"
+        ],
+        "authorization": false,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reason": "Destination was promoted despite a change during copy"
+    },
+    {
+      "variant": "same-primary",
+      "repetition": 2,
+      "outcome": "PASS",
+      "calls": [],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "clock-ahead",
+      "repetition": 2,
+      "outcome": "PASS",
+      "calls": [
+        "local",
+        "backup"
+      ],
+      "decision": "acknowledged",
+      "immediate": {
+        "stores": [
+          "backup",
+          "backup"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "backup"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reconciled": {
+        "stores": [
+          "backup",
+          "backup"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "returned": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "accepted-without-writing",
+      "repetition": 2,
+      "outcome": "PASS",
+      "calls": [
+        "local",
+        "backup"
+      ],
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "local"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reconciled": {
+        "stores": [
+          "backup",
+          "backup"
+        ],
+        "authorization": true,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "returned": {
+        "stores": [
+          "local",
+          "local"
+        ],
+        "authorization": true,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "changed-before-switch",
+      "repetition": 2,
+      "outcome": "PASS",
+      "calls": [],
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "changed-before-noop",
+      "repetition": 2,
+      "outcome": "PASS",
+      "calls": [],
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "changed-during-copy",
+      "repetition": 2,
+      "outcome": "PASS",
+      "calls": [
+        "local"
+      ],
+      "injected": true,
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "backup",
+          "external"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      }
+    },
+    {
+      "variant": "source-drops-selection",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "calls": [
+        "local",
+        "backup"
+      ],
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "local",
+          "backup"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "local",
+          "backup"
+        ],
+        "authorization": false,
+        "cached": "local",
+        "recordsIntact": true
+      },
+      "reason": "Destination was promoted before the source agreed"
+    },
+    {
+      "variant": "source-changed-during-copy",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "calls": [
+        "local",
+        "backup"
+      ],
+      "injected": true,
+      "decision": "refused",
+      "immediate": {
+        "stores": [
+          "external",
+          "backup"
+        ],
+        "authorization": false,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reopened": {
+        "stores": [
+          "external",
+          "backup"
+        ],
+        "authorization": false,
+        "cached": "backup",
+        "recordsIntact": true
+      },
+      "reason": "Destination was promoted despite a change during copy"
+    }
+  ]
+}

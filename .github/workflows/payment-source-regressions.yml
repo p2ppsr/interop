@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/payment-source-regressions.yml'
       - 'infra/payments/**'
+      - 'test/payment-notice.test.mjs'
+      - 'test/payment-primary-selection.test.mjs'
+      - 'test/payment-funded-spend.test.mjs'
       - 'infra/plans/isi4-*-source-regressions.json'
       - 'src/payment-source-results.mjs'
       - 'src/component-qualification.mjs'
@@ -16,6 +19,9 @@ on:
     paths:
       - '.github/workflows/payment-source-regressions.yml'
       - 'infra/payments/**'
+      - 'test/payment-notice.test.mjs'
+      - 'test/payment-primary-selection.test.mjs'
+      - 'test/payment-funded-spend.test.mjs'
       - 'infra/plans/isi4-*-source-regressions.json'
       - 'src/payment-source-results.mjs'
       - 'src/component-qualification.mjs'
@@ -65,5 +71,92 @@ jobs:
         with:
           name: payment-source-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: out/payment-evidence
+          if-no-files-found: warn
+          retention-days: 90
+  peerpay-notice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: |
+            .nvmrc
+            src/json.mjs
+            infra/payments/peerpay-notice
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: '.nvmrc'
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: HandCash/HANDCASH-DESKTOP
+          ref: 673c531717245c6e1b78a3f1bfcd883ca11c9f4c
+          persist-credentials: false
+          path: out/vendor
+          sparse-checkout: |
+            native-desktop/Cargo.toml
+            native-desktop/crates/handcash-bitcoin
+            native-desktop/crates/handcash-primitives
+            native-desktop/crates/handcash-app/src/messagebox.rs
+            native-desktop/crates/handcash-engine/src/send.rs
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: bsv-blockchain/ts-stack
+          ref: 7adb874651059388195df550611fa05f13d1a674
+          persist-credentials: false
+          path: out/stack
+          sparse-checkout: infra/message-box-server/src
+      - name: Exercise both directions and verify the frozen published observations
+        run: |
+          lane=infra/payments/peerpay-notice
+          npm ci --prefix "$lane" --ignore-scripts
+          rustc --version
+          bash "$lane/prepare.sh" out/probe out/vendor
+          node "$lane/run.mjs" out/stack out/probe/target/debug/peerpay-notice out/notice.json
+          node "$lane/fallback.mjs" out/stack out/fallback.json
+          node "$lane/anointment.mjs" out/anointment.json
+      - name: Retain the full matrix including failures and blocked cases
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: peerpay-notice-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            out/notice.json
+            out/fallback.json
+            out/anointment.json
+          if-no-files-found: warn
+          retention-days: 90
+  primary-selection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          sparse-checkout: |
+            .nvmrc
+            src/json.mjs
+            infra/payments/primary-selection
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: '.nvmrc'
+      - name: Verify primary selection across two IndexedDB stores and a restart
+        run: |
+          lane=infra/payments/primary-selection
+          mkdir -p out
+          npm ci --prefix "$lane" --ignore-scripts
+          node "$lane/run.mjs" out/primary-selection.json
+          node "$lane/funded-spend.mjs" out/funded-spend.json
+      - name: Retain the storage matrix including failed selections
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: primary-selection-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            out/primary-selection.json
+            out/funded-spend.json
           if-no-files-found: warn
           retention-days: 90

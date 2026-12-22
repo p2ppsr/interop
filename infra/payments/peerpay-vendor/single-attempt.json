@@ -1,0 +1,92 @@
+{
+  "claim": "LAB_SELF_TEST_ONLY",
+  "profile": "additional-rust-repair",
+  "completed": "2026-12-22T17:54:10.332Z",
+  "handcash": "673c531717245c6e1b78a3f1bfcd883ca11c9f4c",
+  "serverIdGate": "7adb874651059388195df550611fa05f13d1a674",
+  "clientSha256": "ffb93ff783d1588fff97f04ce7c47f2875cf31f781092cbcc2b75a359cd70695",
+  "originalAttemptsSha256": "b0d56d6b1264c4c1b32ce6ae01376ff035a4ec38a5ab3804c2ea43ebe6d4493f",
+  "probeSha256": "840d3a5e09438afe51b05cefcc88db0b37af0cbbe3c630d4b2cec8f3cbbab038",
+  "driver": {
+    "payment.rs": "ffd3fab85a2b8cbef92f3544e6f23349a5a08386d09c4bcdcd9b527f4305e82c",
+    "prepare.sh": "0c3f415245e63c1413c035939ef906e75fb2de3c27aa24a5a2b2a7d7a00d3d7d",
+    "run.mjs": "ba44f10dc426e30a6474d2cfec4d030ce6e9a661ae12b98c74f45690f5083f1f"
+  },
+  "attempts": [
+    {
+      "repetition": 1,
+      "direction": "ts-rust",
+      "outcome": "PASS",
+      "rustChildVerified": true,
+      "output": "b12804ce1908b3b4e448131f172480f3e1ec268eccd88f3d37369d88925e1695:0",
+      "acknowledgements": 1,
+      "requests": [
+        "/permissions/quote",
+        "/sendMessage",
+        "/listMessages",
+        "/acknowledgeMessage"
+      ],
+      "credits": 0,
+      "tsSignatures": 1
+    },
+    {
+      "repetition": 1,
+      "direction": "rust-ts",
+      "outcome": "PASS",
+      "retriedPostsRefused": 2,
+      "primaryRetained": true,
+      "output": "7b71ddf661721f722863cb192dca0563d703b07631749b5ebe4b2e0420c574b4:1",
+      "acknowledgements": 1,
+      "requests": [
+        "/sendMessage",
+        "/sendMessage",
+        "/sendMessage",
+        "/sendMessage",
+        "/listMessages",
+        "/listMessages",
+        "/acknowledgeMessage",
+        "/listMessages"
+      ],
+      "credits": 1,
+      "tsSignatures": 0
+    },
+    {
+      "repetition": 2,
+      "direction": "ts-rust",
+      "outcome": "PASS",
+      "rustChildVerified": true,
+      "output": "5f813d13b57450649f93e5727dbeabf916a5ed152795d66ed2a3eaf7b9d58b5b:0",
+      "acknowledgements": 1,
+      "requests": [
+        "/permissions/quote",
+        "/sendMessage",
+        "/listMessages",
+        "/acknowledgeMessage"
+      ],
+      "credits": 0,
+      "tsSignatures": 1
+    },
+    {
+      "repetition": 2,
+      "direction": "rust-ts",
+      "outcome": "PASS",
+      "retriedPostsRefused": 2,
+      "primaryRetained": true,
+      "output": "d2d287b8a09142542b69a1102078474a4993385aaa4dbf4f584aac94b2e60b48:1",
+      "acknowledgements": 1,
+      "requests": [
+        "/sendMessage",
+        "/sendMessage",
+        "/sendMessage",
+        "/sendMessage",
+        "/listMessages",
+        "/listMessages",
+        "/acknowledgeMessage",
+        "/listMessages"
+      ],
+      "credits": 1,
+      "tsSignatures": 0
+    }
+  ],
+  "attemptsSha256": "ac0a04d80533c45f339e5bb08729d1db504ff4b07c6fb00b05a01fe6756fa7f9"
+}
