@@ -69,3 +69,40 @@ node "$lane/run.mjs" "$run/provisional.json" "$PACK" "$SHA256"
 published client. The runner retains every attempt before checking the
 [frozen observations](verify.mjs). A successful replay can contain FAIL
 outcomes. A changed selection, authorization or expected outcome requires review.
+
+## Can the wallet spend a received output?
+
+**LAB_SELF_TEST_ONLY.** This separate replay checks an IndexedDB receipt
+after `Wallet.internalizeAction` accepts a synthetic BRC-29 payment.
+The single 50,000-sat output has a 25-byte inline locking script with no
+script offset or length. Each case starts with a fresh database and runs twice.
+
+| Wallet Toolbox client on 2026-12-22 | PASS | FAIL | BLOCKED |
+| --- | ---: | ---: | ---: |
+| [Published 2.18.2](observations/2026-12-22/funded-published.json) | 6 | 4 | 0 |
+| [Provisional with primary selection fix](observations/2026-12-22/funded-prior.json) | 6 | 4 | 0 |
+| [Provisional with inline script fix](observations/2026-12-22/funded-candidate.json) | 10 | 0 | 0 |
+
+On the first two clients, direct allocation reserves the right output
+but returns no script. The automatic batch planner refuses the spend
+when the caller lists the receipt in `knownTxids`. The original stays
+available. The empty list, default caller and legacy planner with the
+receipt listed all succeed. The revised [TS Stack #1978](https://github.com/bsv-blockchain/ts-stack/pull/1978)
+pack from [d6ada229](https://github.com/bsv-blockchain/ts-stack/commit/d6ada229a26eb6f6db45b7376acf6773d506fe54)
+returns the exact script and passes all four spend paths.
+
+The [driver](funded-spend.mjs) checks the original outpoint, destination,
+amount and SDK `Spend.validate()` against the original script. It commits
+any staged batch locally and checks for exactly one `nosend` child linked
+to the input. Direct allocation tests reservation alone. The no-input
+parent and local header fixture have no chain value. No network service,
+broadcast, native application or settlement is exercised.
+
+Use the dependency setup and fresh output directory above. The candidate
+command requires a trusted local pack and its independently recorded digest.
+
+```sh
+node "$lane/funded-spend.mjs" "$run/funded-published.json"
+node "$lane/funded-spend.mjs" "$run/funded-candidate.json" "$PACK" "$SHA256"
+node --test test/payment-funded-spend.test.mjs
+```
