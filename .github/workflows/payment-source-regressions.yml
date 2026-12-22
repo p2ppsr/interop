@@ -6,6 +6,7 @@ on:
       - '.github/workflows/payment-source-regressions.yml'
       - 'infra/payments/**'
       - 'test/payment-notice.test.mjs'
+      - 'test/payment-primary-selection.test.mjs'
       - 'infra/plans/isi4-*-source-regressions.json'
       - 'src/payment-source-results.mjs'
       - 'src/component-qualification.mjs'
@@ -18,6 +19,7 @@ on:
       - '.github/workflows/payment-source-regressions.yml'
       - 'infra/payments/**'
       - 'test/payment-notice.test.mjs'
+      - 'test/payment-primary-selection.test.mjs'
       - 'infra/plans/isi4-*-source-regressions.json'
       - 'src/payment-source-results.mjs'
       - 'src/component-qualification.mjs'
@@ -112,5 +114,29 @@ jobs:
         with:
           name: peerpay-notice-${{ github.run_id }}-${{ github.run_attempt }}
           path: out/notice.json
+          if-no-files-found: warn
+          retention-days: 90
+  primary-selection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: '.nvmrc'
+      - name: Verify primary selection across two IndexedDB stores and a restart
+        run: |
+          lane=infra/payments/primary-selection
+          mkdir -p out
+          npm ci --prefix "$lane" --ignore-scripts
+          node "$lane/run.mjs" out/primary-selection.json
+      - name: Retain the storage matrix including failed selections
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: primary-selection-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out/primary-selection.json
           if-no-files-found: warn
           retention-days: 90

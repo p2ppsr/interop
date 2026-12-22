@@ -78,3 +78,18 @@ test('published and provisional observations use the same driver, Rust binary an
     }
   }
 });
+
+test('revised notice client repeats the prior controls and original path failures', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const dir = new URL('../infra/payments/peerpay-notice/observations/2026-12-22/', import.meta.url);
+  const original = JSON.parse(await readFile(new URL('candidate.json', dir)));
+  const revised = JSON.parse(await readFile(new URL('revised.json', dir)));
+  verifyObservation(revised);
+  assert.equal(revised.client.sha256, '63b5c6e7ddc96bd8cece849fc0e024c2ba40e0addd29aa7a84c9e17f2ba0390b');
+  for (const field of ['claim', 'profile', 'driver', 'probeSha256', 'serverIdGate', 'handcash', 'sdk', 'node', 'platform']) {
+    assert.deepEqual(revised[field], original[field], field);
+  }
+  // Each synthetic payment carries fresh key derivation fields.
+  const comparable = observation => observation.attempts.map(({ output, ...row }) => row);
+  assert.deepEqual(comparable(revised), comparable(original));
+});

@@ -23,7 +23,9 @@ from local copies of [HandCash Desktop](https://github.com/HandCash/HANDCASH-DES
 and the [TS Stack Message Box server](https://github.com/bsv-blockchain/ts-stack/tree/7adb874651059388195df550611fa05f13d1a674/infra/message-box-server).
 These pinned sources retain their upstream Apache-2.0 terms. The lab stores
 the adapter and synthetic results. Dependency licenses apply to each resolved
-artifact in the replay's npm and Cargo locks.
+artifact in the replay's npm and Cargo locks. The separate [primary selection
+replay](infra/payments/primary-selection/README.md) fixes its own npm
+closure for Wallet Toolbox, the SDK and IndexedDB support.
 
 ## Submitted artifacts and retained evidence
 

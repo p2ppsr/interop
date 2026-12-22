@@ -11,11 +11,14 @@ public relay, customer data or vendor account participates.
 | Client | PASS | FAIL | BLOCKED |
 | --- | ---: | ---: | ---: |
 | [Published 2.9.0](observations/2026-12-22/published.json) | 20 | 18 | 8 |
-| [Provisional TS Stack #1978](observations/2026-12-22/candidate.json) | 42 | 4 | 0 |
+| [First provisional TS Stack #1978](observations/2026-12-22/candidate.json) | 42 | 4 | 0 |
+| [Revised provisional pack](observations/2026-12-22/revised.json) | 42 | 4 | 0 |
 
-The provisional pack came from [0510c0e](https://github.com/bsv-blockchain/ts-stack/commit/0510c0ece16bae4ffbb2945465a48515f345f510).
+The first provisional pack came from [0510c0e](https://github.com/bsv-blockchain/ts-stack/commit/0510c0ece16bae4ffbb2945465a48515f345f510).
 The package still declares 2.9.0. Its SHA-256 is
 `e01c0f05d6f46e916b315753ed9c38f674ceff96f54ba3538bbd9cb37656a44f`.
+The [revised pack](https://github.com/bsv-blockchain/ts-stack/commit/baaa86c9dced7b0cbeb491d419d527d885c519eb)
+has SHA-256 `63b5c6e7ddc96bd8cece849fc0e024c2ba40e0addd29aa7a84c9e17f2ba0390b`.
 Each result binds its package, driver, Rust binary, SDK, server ID check,
 attempts and observer counts. TS fixture counts describe calls to create,
 sign and credit. The Rust recipient's separate proof is `rustChildVerified`.

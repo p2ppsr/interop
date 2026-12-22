@@ -81,6 +81,13 @@ and receipt recovery. Each result set retains two attempts at each of 23
 conditions, including both unchanged vendor paths and the provisional adapter.
 These laboratory controls are independent of the 44 routing attempts above.
 
+## Reopen the selected primary
+
+The [storage replay](../infra/payments/primary-selection/README.md) exercises
+two independent IndexedDB stores with clock skew, lost updates and changes
+during the final copied page. The observer verifies the original history
+entry, output and write authorization again after reopening both stores.
+
 ## Application source checks
 
 Two source plans run actual application code and its existing source tests:
