@@ -93,3 +93,47 @@ test('revised notice client repeats the prior controls and original path failure
   const comparable = observation => observation.attempts.map(({ output, ...row }) => row);
   assert.deepEqual(comparable(revised), comparable(original));
 });
+
+test('the Rust repair is a separate control on the same TS client and both original failures remain', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { digest, hashJson } = await import('../src/json.mjs');
+  const dir = new URL('../infra/payments/', import.meta.url);
+  const load = file => readFile(new URL(file, dir));
+  const original = JSON.parse(await load('peerpay-notice/observations/2026-12-22/route-check.json'));
+  verifyObservation(original);
+  assert.equal(original.client.sha256, '54041cb5e8e67b3de9c8efc3238c3509ccc4f40b416cc8080f3916c42c40f842');
+  const prior = JSON.parse(await load('peerpay-notice/observations/2026-12-22/revised.json'));
+  for (const key of ['serverIdGate', 'handcash', 'driver', 'probeSha256', 'sdk', 'profile', 'summary']) {
+    assert.deepEqual(original[key], prior[key], key);
+  }
+  const repair = JSON.parse(await load('peerpay-vendor/observation.json'));
+  assert.equal(repair.claim, 'LAB_SELF_TEST_ONLY');
+  assert.equal(repair.profile, 'additional-rust-repair');
+  assert.notEqual(repair.probeSha256, original.probeSha256);
+  assert.equal(repair.clientSha256, original.client.sha256);
+  assert.equal(repair.originalAttemptsSha256, original.attemptsSha256);
+  assert.equal(repair.serverIdGate, original.serverIdGate);
+  assert.equal(repair.handcash, original.handcash);
+  assert.equal(repair.attemptsSha256, hashJson(repair.attempts));
+  for (const name of ['payment.rs', 'prepare.sh', 'run.mjs']) {
+    assert.equal(repair.driver[name], digest(await load('peerpay-vendor/' + name)));
+  }
+  assert.deepEqual(repair.attempts.map(r => [r.repetition, r.direction]), [
+    [1, 'ts-rust'], [1, 'rust-ts'], [2, 'ts-rust'], [2, 'rust-ts']
+  ]);
+  for (const row of repair.attempts) {
+    assert.equal(row.outcome, 'PASS');
+    assert.equal(row.acknowledgements, 1);
+    assert.equal(row.requests.filter(r => r === '/acknowledgeMessage').length, 1);
+    if (row.direction === 'ts-rust') {
+      assert.match(row.output, /^[0-9a-f]{64}:0$/);
+      assert.equal(row.rustChildVerified, true);
+      assert.equal(row.tsSignatures, 1);
+    } else {
+      assert.match(row.output, /^[0-9a-f]{64}:1$/);
+      assert.equal(row.credits, 1);
+      assert.equal(row.primaryRetained, true);
+      assert.equal(row.retriedPostsRefused, 2);
+    }
+  }
+});

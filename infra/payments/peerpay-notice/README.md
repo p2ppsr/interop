@@ -13,6 +13,12 @@ public relay, customer data or vendor account participates.
 | [Published 2.9.0](observations/2026-12-22/published.json) | 20 | 18 | 8 |
 | [First provisional TS Stack #1978](observations/2026-12-22/candidate.json) | 42 | 4 | 0 |
 | [Revised provisional pack](observations/2026-12-22/revised.json) | 42 | 4 | 0 |
+| [Final route check](observations/2026-12-22/route-check.json) | 42 | 4 | 0 |
+
+[TS Stack d372e0d](https://github.com/bsv-blockchain/ts-stack/commit/d372e0dac7c3aee5841974e343f9938cfa20a3d9)
+repeats the same failures. A [separate repair control](../peerpay-vendor/README.md)
+keeps that exact TS package and changes the two Rust transport paths. Each
+direction then passes twice.
 
 The first provisional pack came from [0510c0e](https://github.com/bsv-blockchain/ts-stack/commit/0510c0ece16bae4ffbb2945465a48515f345f510).
 The package still declares 2.9.0. Its SHA-256 is
