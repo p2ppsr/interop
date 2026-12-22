@@ -18,6 +18,13 @@ Resolved npm dependencies, container images, operating systems, native applicati
 
 The synthesis package includes both original Apache-licensed material and the Open BSV imports above. Its package metadata points to these notices rather than representing the whole package as unrestricted Apache material.
 
+The [PeerPay notice replay](infra/payments/peerpay-notice/README.md) builds
+from local copies of [HandCash Desktop](https://github.com/HandCash/HANDCASH-DESKTOP/tree/673c531717245c6e1b78a3f1bfcd883ca11c9f4c)
+and the [TS Stack Message Box server](https://github.com/bsv-blockchain/ts-stack/tree/7adb874651059388195df550611fa05f13d1a674/infra/message-box-server).
+These pinned sources retain their upstream Apache-2.0 terms. The lab stores
+the adapter and synthetic results. Dependency licenses apply to each resolved
+artifact in the replay's npm and Cargo locks.
+
 ## Submitted artifacts and retained evidence
 
 `fixtures/artifacts/` contains compiled third-party application material with its own provenance. Software identified in `suts/`, raw third-party content retained under `journals/`, and referenced or archived binaries keep their original terms. Original TPNIL report prose and evaluation tooling use Apache-2.0; embedded third-party content does not acquire that license.

@@ -72,6 +72,15 @@ digest. All results carry `LAB_SELF_TEST_ONLY`. Native wallet qualification
 still requires admitted artifacts, controlled funding, authenticated services,
 UI observations and spendability evidence.
 
+## Exercise authenticated PeerPay notices
+
+The [PeerPay notice replay](../infra/payments/peerpay-notice/README.md)
+runs the TS client and pinned Rust payment routines over isolated fixtures.
+It separates route selection, relay acceptance, envelope support, spendability
+and receipt recovery. Each result set retains two attempts at each of 23
+conditions, including both unchanged vendor paths and the provisional adapter.
+These laboratory controls are independent of the 44 routing attempts above.
+
 ## Application source checks
 
 Two source plans run actual application code and its existing source tests:
