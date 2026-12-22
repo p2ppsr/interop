@@ -37,3 +37,13 @@ test('a rehashed result cannot hide a lost selection or an unexpected write', ()
     assert.throws(() => verify(result));
   }
 });
+
+test('the pack that funds known transactions preserves every storage switch result', () => {
+  const paired = load('known-transaction');
+  const revised = load('candidate');
+  verify(paired);
+  assert.deepEqual(paired.client, load('funded-candidate').client);
+  for (const field of ['driverSha256', 'verifierSha256', 'lockSha256', 'attemptsSha256']) {
+    assert.equal(paired[field], revised[field]);
+  }
+});

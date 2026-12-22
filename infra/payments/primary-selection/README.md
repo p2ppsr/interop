@@ -106,3 +106,8 @@ node "$lane/funded-spend.mjs" "$run/funded-published.json"
 node "$lane/funded-spend.mjs" "$run/funded-candidate.json" "$PACK" "$SHA256"
 node --test test/payment-funded-spend.test.mjs
 ```
+
+The [same package](observations/2026-12-22/known-transaction.json) also
+passed all 16 storage selection checks. The test compares the entire attempt
+digest with the earlier selection repair. CI replays the published baseline
+for both selection and spending, retaining the observations separately.

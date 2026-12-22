@@ -7,6 +7,7 @@ on:
       - 'infra/payments/**'
       - 'test/payment-notice.test.mjs'
       - 'test/payment-primary-selection.test.mjs'
+      - 'test/payment-funded-spend.test.mjs'
       - 'infra/plans/isi4-*-source-regressions.json'
       - 'src/payment-source-results.mjs'
       - 'src/component-qualification.mjs'
@@ -20,6 +21,7 @@ on:
       - 'infra/payments/**'
       - 'test/payment-notice.test.mjs'
       - 'test/payment-primary-selection.test.mjs'
+      - 'test/payment-funded-spend.test.mjs'
       - 'infra/plans/isi4-*-source-regressions.json'
       - 'src/payment-source-results.mjs'
       - 'src/component-qualification.mjs'
@@ -114,6 +116,7 @@ jobs:
           bash "$lane/prepare.sh" out/probe out/vendor
           node "$lane/run.mjs" out/stack out/probe/target/debug/peerpay-notice out/notice.json
           node "$lane/fallback.mjs" out/stack out/fallback.json
+          node "$lane/anointment.mjs" out/anointment.json
       - name: Retain the full matrix including failures and blocked cases
         if: always()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
@@ -122,6 +125,7 @@ jobs:
           path: |
             out/notice.json
             out/fallback.json
+            out/anointment.json
           if-no-files-found: warn
           retention-days: 90
   primary-selection:
@@ -145,11 +149,14 @@ jobs:
           mkdir -p out
           npm ci --prefix "$lane" --ignore-scripts
           node "$lane/run.mjs" out/primary-selection.json
+          node "$lane/funded-spend.mjs" out/funded-spend.json
       - name: Retain the storage matrix including failed selections
         if: always()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:
           name: primary-selection-${{ github.run_id }}-${{ github.run_attempt }}
-          path: out/primary-selection.json
+          path: |
+            out/primary-selection.json
+            out/funded-spend.json
           if-no-files-found: warn
           retention-days: 90

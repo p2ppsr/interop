@@ -118,3 +118,25 @@ Bitcoin and primitives crates. The SDK independently validates the signed
 payment and child spends. The TS restart test reconstructs clients over retained
 in-memory records. Full vendor HTTP sessions, disk durability, native wallet
 interfaces, real discovery, SPV and broadcast remain outside this test.
+
+## Selecting an existing inbox
+
+[Anointment replay](anointment.mjs) captures the signed PushDrop script
+from the actual host selection call. A separate sender rejects an advertisement
+signed by another identity and recognizes the original. The owner reopens with
+the matching spendable output on the second page. Each attempt stops at the
+request to fund a new output. No advertisement is funded or broadcast.
+
+In both repetitions the [published client](observations/2026-12-22/anointment-base.json)
+requested new funding on repeated selection and again during an outage.
+The [provisional client](observations/2026-12-22/anointment-review.json)
+read both pages, reused the original transaction ID and declined the offline
+request. Both observations use the same packages as the lost-reply test.
+The lookup directory and the basket are synthetic.
+
+Using the dependencies and empty output directory above, run
+
+```sh
+node "$lane/anointment.mjs" "$run/anointment-base.json"
+node "$lane/anointment.mjs" "$run/anointment-review.json" "$PACK"
+```

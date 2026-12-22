@@ -168,3 +168,27 @@ test('an interrupted HTTP fallback preserves one original and never silently rep
     })));
   }
 });
+
+test('a second host selection or unavailable directory cannot fund another advertisement', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { digest, hashJson } = await import('../src/json.mjs');
+  const dir = new URL('../infra/payments/peerpay-notice/', import.meta.url);
+  const read = name => readFile(new URL(name, dir));
+  const report = async name => JSON.parse(await read('observations/2026-12-22/' + name + '.json'));
+  for (const [file, comparison, revised] of [
+    ['anointment-base', 'published', false], ['anointment-review', 'single-attempt', true]
+  ]) {
+    const result = await report(file);
+    assert.equal(result.claim, 'LAB_SELF_TEST_ONLY');
+    assert.equal(result.externalRequests, 0);
+    assert.deepEqual(result.client, (await report(comparison)).client);
+    assert.equal(result.driver, digest(await read('anointment.mjs')));
+    assert.equal(result.attemptsSha256, hashJson(result.attempts));
+    assert.deepEqual(result.attempts, [1, 2].map(repetition => ({
+      repetition, wrongSignerRejected: true, verifiedRoutes: 1,
+      pages: revised ? [0, 1] : [0], reused: revised,
+      repeatFundingRequests: revised ? 0 : 1, outageFundingRequests: revised ? 0 : 1,
+      outcome: revised ? 'PASS' : 'FAIL'
+    })));
+  }
+});
