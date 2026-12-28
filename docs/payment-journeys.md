@@ -74,6 +74,12 @@ UI observations and spendability evidence.
 
 ## Exercise authenticated PeerPay notices
 
+The [inbox recovery replay](../infra/payments/peerpay-inbox/README.md)
+exercises the receiving application across authenticated HTTP, live
+arrivals, interrupted reads, reopen and bulk acceptance. The
+[December 28 Rust peer replay](../infra/payments/peerpay-current/README.md)
+separates successful receipt from a missing message ID on the return path.
+
 The [PeerPay notice replay](../infra/payments/peerpay-notice/README.md)
 runs the TS client and pinned Rust payment routines over isolated fixtures.
 It separates route selection, relay acceptance, envelope support, spendability

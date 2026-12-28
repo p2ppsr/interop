@@ -1,0 +1,967 @@
+{
+  "claim": "LAB_SELF_TEST_ONLY",
+  "schema": "tpnil-peerpay-inbox@1",
+  "serverIdGate": "7adb874651059388195df550611fa05f13d1a674",
+  "node": "v24.22.1",
+  "versions": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@mui/material": "5.18.0",
+    "@bsv/message-box-client": "2.10.0",
+    "@bsv/sdk": "4.4.0",
+    "@bsv/authsocket-client": "2.1.11"
+  },
+  "integrity": {
+    "react": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+    "react-dom": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+    "@mui/material": "sha512-bbH/HaJZpFtXGvWg3TsBWG4eyt3gah3E7nCNU8GLyRjVoWcA91Vm/T+sjHfUcwgJSw9iLtucfHBoq+qW/T30aA==",
+    "@bsv/message-box-client": "sha512-skMixl9zn8AdQ1YZPgmAZpgjrbV4AtPAXlx09lnxOSeXxS0k/qv6fj++ex+23bgR3KxPvNfK4roZo2QVst34pg==",
+    "@bsv/sdk": "sha512-FB/rf5Xz7qWFprE6XEHlea0uKv/sV+Nq7bQ4wfQtKB86imqdk0zwVuo6ygFWx7cMOep+m5YnRUL60yHbnw1QGQ==",
+    "@bsv/authsocket-client": "sha512-Y1PHmNzd2/Ry02t8iciGmGeJtTL239AP5lMSGNE3gvujA5dphHaNJKsEBYRME1hR+ZKDGYb/sUgZr7DF8wlB9Q=="
+  },
+  "sources": {
+    "lock": "1900e12f334993af83d9a941e482431c90d67f98b2bfbd1b6731ce0fabe23c63",
+    "App.tsx": "5dbc7df8f37489d2e5813e884e831725b400d90161bdde01750c5bd77dc620b0",
+    "components/PaymentList.tsx": "2851394e897ad2d07c5f390d075b742e9420a1d7d9c91d3cbc45535781152e71",
+    "components/SatoshiAmount.tsx": "7f38bf7fa17ba0cf4ca96c53caf9bc08b4d1ab79cd6fab3c0401485dda57a80e",
+    "utils/paymentCompatibility.ts": "a742e0c57ae75f0da60c6a4d9170c73dcdd0b92118fc36d0dc1785be8582f77d",
+    "utils/paymentTransaction.ts": "5248efa8d7f43611ec51702ed5d452beb67b2e4aa0c0c4cdbf338da150de9b8d",
+    "utils/byteArrayCompatibility.ts": "80ca64ddcfb2c576cf087148e37d4c7615e645c078597a8ec40b5dc4bd85b45e"
+  },
+  "drivers": {
+    "run.mjs": "da786f6c7cf46385442f889910ac4fea4b8edd30a5fb13074b436c8598a418d3",
+    "ui.mjs": "8ccd04685d3b882366c22a809e146d23d8f924c57b34d812240794d445d05ca9",
+    "relay.mjs": "1d5879e9156ffafbb66613e59b11f49e309858ce48aa9be17a9591e7d560e2bb",
+    "package-lock.json": "40046b7fbbe722f7315a916488bffa7be1b5b57551c1a1ca3c421b10d3fc642f",
+    "../peerpay-notice/fixture.mjs": "d25faf22e0f87c2380d679b0bef09d466793d732c9996525a649f57f7140a405",
+    "../peerpay-notice/relay.mjs": "c3ad726479fff2bd2bc34088dbea59f3390cb3d87c92b4c1badcc012626502b0",
+    "../peerpay-notice/package-lock.json": "35b9b8fde6b33e9c88cccf869744115b8d69418f4af2238f90f6ed02f388e1c2"
+  },
+  "attempts": [
+    {
+      "name": "receive",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "52f1d4f6f19ddf57d9fccf152b582090bef1d7da8d87587480c80af84d9159a3:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "52f1d4f6f19ddf57d9fccf152b582090bef1d7da8d87587480c80af84d9159a3:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-arrival",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "cafe23c80f372227beb6bce2f7775c268ae25fc6a18048b9163508aea71ce262:0",
+      "reason": "List displaced or duplicated a live arrival",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "repeated-notice",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "c4c0fa6616025786a63666ceeb32c874f5e167f41bb697eab36c2bdf5bed55a9:0",
+      "reason": "A completed arrival became actionable again",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 1,
+        "credits": [
+          "c4c0fa6616025786a63666ceeb32c874f5e167f41bb697eab36c2bdf5bed55a9:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 1
+      }
+    },
+    {
+      "name": "interrupted-ack",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "5bd66d8420f63409b308c66d6dd18ae33b94b61661808b3e7d7f5d1974cc947e:0",
+      "reason": "A completed payment reappeared after restart",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "5bd66d8420f63409b308c66d6dd18ae33b94b61661808b3e7d7f5d1974cc947e:0"
+        ],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          false
+        ],
+        "rows": 1
+      }
+    },
+    {
+      "name": "changed-after-review",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "69299f88033e4743b331b2cea2ab0b3f76f44f8ccaafa91efebae68a63cb5887:0",
+      "reason": "A different payment was submitted after review",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 1,
+        "credits": [
+          "33218b135fecab83eea67779d3e8ba3a102dac98a35cab1100804b38c153531d:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "foreground",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "f218781c3b20ecf029dbb393879f323dd43031829511887922ad6651e73f378e:0",
+      "reason": "List did not finish",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "rejoin",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "68ca50a16573baa3e5463d42a0f3ae49c859a4d08bc003a431cbe1369c7f897d:0",
+      "reason": "List did not finish",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "listener-refused",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "reason": "No action to restore live updates",
+      "observed": {
+        "subscriptions": 0,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 0,
+        "retained": 0,
+        "requests": [
+          "/listMessages"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-empty",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "5e3578f9f10fc2ada652e7a77410756e34736cf56590ad6729ed4e39f13d379a:0",
+      "reason": "List displaced or duplicated a live arrival",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-same",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "10765022a6fc11557903f813bac463cbe24666c3455955b11b5b0b3260e3085d:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "10765022a6fc11557903f813bac463cbe24666c3455955b11b5b0b3260e3085d:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-other",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "alternate": "a98cf43ec68a8844aa5d0d1be85ffb118f6a9bc6effb52ab3c8e0b79797183ac:0",
+      "original": "a1e7ddf443e8e580030c1cf522cddb4364e373051b2b0a8bdaee82475a8ea028:0",
+      "reason": "List displaced or duplicated a live arrival",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 2,
+        "retained": 2,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 1
+      }
+    },
+    {
+      "name": "late-accepted",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "1caf355b11b7a674b5b682f6b9f4c7f697698c2f8f2863887f35540d4b1517a8:0",
+      "reason": "A delayed response restored an accepted row",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 1,
+        "credits": [
+          "1caf355b11b7a674b5b682f6b9f4c7f697698c2f8f2863887f35540d4b1517a8:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 1
+      }
+    },
+    {
+      "name": "retry-same",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "77d32395497f451d62ec7e0edbb1119fa38515eaa8a1c3fba8a8e124430597eb:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "77d32395497f451d62ec7e0edbb1119fa38515eaa8a1c3fba8a8e124430597eb:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-other",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "alternate": "4eaac59b69a749ca8b66feb688540efd8c0ec3f67b7234b4833ad1feb26a64bf:0",
+      "original": "2973e38a21abcf44279f4aeb8ba40b2c8374390913967e4e9039d8a5dd232991:0",
+      "reason": "List displaced or duplicated a live arrival",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 2,
+        "retained": 2,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 1
+      }
+    },
+    {
+      "name": "retry-accepted",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "9a7325e19e19b1bffe18ad1aaa102af17c23cdc05ca9c4f2d8ac519e4f9d98a3:0",
+      "reason": "A delayed response restored an accepted row",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 1,
+        "credits": [
+          "9a7325e19e19b1bffe18ad1aaa102af17c23cdc05ca9c4f2d8ac519e4f9d98a3:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 1
+      }
+    },
+    {
+      "name": "retry-fail",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "1c93c6400888c7f42aa6dbf4204c12272c7464d6711760fe6db9ec67a206261f:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "1c93c6400888c7f42aa6dbf4204c12272c7464d6711760fe6db9ec67a206261f:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "after-ready",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "7cf085d43c4e9635d61d1bde5daad2849d84644ae797e3cba1de95f4e651392f:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "7cf085d43c4e9635d61d1bde5daad2849d84644ae797e3cba1de95f4e651392f:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "reused-id",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "a48f98625082cd5c6dc1f4363f275f92e781029144382b5cbb711189799c968d:0",
+      "alternate": "1e089bdc9029c09956cac190c0e96d58668fd3cc9bf828b22ae2e86e4c947ee0:0",
+      "observed": {
+        "subscriptions": 3,
+        "attempts": 2,
+        "credits": [
+          "1e089bdc9029c09956cac190c0e96d58668fd3cc9bf828b22ae2e86e4c947ee0:0",
+          "a48f98625082cd5c6dc1f4363f275f92e781029144382b5cbb711189799c968d:0"
+        ],
+        "signatures": 2,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true,
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "legacy-beef",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "6c571a0768822639d0fe4d6ae2b052d31e738215d36ecd7125b98a18f383f3b1:0",
+      "reason": "Credit was not confirmed in the application",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "acks": [],
+        "rows": 1
+      }
+    },
+    {
+      "name": "receive",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "0305f0ad9b9f75f5e3c6f81e2aff7bb5eb6ccb6b22e59b4720b708c3f5c5aa43:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "0305f0ad9b9f75f5e3c6f81e2aff7bb5eb6ccb6b22e59b4720b708c3f5c5aa43:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-arrival",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "e3ba89f020c26db2a5e82e8fcc89587ca06dcbce70c5dfff3db0356d59232ff3:0",
+      "reason": "List displaced or duplicated a live arrival",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "repeated-notice",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "f788c39d7fa43166a07573f24ac77463469665c9069f85c263c102d58073b3db:0",
+      "reason": "A completed arrival became actionable again",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 1,
+        "credits": [
+          "f788c39d7fa43166a07573f24ac77463469665c9069f85c263c102d58073b3db:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 1
+      }
+    },
+    {
+      "name": "interrupted-ack",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "8ca49cb340fc78edbe1bb1ccd1b8ae720f881ef38d9138e05d8ee7ca96c88eed:0",
+      "reason": "A completed payment reappeared after restart",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "8ca49cb340fc78edbe1bb1ccd1b8ae720f881ef38d9138e05d8ee7ca96c88eed:0"
+        ],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          false
+        ],
+        "rows": 1
+      }
+    },
+    {
+      "name": "changed-after-review",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "eda8ee76510d31d079ac91152fd9decb39004ecaec578ae84f7273b831b1f1e9:0",
+      "reason": "A different payment was submitted after review",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 1,
+        "credits": [
+          "d80ea4e28968a1841c64274ae863851b2f32d1765816200962d1abf2c7cf82d7:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "foreground",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "98c87b29896282a7372803df194f4ebf433282cb7445f5ce4d19aa0f645cd010:0",
+      "reason": "List did not finish",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "rejoin",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "031d178a47845141173c660cd82039a5ab54490afcdae2605be5e2933108a627:0",
+      "reason": "List did not finish",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "listener-refused",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "reason": "No action to restore live updates",
+      "observed": {
+        "subscriptions": 0,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 0,
+        "retained": 0,
+        "requests": [
+          "/listMessages"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-empty",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "b3cc77c086598852a9a5538b744dad3d4dbb08f98e66bada866462216cd2532d:0",
+      "reason": "List displaced or duplicated a live arrival",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-same",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "32cce1ba986f3b43e4b159a55891de537e3caf229face0047dbadbe0609f5dd5:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "32cce1ba986f3b43e4b159a55891de537e3caf229face0047dbadbe0609f5dd5:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-other",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "alternate": "f59770a0fdda40db6e5223363339b4b2b235f0abc894e6e6ed71e74ddc890516:0",
+      "original": "2eae5b35fbcb9267eb631eca4089ebf1f339ae506a639eacb679a7da2f3e153b:0",
+      "reason": "List displaced or duplicated a live arrival",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 2,
+        "retained": 2,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 1
+      }
+    },
+    {
+      "name": "late-accepted",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "8aa3e14fefd8a751b1bd8239a3671622e22d0fd5b1bd3830de169293fbf54a82:0",
+      "reason": "A delayed response restored an accepted row",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 1,
+        "credits": [
+          "8aa3e14fefd8a751b1bd8239a3671622e22d0fd5b1bd3830de169293fbf54a82:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 1
+      }
+    },
+    {
+      "name": "retry-same",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "7e7ee3cb4732dcbde5361359f3b0585e6f9e1493f000f35d59dc023e14c49fec:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "7e7ee3cb4732dcbde5361359f3b0585e6f9e1493f000f35d59dc023e14c49fec:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-other",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "alternate": "508d5e490c674d7056824835264e7a48ef32ec879bdc67fca78ef544d16d67a2:0",
+      "original": "bc13a7c795bb2463a97e1c3221e81da8127adf831798fdc1facf9dd66e3c2c74:0",
+      "reason": "List displaced or duplicated a live arrival",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 2,
+        "retained": 2,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "acks": [],
+        "rows": 1
+      }
+    },
+    {
+      "name": "retry-accepted",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "6ba30bd3db9c6ce1fcc53002d7de9e633cd19b6990047c0a2a4f1a52a5ddda9e:0",
+      "reason": "A delayed response restored an accepted row",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 1,
+        "credits": [
+          "6ba30bd3db9c6ce1fcc53002d7de9e633cd19b6990047c0a2a4f1a52a5ddda9e:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 1
+      }
+    },
+    {
+      "name": "retry-fail",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "a493e804bfb6b0ca8115f22ed0882ff712f06a88130bd7e6ff8fbf4ca442b58a:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "a493e804bfb6b0ca8115f22ed0882ff712f06a88130bd7e6ff8fbf4ca442b58a:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "after-ready",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "fea25cf3b77dfa25bc27a4fc5ba1c937b60f5137fd1a1b2b19302a453e209db0:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "fea25cf3b77dfa25bc27a4fc5ba1c937b60f5137fd1a1b2b19302a453e209db0:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "reused-id",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "8daa195ffcc1c92302464b1a07c4da563399039ee150f3afc6309de29666987f:0",
+      "alternate": "df7636a75ce7110a1c6189d3fc3a83ea062d020ba0157f7c636ffa73a7ea0e9e:0",
+      "observed": {
+        "subscriptions": 3,
+        "attempts": 2,
+        "credits": [
+          "df7636a75ce7110a1c6189d3fc3a83ea062d020ba0157f7c636ffa73a7ea0e9e:0",
+          "8daa195ffcc1c92302464b1a07c4da563399039ee150f3afc6309de29666987f:0"
+        ],
+        "signatures": 2,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true,
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "legacy-beef",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "587e617b4549cde3deb23fd7108e1f287936ce79832c3255ca63ac106e3e6fac:0",
+      "reason": "Credit was not confirmed in the application",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "acks": [],
+        "rows": 1
+      }
+    }
+  ],
+  "attemptsSha256": "a40aa1de5687e5ad38c38c82c72965a691d63e43476bff128a0683cd6114ec74"
+}

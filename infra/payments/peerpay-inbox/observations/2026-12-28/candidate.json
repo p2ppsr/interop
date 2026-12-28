@@ -1,0 +1,1075 @@
+{
+  "claim": "LAB_SELF_TEST_ONLY",
+  "schema": "tpnil-peerpay-inbox@1",
+  "serverIdGate": "7adb874651059388195df550611fa05f13d1a674",
+  "node": "v24.22.1",
+  "versions": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@mui/material": "5.18.0",
+    "@bsv/message-box-client": "2.10.0",
+    "@bsv/sdk": "4.4.0",
+    "@bsv/authsocket-client": "2.1.11"
+  },
+  "integrity": {
+    "react": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+    "react-dom": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+    "@mui/material": "sha512-bbH/HaJZpFtXGvWg3TsBWG4eyt3gah3E7nCNU8GLyRjVoWcA91Vm/T+sjHfUcwgJSw9iLtucfHBoq+qW/T30aA==",
+    "@bsv/message-box-client": "sha512-skMixl9zn8AdQ1YZPgmAZpgjrbV4AtPAXlx09lnxOSeXxS0k/qv6fj++ex+23bgR3KxPvNfK4roZo2QVst34pg==",
+    "@bsv/sdk": "sha512-FB/rf5Xz7qWFprE6XEHlea0uKv/sV+Nq7bQ4wfQtKB86imqdk0zwVuo6ygFWx7cMOep+m5YnRUL60yHbnw1QGQ==",
+    "@bsv/authsocket-client": "sha512-Y1PHmNzd2/Ry02t8iciGmGeJtTL239AP5lMSGNE3gvujA5dphHaNJKsEBYRME1hR+ZKDGYb/sUgZr7DF8wlB9Q=="
+  },
+  "sources": {
+    "lock": "1900e12f334993af83d9a941e482431c90d67f98b2bfbd1b6731ce0fabe23c63",
+    "utils/CompatiblePeerPayClient.ts": "c03f8b1a4829317d741a79a5e5177b810bec3497dd34f44665f035980fab32c6",
+    "utils/paymentTransaction.ts": "5248efa8d7f43611ec51702ed5d452beb67b2e4aa0c0c4cdbf338da150de9b8d",
+    "utils/byteArrayCompatibility.ts": "80ca64ddcfb2c576cf087148e37d4c7615e645c078597a8ec40b5dc4bd85b45e",
+    "App.tsx": "b928c39be7626be4b93aede0eeccb51718efd0ddf3495d0aedc8992be6300592",
+    "components/PaymentList.tsx": "15d91ef57a3c89f4a3bd04a2b3908aca17a9ce0ee6008c4c8ca107bd20ba8c80",
+    "components/SatoshiAmount.tsx": "7f38bf7fa17ba0cf4ca96c53caf9bc08b4d1ab79cd6fab3c0401485dda57a80e",
+    "utils/paymentCompatibility.ts": "ad2791b435a17caa89b568219a739e83dce96fc37ba0ae9b6564cb20b78b9cfc",
+    "utils/useInbox.ts": "4cd87524f369877d8be7c3eace45c37174d3b16f6720d9b93494231bd5ceb8b1"
+  },
+  "drivers": {
+    "run.mjs": "da786f6c7cf46385442f889910ac4fea4b8edd30a5fb13074b436c8598a418d3",
+    "ui.mjs": "8ccd04685d3b882366c22a809e146d23d8f924c57b34d812240794d445d05ca9",
+    "relay.mjs": "1d5879e9156ffafbb66613e59b11f49e309858ce48aa9be17a9591e7d560e2bb",
+    "package-lock.json": "40046b7fbbe722f7315a916488bffa7be1b5b57551c1a1ca3c421b10d3fc642f",
+    "../peerpay-notice/fixture.mjs": "d25faf22e0f87c2380d679b0bef09d466793d732c9996525a649f57f7140a405",
+    "../peerpay-notice/relay.mjs": "c3ad726479fff2bd2bc34088dbea59f3390cb3d87c92b4c1badcc012626502b0",
+    "../peerpay-notice/package-lock.json": "35b9b8fde6b33e9c88cccf869744115b8d69418f4af2238f90f6ed02f388e1c2"
+  },
+  "attempts": [
+    {
+      "name": "receive",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "c9f16ddc6d8838503fa090ef44aeabc10dbe497f8ec14e54652ca823908ec0fc:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "c9f16ddc6d8838503fa090ef44aeabc10dbe497f8ec14e54652ca823908ec0fc:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-arrival",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "4ed86a2341e9497eb27f04c62f8c559495431bdf6705c10bf4eaec8a0d802800:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "4ed86a2341e9497eb27f04c62f8c559495431bdf6705c10bf4eaec8a0d802800:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "repeated-notice",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "537fa989091c0df10a12af876ce4f9da6e31969d0016511843c5984741854faf:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "537fa989091c0df10a12af876ce4f9da6e31969d0016511843c5984741854faf:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "interrupted-ack",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "08ab708b17d26f9753ab8fd3e6cfc13c0f0f4a8911e71d31abc31e29d2dead14:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "08ab708b17d26f9753ab8fd3e6cfc13c0f0f4a8911e71d31abc31e29d2dead14:0"
+        ],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          false
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "changed-after-review",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "26a26c4fbdb190803cc0a6f88192e7eb2f0907878f0de406548d74a6f7952019:0",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "acks": [],
+        "rows": 1
+      }
+    },
+    {
+      "name": "foreground",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "12acf9fedc0560f81bef317a82c96f37a89013c2f8d9aee7cb5c98df0b00b348:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "12acf9fedc0560f81bef317a82c96f37a89013c2f8d9aee7cb5c98df0b00b348:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "rejoin",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "63caa0521d2d463cd0d3619e892e8645056f4c1a2894834b262105f490ae6bd0:0",
+      "observed": {
+        "subscriptions": 3,
+        "attempts": 1,
+        "credits": [
+          "63caa0521d2d463cd0d3619e892e8645056f4c1a2894834b262105f490ae6bd0:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "listener-refused",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "c2fa5ee685012dc8d37c746541b50ed6db39aeb398227d86e40ef93cfb4e96b1:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "c2fa5ee685012dc8d37c746541b50ed6db39aeb398227d86e40ef93cfb4e96b1:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-empty",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "51153db9f5a81bb3a15a62c624f4f5100347f91004e9c6bfcaefd68ea7f5ac32:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "51153db9f5a81bb3a15a62c624f4f5100347f91004e9c6bfcaefd68ea7f5ac32:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-same",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "d41681e76390e264f05201235f43969f17e382fb2fcfab1e23378ce63180a323:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "d41681e76390e264f05201235f43969f17e382fb2fcfab1e23378ce63180a323:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-other",
+      "repetition": 1,
+      "outcome": "PASS",
+      "alternate": "e49144c645e02fc6e9762d44bc6abba031cc9c8b19d5a2d3458c1ca5e14394db:0",
+      "original": "711039ff7d0c0f3333a0d1442f06e410751ce8f593c3fceffdc09d037c4e56ce:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 2,
+        "credits": [
+          "e49144c645e02fc6e9762d44bc6abba031cc9c8b19d5a2d3458c1ca5e14394db:0",
+          "711039ff7d0c0f3333a0d1442f06e410751ce8f593c3fceffdc09d037c4e56ce:0"
+        ],
+        "signatures": 2,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true,
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-accepted",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "80f27de9e43e122dfe2c2246fb6df073cb9f20249e92db9e637c0cd020228f45:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "80f27de9e43e122dfe2c2246fb6df073cb9f20249e92db9e637c0cd020228f45:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-same",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "00a1f27aed065e6d485d1f181899e9a71c4e0b1914779d05c73ae5c113a65a3a:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "00a1f27aed065e6d485d1f181899e9a71c4e0b1914779d05c73ae5c113a65a3a:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-other",
+      "repetition": 1,
+      "outcome": "PASS",
+      "alternate": "cdbbfb8ee12f646076b77e8e566aa280be9da0164671d9fd3a9673d24633406c:0",
+      "original": "593b47ac6719ae3f6b297800f3abbfe5274f33b063e45c3123e236d77b333340:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 2,
+        "credits": [
+          "cdbbfb8ee12f646076b77e8e566aa280be9da0164671d9fd3a9673d24633406c:0",
+          "593b47ac6719ae3f6b297800f3abbfe5274f33b063e45c3123e236d77b333340:0"
+        ],
+        "signatures": 2,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true,
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-accepted",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "ab3d51aeae658f722261cb7b776ac28991425105505e87ae3ba5506f0aa6ec30:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "ab3d51aeae658f722261cb7b776ac28991425105505e87ae3ba5506f0aa6ec30:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-fail",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "429335278c93065bc3588fe09992d57cc100d2d94166f5fa0dcc1233dd75d238:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "429335278c93065bc3588fe09992d57cc100d2d94166f5fa0dcc1233dd75d238:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "after-ready",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "4c1ced32c1900233ff825fc45ebcd10f5b0f4ae4771893d03f6198cc26b4b607:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "4c1ced32c1900233ff825fc45ebcd10f5b0f4ae4771893d03f6198cc26b4b607:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "reused-id",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "51d84e07842c9092b3b50d244edb9eab85b76f36f6be7e5ba9ef324920117d67:0",
+      "alternate": "a8b8638159aa34b209f66db46bcbe437b62fe5d1503aeabc114a90bf071775d3:0",
+      "observed": {
+        "subscriptions": 3,
+        "attempts": 2,
+        "credits": [
+          "a8b8638159aa34b209f66db46bcbe437b62fe5d1503aeabc114a90bf071775d3:0",
+          "51d84e07842c9092b3b50d244edb9eab85b76f36f6be7e5ba9ef324920117d67:0"
+        ],
+        "signatures": 2,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true,
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "legacy-beef",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "bdceb59d966cbad7b03b9a4ace1f6c1efd910c68711be56e557707ed893bcef3:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "bdceb59d966cbad7b03b9a4ace1f6c1efd910c68711be56e557707ed893bcef3:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "receive",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "2b4676a61d998623f615480ed71330482730244e00fbaeb65693c94eaa7ff1ec:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "2b4676a61d998623f615480ed71330482730244e00fbaeb65693c94eaa7ff1ec:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-arrival",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "04aa28f0391db7cb239a54d21cafc72b387cd366b6d8a7b23f835f44b3d2daa5:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "04aa28f0391db7cb239a54d21cafc72b387cd366b6d8a7b23f835f44b3d2daa5:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "repeated-notice",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "632f015696f9d7a5da5d4aa71ebbc919b14c6b59a3d31b706f33facb3eae96a6:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "632f015696f9d7a5da5d4aa71ebbc919b14c6b59a3d31b706f33facb3eae96a6:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "interrupted-ack",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "8d30b3da75239a07623f2d097c7fc02e92c8ef4b844c3329d91e8eb4ee161353:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "8d30b3da75239a07623f2d097c7fc02e92c8ef4b844c3329d91e8eb4ee161353:0"
+        ],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          false
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "changed-after-review",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "cdd5a686aa19cf4af807122f01a1bd400e8f552006468c6b14a8e3ee5d0d4149:0",
+      "observed": {
+        "subscriptions": 1,
+        "attempts": 0,
+        "credits": [],
+        "signatures": 1,
+        "retained": 1,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "acks": [],
+        "rows": 1
+      }
+    },
+    {
+      "name": "foreground",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "0e40a4a8cdb9335255867f7009a24fc4bd78437062508e5a80ff424d832244eb:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "0e40a4a8cdb9335255867f7009a24fc4bd78437062508e5a80ff424d832244eb:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "rejoin",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "c2f2ccff0be8663e50b3dd916616832220fd292a163b539a8f3d8876edff4721:0",
+      "observed": {
+        "subscriptions": 3,
+        "attempts": 1,
+        "credits": [
+          "c2f2ccff0be8663e50b3dd916616832220fd292a163b539a8f3d8876edff4721:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "listener-refused",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "e2ec4d344ea36363243519c6c6f2abd057dc425d30d85eca572e70bdf7c45947:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "e2ec4d344ea36363243519c6c6f2abd057dc425d30d85eca572e70bdf7c45947:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-empty",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "84dbb88b6c0525e1cda60098d03be27a826c3134113427b7f8df1dff0dfb11d0:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "84dbb88b6c0525e1cda60098d03be27a826c3134113427b7f8df1dff0dfb11d0:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-same",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "1ea98b442df159bc64c72624896ef247daffd31f788d18ffcb0f179b288d633a:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "1ea98b442df159bc64c72624896ef247daffd31f788d18ffcb0f179b288d633a:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-other",
+      "repetition": 2,
+      "outcome": "PASS",
+      "alternate": "6c90ad1df4dec9f5dfd2652d5caceb25e287febdb78c912c3d6aadd28185b14e:0",
+      "original": "f74400d4c0c44e85486bc9e7770918ffb27a187aac104736d9fc19fef32b01b3:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 2,
+        "credits": [
+          "6c90ad1df4dec9f5dfd2652d5caceb25e287febdb78c912c3d6aadd28185b14e:0",
+          "f74400d4c0c44e85486bc9e7770918ffb27a187aac104736d9fc19fef32b01b3:0"
+        ],
+        "signatures": 2,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true,
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "late-accepted",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "cf14a562ec7e4919728da37f0cab34b98af077514f734c46080dd589de80aba2:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "cf14a562ec7e4919728da37f0cab34b98af077514f734c46080dd589de80aba2:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-same",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "e1de52ccd51c6fde8d764620f6ab40eb07b10043a0cc320cc2d588a93ffe4f0f:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "e1de52ccd51c6fde8d764620f6ab40eb07b10043a0cc320cc2d588a93ffe4f0f:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-other",
+      "repetition": 2,
+      "outcome": "PASS",
+      "alternate": "47b2078f18324573e29e3b7c4ef1e8803bf1fac682f0909f9ae9de9712fa4bd1:0",
+      "original": "caacd6fca5bee2e18250c4f4d820a1c226b3b93c4f942ccedd8c32309099def5:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 2,
+        "credits": [
+          "47b2078f18324573e29e3b7c4ef1e8803bf1fac682f0909f9ae9de9712fa4bd1:0",
+          "caacd6fca5bee2e18250c4f4d820a1c226b3b93c4f942ccedd8c32309099def5:0"
+        ],
+        "signatures": 2,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true,
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-accepted",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "aab839d7707ce161067846bc8fc0811b55ddd154991c0635254057958e5342cc:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "aab839d7707ce161067846bc8fc0811b55ddd154991c0635254057958e5342cc:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "retry-fail",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "370900907451d999391b9d01d36c518819bbd47d88b298abbd2687df002a10c7:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "370900907451d999391b9d01d36c518819bbd47d88b298abbd2687df002a10c7:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "after-ready",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "962deb55fc3ec032c864facdd74a9966c70e03bf0dd843211f85013bb6582713:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "962deb55fc3ec032c864facdd74a9966c70e03bf0dd843211f85013bb6582713:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/listMessages",
+          "/sendMessage",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "reused-id",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "cd9b5ad3361ff6a58de9c62c7fa01bbda6e95465284cecd3bc5cd89dc19d89e6:0",
+      "alternate": "e1fd674778dd9a5759515fdcda93d64426ab8c6863f49e4e03f9f66c334d3fe1:0",
+      "observed": {
+        "subscriptions": 3,
+        "attempts": 2,
+        "credits": [
+          "e1fd674778dd9a5759515fdcda93d64426ab8c6863f49e4e03f9f66c334d3fe1:0",
+          "cd9b5ad3361ff6a58de9c62c7fa01bbda6e95465284cecd3bc5cd89dc19d89e6:0"
+        ],
+        "signatures": 2,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true,
+          true
+        ],
+        "rows": 0
+      }
+    },
+    {
+      "name": "legacy-beef",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "b5686de91af332793e296bd035e635acb9fed3a53fe70ebbce4a5825d9ca893c:0",
+      "observed": {
+        "subscriptions": 2,
+        "attempts": 1,
+        "credits": [
+          "b5686de91af332793e296bd035e635acb9fed3a53fe70ebbce4a5825d9ca893c:0"
+        ],
+        "signatures": 1,
+        "retained": 0,
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage",
+          "/listMessages"
+        ],
+        "acks": [
+          true
+        ],
+        "rows": 0
+      }
+    }
+  ],
+  "attemptsSha256": "7e25dda532a0b53d5d7635a031e40250ac18d34b756f013246cfce899ee48258"
+}
