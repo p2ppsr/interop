@@ -115,12 +115,17 @@ async function exercise({ WalletStorageManager, StorageIdb }, variant, repetitio
       };
     }
     for (const db of providers) {
-      const apply = db.setActive.bind(db);
-      db.setActive = async (...args) => {
-        row.calls.push(label(db.getSettings().storageIdentityKey));
-        if ((refusing && db === second) || (source && db === first)) return 1;
-        return apply(...args);
-      };
+      // Newer providers use conditional writes on both stores. Drop the
+      // actual write while returning that interface's success value.
+      for (const [method, success] of [['setActive', 1], ['compareAndSetActive', true]]) {
+        if (typeof db[method] !== 'function') continue;
+        const apply = db[method].bind(db);
+        db[method] = async (...args) => {
+          row.calls.push(label(db.getSettings().storageIdentityKey));
+          if ((refusing && db === second) || (source && db === first)) return success;
+          return apply(...args);
+        };
+      }
     }
     try {
       await manager.setActive(same ? local : other);

@@ -47,3 +47,16 @@ test('the pack that funds known transactions preserves every storage switch resu
     assert.equal(paired[field], revised[field]);
   }
 });
+
+test('conditional primary writes reach both lost-write probes before reopen', async () => {
+  const { digest } = await import('../src/json.mjs');
+  const result = load('../2026-12-28/combined');
+  verify(result);
+  assert.equal(result.driverSha256, digest(readFileSync(new URL('../../run.mjs', dir))));
+  assert.equal(result.client.sha256, '137f6e72c199a286200d9c9e31bc8dedf6fedb85489c2b03c3e3aeb5d32adb91');
+  assert.deepEqual(result.summary, { PASS: 16, FAIL: 0, BLOCKED: 0 });
+  for (const row of result.attempts) {
+    if (row.variant === 'accepted-without-writing') assert.deepEqual(row.calls, ['local', 'backup']);
+    if (row.variant === 'source-drops-selection') assert.deepEqual(row.calls, ['local']);
+  }
+});

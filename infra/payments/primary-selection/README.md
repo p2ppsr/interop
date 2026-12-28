@@ -111,3 +111,13 @@ The [same package](observations/2026-12-22/known-transaction.json) also
 passed all 16 storage selection checks. The test compares the entire attempt
 digest with the earlier selection repair. CI replays the published baseline
 for both selection and spending, retaining the observations separately.
+
+## Conditional writes
+
+The [3.0.0 replay with SDK 4.4.0](observations/2026-12-28/combined.json)
+uses the [packed candidate driver](../packed-candidate/README.md). Newer
+providers call `compareAndSetActive` during selection. The fault injector
+must intercept both that operation and `setActive` to reproduce an acknowledged
+but lost write. With both paths exercised, the candidate passed all 16 cases.
+The source-side drop stopped before the backup write. The destination-side
+drop prevented authorization across reopen. The scoring rules are unchanged.
