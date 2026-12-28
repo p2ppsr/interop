@@ -1,0 +1,104 @@
+{
+  "claim": "LAB_SELF_TEST_ONLY",
+  "schema": "tpnil-peerpay-current@1",
+  "serverIdGate": "7adb874651059388195df550611fa05f13d1a674",
+  "handcash": "b3198c062b52daa92e96bfe62f04acf3bc650004",
+  "node": "v24.22.1",
+  "probeSha256": "49ac3cb060ba007355504ef6ba92501bd5d1c725ced929eef58626310c89b187",
+  "artifacts": {
+    "@bsv/message-box-client": {
+      "version": "2.10.0",
+      "integrity": "sha512-skMixl9zn8AdQ1YZPgmAZpgjrbV4AtPAXlx09lnxOSeXxS0k/qv6fj++ex+23bgR3KxPvNfK4roZo2QVst34pg=="
+    },
+    "@bsv/sdk": {
+      "version": "4.4.0",
+      "integrity": "sha512-FB/rf5Xz7qWFprE6XEHlea0uKv/sV+Nq7bQ4wfQtKB86imqdk0zwVuo6ygFWx7cMOep+m5YnRUL60yHbnw1QGQ=="
+    }
+  },
+  "driver": {
+    "run.mjs": "dce6090765b82806d15ed0ded3b8b457416abfd3af38620025b57606042c56e0",
+    "prepare.sh": "df8bb2438d92463c8742239daeae8a1855eef96fcf6795c077b6ba1d1ee855c8",
+    "Cargo.lock": "620ef2cdd9637bc4844245d463eccfcff7e4f48d58b8209eea376e35ac392d0a",
+    "../peerpay-notice/relay.mjs": "c3ad726479fff2bd2bc34088dbea59f3390cb3d87c92b4c1badcc012626502b0",
+    "../peerpay-notice/fixture.mjs": "d25faf22e0f87c2380d679b0bef09d466793d732c9996525a649f57f7140a405",
+    "../peerpay-notice/peerpay.rs": "ad23325b278cf4fe5bc8e86e0f63d040641591dada8c0dd5cbb0036a0dcb61d5",
+    "../peerpay-notice/package-lock.json": "35b9b8fde6b33e9c88cccf869744115b8d69418f4af2238f90f6ed02f388e1c2"
+  },
+  "attempts": [
+    {
+      "direction": "ts-rust",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "d5cb52b6132d997798325d8bf645b22a354694883d4f5d14286ac50758195dda:0",
+      "verifiedSpend": true,
+      "routes": [
+        "/sendMessage"
+      ]
+    },
+    {
+      "direction": "rust-ts",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "original": "7b71ddf661721f722863cb192dca0563d703b07631749b5ebe4b2e0420c574b4:1",
+      "vendorId": false,
+      "http": 400,
+      "code": "ERR_MESSAGEID_REQUIRED",
+      "routes": [
+        "/sendMessage"
+      ]
+    },
+    {
+      "direction": "rust-ts-id-control",
+      "repetition": 1,
+      "outcome": "PASS",
+      "original": "7b71ddf661721f722863cb192dca0563d703b07631749b5ebe4b2e0420c574b4:1",
+      "vendorId": false,
+      "http": 200,
+      "verifiedSpend": true,
+      "routes": [
+        "/sendMessage",
+        "/listMessages",
+        "/listMessages",
+        "/acknowledgeMessage"
+      ]
+    },
+    {
+      "direction": "ts-rust",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "3e60cec01d8b0aff3b49dfcfdb7b425d7f1fdd9bba395f7e292a1e12c9c10b68:0",
+      "verifiedSpend": true,
+      "routes": [
+        "/sendMessage"
+      ]
+    },
+    {
+      "direction": "rust-ts",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "original": "d2d287b8a09142542b69a1102078474a4993385aaa4dbf4f584aac94b2e60b48:1",
+      "vendorId": false,
+      "http": 400,
+      "code": "ERR_MESSAGEID_REQUIRED",
+      "routes": [
+        "/sendMessage"
+      ]
+    },
+    {
+      "direction": "rust-ts-id-control",
+      "repetition": 2,
+      "outcome": "PASS",
+      "original": "d2d287b8a09142542b69a1102078474a4993385aaa4dbf4f584aac94b2e60b48:1",
+      "vendorId": false,
+      "http": 200,
+      "verifiedSpend": true,
+      "routes": [
+        "/sendMessage",
+        "/listMessages",
+        "/listMessages",
+        "/acknowledgeMessage"
+      ]
+    }
+  ],
+  "attemptsSha256": "1215fbf6db02df959e0dad23a465ec2f4c1a07969b99281fb1594804f01fa25d"
+}
