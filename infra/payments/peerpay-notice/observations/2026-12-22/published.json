@@ -1,0 +1,842 @@
+{
+  "schema": "tpnil-peerpay-notice@1",
+  "claim": "LAB_SELF_TEST_ONLY",
+  "profile": "published",
+  "completed": "2026-12-22T17:25:35.000Z",
+  "node": "v24.22.1",
+  "platform": "darwin-arm64",
+  "sdk": "4.3.0",
+  "serverIdGate": "7adb874651059388195df550611fa05f13d1a674",
+  "handcash": "673c531717245c6e1b78a3f1bfcd883ca11c9f4c",
+  "probeSha256": "4210af42fa4806e31144009e1162ed54ffdb1155f4bab60cd61579500d612f97",
+  "driverSha256": "6a4c991391bfb92071b89ad9b1061420412c56e8d0ad18c605f5484645cbcfa5",
+  "driver": {
+    "prepare.sh": "0bc3b2365cc44812d6ae7153654bd8b5a97aa2e213f746506bf51f0965a5099c",
+    "Cargo.lock": "5ef88c238f03cea39f281ce6ce2997fcc8d707abe9183f61cc189a024916b8e6",
+    "peerpay.rs": "ad23325b278cf4fe5bc8e86e0f63d040641591dada8c0dd5cbb0036a0dcb61d5",
+    "package.json": "8f7fdc596173dabf929f845038af84ca01fddbfd0d1a28662b0afb77664dfcc5",
+    "package-lock.json": "35b9b8fde6b33e9c88cccf869744115b8d69418f4af2238f90f6ed02f388e1c2",
+    "run.mjs": "5044a241298278700f87295542de6a6e36aa441204826f3d630c9ab4a595fc77",
+    "exercise.mjs": "6f9e031fa9e62e8d0503980be451e5becb5e14b61c6f20f1a77dcb946b496279",
+    "fixture.mjs": "d25faf22e0f87c2380d679b0bef09d466793d732c9996525a649f57f7140a405",
+    "relay.mjs": "c3ad726479fff2bd2bc34088dbea59f3390cb3d87c92b4c1badcc012626502b0",
+    "matrix.mjs": "490206c6fddd829803dc4dbf42a8f37aac3a24669655766a3ad4e21b42a03568"
+  },
+  "client": {
+    "name": "@bsv/message-box-client",
+    "version": "2.9.0",
+    "integrity": "sha512-Xv+2F0JpaQEgvKPvo9hyJyVniK8ZEh1Wq+wKM3rU0bD8yhJSh2AhVGFeXDzRRTaQ/uRaEg5tMTyuowo7ydE+vw=="
+  },
+  "summary": {
+    "PASS": 20,
+    "FAIL": 18,
+    "BLOCKED": 8
+  },
+  "attemptsSha256": "12e659b86ab0ea81bb03d1321ee877d3b04c95d1a39522019fbfb7e8087405b1",
+  "attempts": [
+    {
+      "name": "rust-local-control",
+      "repetition": 1,
+      "outcome": "PASS",
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "ts-local-control",
+      "repetition": 1,
+      "outcome": "PASS",
+      "output": "1fe91afeb8c66dfdd77dbb0e0ed7ba5bde53c21c0ca744f879051ee0f4ae686d:0",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "ts-rust-original",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "output": "a8d7432425c8c548170d186d86498aa88da6c39375a7aa0d4fc055a36cc55c85:0",
+      "reason": "Rust did not recover a usable payment",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "ts-rust-brc2-control",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "output": "a53f648fc73747ed0efd7da81db986c7852883057f9ec731315da5bc69e82a11:0",
+      "innerBodyParsed": false,
+      "reason": "Rust did not recover a usable payment",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "rust-ts-original-request",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "primary": {
+        "status": 400,
+        "code": "ERR_MESSAGEID_REQUIRED"
+      },
+      "http": 400,
+      "code": "ERR_MESSAGEID_REQUIRED",
+      "reason": "Relay rejected the unmodified Rust request",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/sendMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "rust-ts-id-control",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "reason": "TS did not list the Rust payment",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "rust-ts-brc2-control",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "reason": "TS did not list the Rust payment",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "ts-legacy-nested-control",
+      "repetition": 1,
+      "outcome": "PASS",
+      "output": "7b71ddf661721f722863cb192dca0563d703b07631749b5ebe4b2e0420c574b4:1",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "conflicting-instructions",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "listed": 1,
+      "reason": "Missing expected rejection: Recipient accepted conflicting metadata",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "partial-instructions",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "listed": 1,
+      "reason": "Missing expected rejection: Recipient accepted conflicting metadata",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "wrong-output",
+      "repetition": 1,
+      "outcome": "PASS",
+      "listed": 1,
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "wrong-amount",
+      "repetition": 1,
+      "outcome": "PASS",
+      "listed": 1,
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "wrong-sender",
+      "repetition": 1,
+      "outcome": "PASS",
+      "listed": 0,
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "wrong-key",
+      "repetition": 1,
+      "outcome": "PASS",
+      "listed": 1,
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "changed-after-list",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "reason": "Missing expected rejection: Accepted a different original after review",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "bind-origin",
+      "repetition": 1,
+      "outcome": "FAIL",
+      "otherHostRequests": [
+        "/listMessages"
+      ],
+      "reason": "Got unwanted rejection: Could not accept on the original relay",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "no-route",
+      "repetition": 1,
+      "outcome": "BLOCKED",
+      "reason": "No preflight method",
+      "otherHostRequests": [],
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "conflicting-routes",
+      "repetition": 1,
+      "outcome": "BLOCKED",
+      "reason": "No preflight method",
+      "otherHostRequests": [],
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "unequal-fees",
+      "repetition": 1,
+      "outcome": "BLOCKED",
+      "reason": "No preflight method",
+      "otherHostRequests": [],
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "wrong-recipient-and-corrupt-envelope",
+      "repetition": 1,
+      "outcome": "PASS",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "fee-change-after-preflight",
+      "repetition": 1,
+      "outcome": "BLOCKED",
+      "reason": "No preflight method",
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "delivery-refused",
+      "repetition": 1,
+      "outcome": "PASS",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "interrupted-ack-and-restart",
+      "repetition": 1,
+      "outcome": "PASS",
+      "output": "31964cb793251d6e86194d5b6bb5f57b371b9bb586a5f10cce475445ce625c08:0",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/acknowledgeMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 1,
+        "acknowledgments": [
+          "interrupted",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "rust-local-control",
+      "repetition": 2,
+      "outcome": "PASS",
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "ts-local-control",
+      "repetition": 2,
+      "outcome": "PASS",
+      "output": "9f5bce32f0404f407b36d54530e7023650b3ff807d21595a84273ecdcc836694:0",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "ts-rust-original",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "output": "ae25fcac32e57ab2ea1d5b50f65102f4ac25265f5f1a4e7019eb393798828604:0",
+      "reason": "Rust did not recover a usable payment",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "ts-rust-brc2-control",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "output": "6d9be128714397032718694e6c7ed03c24b3b9b6c0c607ed638430f1940ebee2:0",
+      "innerBodyParsed": false,
+      "reason": "Rust did not recover a usable payment",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "rust-ts-original-request",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "primary": {
+        "status": 400,
+        "code": "ERR_MESSAGEID_REQUIRED"
+      },
+      "http": 400,
+      "code": "ERR_MESSAGEID_REQUIRED",
+      "reason": "Relay rejected the unmodified Rust request",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/sendMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "rust-ts-id-control",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "reason": "TS did not list the Rust payment",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "rust-ts-brc2-control",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "reason": "TS did not list the Rust payment",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "ts-legacy-nested-control",
+      "repetition": 2,
+      "outcome": "PASS",
+      "output": "d2d287b8a09142542b69a1102078474a4993385aaa4dbf4f584aac94b2e60b48:1",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "conflicting-instructions",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "listed": 1,
+      "reason": "Missing expected rejection: Recipient accepted conflicting metadata",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "partial-instructions",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "listed": 1,
+      "reason": "Missing expected rejection: Recipient accepted conflicting metadata",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "wrong-output",
+      "repetition": 2,
+      "outcome": "PASS",
+      "listed": 1,
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "wrong-amount",
+      "repetition": 2,
+      "outcome": "PASS",
+      "listed": 1,
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "wrong-sender",
+      "repetition": 2,
+      "outcome": "PASS",
+      "listed": 0,
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "wrong-key",
+      "repetition": 2,
+      "outcome": "PASS",
+      "listed": 1,
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "changed-after-list",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "reason": "Missing expected rejection: Accepted a different original after review",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 1,
+        "acknowledgments": [
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "name": "bind-origin",
+      "repetition": 2,
+      "outcome": "FAIL",
+      "otherHostRequests": [
+        "/listMessages"
+      ],
+      "reason": "Got unwanted rejection: Could not accept on the original relay",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "no-route",
+      "repetition": 2,
+      "outcome": "BLOCKED",
+      "reason": "No preflight method",
+      "otherHostRequests": [],
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "conflicting-routes",
+      "repetition": 2,
+      "outcome": "BLOCKED",
+      "reason": "No preflight method",
+      "otherHostRequests": [],
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "unequal-fees",
+      "repetition": 2,
+      "outcome": "BLOCKED",
+      "reason": "No preflight method",
+      "otherHostRequests": [],
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "wrong-recipient-and-corrupt-envelope",
+      "repetition": 2,
+      "outcome": "PASS",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "fee-change-after-preflight",
+      "repetition": 2,
+      "outcome": "BLOCKED",
+      "reason": "No preflight method",
+      "observed": {
+        "requests": [],
+        "writes": 0,
+        "signatures": 0,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "delivery-refused",
+      "repetition": 2,
+      "outcome": "PASS",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/listMessages",
+          "/sendMessage"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 0,
+        "acknowledgments": []
+      }
+    },
+    {
+      "name": "interrupted-ack-and-restart",
+      "repetition": 2,
+      "outcome": "PASS",
+      "output": "3bff930409161e6bcd441f82c43150042ce935b1066b71f44307fc7c952575a6:0",
+      "observed": {
+        "requests": [
+          "/sendMessage",
+          "/sendMessage",
+          "/listMessages",
+          "/listMessages",
+          "/sendMessage",
+          "/acknowledgeMessage",
+          "/listMessages",
+          "/listMessages",
+          "/acknowledgeMessage"
+        ],
+        "writes": 1,
+        "signatures": 1,
+        "credits": 1,
+        "acknowledgments": [
+          "interrupted",
+          "confirmed"
+        ]
+      }
+    }
+  ]
+}

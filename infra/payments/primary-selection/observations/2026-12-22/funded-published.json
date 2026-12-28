@@ -1,0 +1,110 @@
+{
+  "schema": "tpnil-funded-spend@1",
+  "claim": "LAB_SELF_TEST_ONLY",
+  "profile": "published",
+  "completed": "2026-12-22T18:11:35.504Z",
+  "node": "v24.22.1",
+  "platform": "darwin-arm64",
+  "driverSha256": "5827cb6ca5af683c89f00cbf3ff3a5cd5e02fa11d65d5f31d71ab8a46088fce4",
+  "verifierSha256": "a485f2c657bc3001420d916d7720f9416eb3179a46ebec65484075a70118ff3a",
+  "lockSha256": "7ed37f9ca49f87728364f1860b74ffcbf98344fb266d93b61ac18d8929d6a572",
+  "client": {
+    "name": "@bsv/wallet-toolbox-client",
+    "version": "2.18.2",
+    "integrity": "sha512-19B6siXdkrvoVKQ0Q+MoK0WrhuFTEdLRg7A5KNzRLUL8hhY7AdcUdC/P9/KZbBH10LuLsc3Xb72yDH0BpkYu2w=="
+  },
+  "sdk": "4.2.2",
+  "externalRequests": 0,
+  "summary": {
+    "PASS": 6,
+    "FAIL": 4,
+    "BLOCKED": 0
+  },
+  "attemptsSha256": "79250c8e890d755e7f6ae19be39d6daeb80d2bd7d47307a30c14b72de3283dd6",
+  "attempts": [
+    {
+      "variant": "allocate",
+      "repetition": 1,
+      "inlineBytes": 25,
+      "outcome": "FAIL",
+      "validatedChildren": 0,
+      "returnedBytes": 0,
+      "source": "reserved"
+    },
+    {
+      "variant": "auto-known",
+      "repetition": 1,
+      "inlineBytes": 25,
+      "outcome": "FAIL",
+      "validatedChildren": 0,
+      "error": "WERR_INTERNAL_MISSING_FUNDING_SCRIPT",
+      "source": "available"
+    },
+    {
+      "variant": "auto-unknown",
+      "repetition": 1,
+      "inlineBytes": 25,
+      "outcome": "PASS",
+      "validatedChildren": 1,
+      "source": "spent"
+    },
+    {
+      "variant": "default",
+      "repetition": 1,
+      "inlineBytes": 25,
+      "outcome": "PASS",
+      "validatedChildren": 1,
+      "source": "spent"
+    },
+    {
+      "variant": "legacy-known",
+      "repetition": 1,
+      "inlineBytes": 25,
+      "outcome": "PASS",
+      "validatedChildren": 1,
+      "source": "spent"
+    },
+    {
+      "variant": "allocate",
+      "repetition": 2,
+      "inlineBytes": 25,
+      "outcome": "FAIL",
+      "validatedChildren": 0,
+      "returnedBytes": 0,
+      "source": "reserved"
+    },
+    {
+      "variant": "auto-known",
+      "repetition": 2,
+      "inlineBytes": 25,
+      "outcome": "FAIL",
+      "validatedChildren": 0,
+      "error": "WERR_INTERNAL_MISSING_FUNDING_SCRIPT",
+      "source": "available"
+    },
+    {
+      "variant": "auto-unknown",
+      "repetition": 2,
+      "inlineBytes": 25,
+      "outcome": "PASS",
+      "validatedChildren": 1,
+      "source": "spent"
+    },
+    {
+      "variant": "default",
+      "repetition": 2,
+      "inlineBytes": 25,
+      "outcome": "PASS",
+      "validatedChildren": 1,
+      "source": "spent"
+    },
+    {
+      "variant": "legacy-known",
+      "repetition": 2,
+      "inlineBytes": 25,
+      "outcome": "PASS",
+      "validatedChildren": 1,
+      "source": "spent"
+    }
+  ]
+}
