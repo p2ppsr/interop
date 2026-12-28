@@ -72,17 +72,7 @@ npm ci --ignore-scripts --prefix infra/payments/peerpay-notice
 npm ci --ignore-scripts --prefix "$lane"
 npm ci --ignore-scripts --legacy-peer-deps --prefix "$FRONTEND"
 node "$lane/run.mjs" "$STACK" "$FRONTEND" "$run/result.json"
-node --input-type=module - "$run/result.json" <<'JS'
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { hashJson } from './src/json.mjs';
-const report = JSON.parse(readFileSync(process.argv[2]));
-const rows = report.attempts;
-assert.equal(report.attemptsSha256, hashJson(rows));
-assert.equal(rows.length, 38);
-assert.equal(new Set(rows.map(r => [r.name, r.repetition].join('/'))).size, 38);
-for (const row of rows) assert.equal(row.outcome, 'PASS', row.name);
-JS
+node "$lane/verify.mjs" "$run/result.json"
 ```
 
 The runner preserves observed failures in its JSON. The final check requires
