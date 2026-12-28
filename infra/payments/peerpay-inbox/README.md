@@ -40,6 +40,10 @@ during review and normalizes the older wire format at its input boundary.
 | Preserve arrivals during the initial list | Delayed empty, same or distinct rows, and a stale response after acceptance |
 | Recover after a failed read | Retry with an arriving payment, the same row, another sender, an already accepted row or a second failure |
 
+The loopback relay returns the requested page size, current offset, next offset
+and remaining-page flag on both immediate and delayed reads. The revised
+frontend requests read-only pages. A failed read leaves payments available.
+
 The distinct-sender cases use bulk acceptance and compare both credited
 outpoints to the originals. Interrupted acknowledgment leaves one retained
 notice at the relay. Reopening tests a new client and a remounted application

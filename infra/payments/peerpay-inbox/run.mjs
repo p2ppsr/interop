@@ -148,11 +148,11 @@ async function exercise(name, repetition) {
       if (same) await send();
       if (distinct) await otherPayment();
       let count = 0;
-      box.listFault = (res, messages) => {
+      box.listFault = (res, page) => {
         if (++count === 1 && retry) return res.status(503).json({ status: 'error' });
         delete box.listFault;
         release = () => name === 'retry-fail' ? res.status(503).json({ status: 'error' }) :
-          res.json({ status: 'success', messages, hasMore: false });
+          res.json(page);
       };
       await open();
       if (retry) {

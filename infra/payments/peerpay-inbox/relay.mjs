@@ -38,8 +38,15 @@ export async function relay(validate) {
     const { messageBox, messageId } = req.body;
     const messages = state.rows.filter(row => row.recipient === req.auth.identityKey &&
       row.messageBox === messageBox && (!messageId || row.messageId === messageId));
-    if (state.listFault) return state.listFault(res, structuredClone(messages));
-    res.json({ status: 'success', messages, hasMore: false });
+    const { limit = 100, offset = 0 } = req.body;
+    if (!Number.isSafeInteger(limit) || limit < 1 || !Number.isSafeInteger(offset) || offset < 0) {
+      return res.status(400).json({ status: 'error' });
+    }
+    const slice = messages.slice(offset, offset + limit);
+    const nextOffset = offset + slice.length;
+    const page = { status: 'success', messages: slice, limit, offset, nextOffset, hasMore: nextOffset < messages.length };
+    if (state.listFault) return state.listFault(res, structuredClone(page));
+    res.json(page);
   });
   app.post('/acknowledgeMessage', (req, res) => {
     const { messageIds } = req.body;
