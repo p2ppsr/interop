@@ -101,9 +101,10 @@ recipient, authenticated sender and derivation. Use SHA-256 digests for
 the scope, message IDs and remittance tokens. Record all import attempts,
 authenticated reads, positive credit lookups and writes in order, including
 failed writes. Verify a requested signature independently against the
-original before recording `verified`. Observe whether the already credited
-payment is actionable on replay. A receipt retry on a legacy service
-cannot establish protection against a concurrent replacement.
+original before recording `verified`. Record `actionable: false` only after
+observing that the wallet no longer offers the credited payment for action.
+Both the initial session and the replay require this observation. A legacy
+receipt retry cannot establish protection against a concurrent replacement.
 
 These `LAB_SELF_TEST_ONLY` reports retain each attempt. An explicitly
 unavailable capability raises `UnsupportedRoute` and records BLOCKED.

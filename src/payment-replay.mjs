@@ -10,7 +10,9 @@ const sha256 = /^[a-f0-9]{64}$/;
 const amount = 731;
 
 function check({ relay, signed, variant, conflict }, trace) {
+  assert.ok(trace?.original && trace.credit && trace.fresh && trace.replay, 'incomplete payment trace');
   const { original, credit, fresh, replay } = trace;
+  assert.ok(replay.notice, 'missing replay notice');
   const conditional = relay === 'conditional';
   const copy = variant === 'duplicate-after-restart';
   const receiptRetry = signed && !copy;
@@ -61,6 +63,7 @@ function check({ relay, signed, variant, conflict }, trace) {
 
 function checkPhase(phase, credit, { initial, conditional, signed, copy, receiptRetry, conflict }) {
   const { notice, events } = phase;
+  assert.ok(Array.isArray(events), 'missing event list');
   const { host, id, revision } = notice;
   if (conditional) assert.match(revision, sha256, 'missing relay revision');
   else assert.equal(revision, null, 'unexpected legacy revision');
@@ -77,6 +80,7 @@ function checkPhase(phase, credit, { initial, conditional, signed, copy, receipt
   let listed = false, imported = false, verified = false, refreshed = false, rechecked = false;
   const observed = [];
   for (const event of events) {
+    assert.ok(event && typeof event === 'object', 'missing event');
     if (Object.hasOwn(event, 'read')) {
       assert.deepEqual(event, { read: [notice] }, 'wrong authenticated notice');
       listed = true;
@@ -98,9 +102,7 @@ function checkPhase(phase, credit, { initial, conditional, signed, copy, receipt
   assert.ok(verified && (!ordinaryReplay || rechecked), 'missing durable credit verification');
   assert.deepEqual(observed, writes, 'unexpected receipt or acknowledgement');
   assert.deepEqual(phase.balance, [credit], 'ledger lost or duplicated the credit');
-  if (!initial || Object.hasOwn(phase, 'actionable')) {
-    assert.equal(phase.actionable, false, 'credited original still actionable');
-  }
+  assert.equal(phase.actionable, false, 'missing proof that the credited original is no longer actionable');
 }
 
 export async function runPaymentReplay(collect, { relay, signedDirections }) {
@@ -117,7 +119,7 @@ export async function runPaymentReplay(collect, { relay, signedDirections }) {
       const id = { ...profile, variant, conflict, repetition, amount };
       const attempt = { ...id, outcome: 'PASS' };
       try {
-        attempt.trace = structuredClone(await collect({ ...id }));
+        attempt.trace = structuredClone(await collect({ ...id }) ?? null);
         const disposition = check(id, attempt.trace);
         const output = attempt.trace.credit.outpoint;
         assert.ok(!outputs.has(output), 'reused trial output');

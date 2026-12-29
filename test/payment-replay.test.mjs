@@ -118,6 +118,30 @@ test('a correct final balance cannot hide a bad credit, wrong proof or unsafe re
   }
 });
 
+test('incomplete evidence fails only the affected attempt and retains the other observations', async () => {
+  for (const missing of [
+    'original', 'credit', 'fresh', 'replay', 'fresh.notice', 'replay.notice',
+    'fresh.events', 'replay.events', 'fresh.actionable', 'replay.actionable'
+  ]) {
+    let first = true;
+    const result = await runPaymentReplay(p => {
+      const trace = fixture(p);
+      if (first) {
+        first = false;
+        const [key, field] = missing.split('.');
+        if (field) delete trace[key][field];
+        else delete trace[key];
+      }
+      return trace;
+    }, legacy);
+    assert.deepEqual(result.summary, { PASS: 7, FAIL: 1, BLOCKED: 0 }, missing);
+    assert.equal(result.attempts[0].outcome, 'FAIL', missing);
+    assert.equal(result.attemptsSha256, hashJson(result.attempts));
+  }
+  const absent = await runPaymentReplay(() => undefined, legacy);
+  assert.deepEqual(absent.summary, { PASS: 0, FAIL: 8, BLOCKED: 0 });
+});
+
 test('freeze capability choices, retain explicit blockers and propagate collection errors', async () => {
   const repeated = await runPaymentReplay(p => fixture({ ...p, repetition: 1 }), conditional);
   assert.deepEqual(repeated.summary, { PASS: 8, FAIL: 8, BLOCKED: 0 });
