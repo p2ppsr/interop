@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "OVERLAY-BRC24-LOOKUP-BOUNDARY-GO",
+  "claim": "INFRASTRUCTURE_QUALIFICATION_ONLY",
+  "source": {
+    "repository": "https://github.com/lightwebinc/overlay-bridge.git",
+    "commit": "002443549a36432836ac56b239dccf84be7c7636"
+  },
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOFLAGS": "-mod=readonly",
+    "GOWORK": "off",
+    "TPNIL_BRC24_VECTORS": "${LAB_ROOT}/programs/ISI-2/proposals/brc24-lookup-boundary/0.1.0/vectors.json"
+  },
+  "inputs": [
+    {
+      "environment": "TPNIL_BRC24_VECTORS",
+      "sha256": "e2baba4a33ea55a13d1251d5367bf9c82a259f90d02f97786154ec51569bc5dd",
+      "purpose": "The BRC-24 lookup boundary vectors proposed for ISI-2, whose go-overlay-services and go-sdk observations the run must reproduce."
+    }
+  ],
+  "command": [
+    "go",
+    "-C",
+    "tests/tpnil/brc24",
+    "test",
+    "-tags",
+    "tpnil",
+    "-count=1",
+    "-v",
+    "./..."
+  ],
+  "timeoutSeconds": 900,
+  "requiredOutput": [
+    "BRC24 brc24.request.service-and-query runtime",
+    "BRC24 brc24.request.empty-query-object runtime",
+    "BRC24 brc24.request.missing-service runtime",
+    "BRC24 brc24.request.legacy-provider-field runtime",
+    "BRC24 brc24.request.missing-query runtime",
+    "BRC24 brc24.request.query-null runtime",
+    "BRC24 brc24.request.query-string runtime",
+    "BRC24 brc24.request.query-array runtime",
+    "BRC24 brc24.request.not-json runtime",
+    "BRC24 brc24.request.unsupported-service runtime",
+    "BRC24 brc24.response.output-list runtime",
+    "BRC24 brc24.response.context source",
+    "BRC24 brc24.response.empty-output-list runtime",
+    "BRC24 brc24.response.octet-stream runtime",
+    "BRC24 brc24.response.freeform runtime",
+    "BRC24 brc24.response.client-decoding runtime",
+    "go-sdk's facilitator sends X-Aggregation: yes, and decodes go-overlay-services' JSON answer and overlay-express's recorded octet-stream answer",
+    "BRC24 runtime: 16 vectors replayed against go-overlay-services",
+    "--- PASS: TestTPNIL_BRC24LookupBoundaryRuntime"
+  ]
+}

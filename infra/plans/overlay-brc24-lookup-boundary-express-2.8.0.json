@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "OVERLAY-BRC24-LOOKUP-BOUNDARY-EXPRESS-2.8.0",
+  "claim": "INFRASTRUCTURE_QUALIFICATION_ONLY",
+  "source": {
+    "repository": "https://github.com/lightwebinc/overlay-bridge.git",
+    "commit": "002443549a36432836ac56b239dccf84be7c7636"
+  },
+  "environment": {
+    "TPNIL_BRC24_VECTORS": "${LAB_ROOT}/programs/ISI-2/proposals/brc24-lookup-boundary/0.1.0/vectors.json"
+  },
+  "inputs": [
+    {
+      "environment": "TPNIL_BRC24_VECTORS",
+      "sha256": "e2baba4a33ea55a13d1251d5367bf9c82a259f90d02f97786154ec51569bc5dd",
+      "purpose": "The BRC-24 lookup boundary vectors proposed for ISI-2, whose overlay-express observations the run must reproduce on release 2.8.0."
+    }
+  ],
+  "command": [
+    "sh",
+    "-c",
+    "cd tests/tpnil/overlay-express/2.8.0 && npm ci --ignore-scripts --no-audit --no-fund && node ../brc24.mjs"
+  ],
+  "timeoutSeconds": 900,
+  "requiredOutput": [
+    "BRC24 overlay-express 2.8.0 sha512-RatXWCCQjDNXcGLS9xrAqwimd6H94l56Cuc9GAvhSIvoUCSHqB9Adrt4haQN98EXGCoFbB4tPqZVQaW1HapXPQ==",
+    "BRC24 brc24.request.service-and-query runtime overlay-express",
+    "BRC24 brc24.request.empty-query-object runtime overlay-express",
+    "BRC24 brc24.request.missing-service runtime overlay-express",
+    "BRC24 brc24.request.legacy-provider-field runtime overlay-express",
+    "BRC24 brc24.request.missing-query runtime overlay-express",
+    "BRC24 brc24.request.query-null runtime overlay-express",
+    "BRC24 brc24.request.query-string runtime overlay-express",
+    "BRC24 brc24.request.query-array runtime overlay-express",
+    "BRC24 brc24.request.not-json runtime overlay-express",
+    "BRC24 brc24.request.unsupported-service runtime overlay-express",
+    "BRC24 brc24.response.output-list runtime overlay-express",
+    "BRC24 brc24.response.context runtime overlay-express",
+    "BRC24 brc24.response.empty-output-list runtime overlay-express",
+    "BRC24 brc24.response.octet-stream runtime overlay-express",
+    "BRC24 brc24.response.freeform runtime overlay-express",
+    "BRC24 engine methods the server called while handling a request: lookup alone",
+    "BRC24 runtime: 15 vectors observed through overlay-express 2.8.0's HTTP route, each as recorded"
+  ]
+}
