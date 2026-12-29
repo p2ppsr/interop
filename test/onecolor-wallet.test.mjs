@@ -96,6 +96,7 @@ test('upgrade pins match the registry lock and reject mixed-generation receipts'
   const old = structuredClone(record({ control: sample(), upgrade: sample() }));
   Object.assign(old.upgraded, { color: '0.3.1', epic: '0.1.1', toolbox: '3.0.1' });
   Object.assign(old.drivers, {
+    'transfer.mjs': '8f815a4695a7372c55b3d329295dde56428b4f5e21e92cf4551c5db23ad5509b',
     'source.mjs': 'e3ed9cb6cbf730e7a4118364718a5653da679ff3f8eafc6ef33077749522b97d',
     'package-lock.json': '8837e509f8be9c88d5bc84d5ee606782ccde1206b99d0af42d7cd76793b82107',
     'verify.mjs': '48408ea29d555c199cba9c506bebc82f756551e7024db121edb5c0257bdf921e'
@@ -107,4 +108,30 @@ test('upgrade pins match the registry lock and reject mixed-generation receipts'
   delete old.sha256;
   old.sha256 = hashJson(old);
   assert.throws(() => verify(old));
+});
+
+test('replays complete prior inventory drivers without accepting a mixed driver set', () => {
+  const prior = record({ control: sample(), upgrade: sample() });
+  const actual = prior.drivers['transfer.mjs'];
+  prior.drivers['transfer.mjs'] = '8f815a4695a7372c55b3d329295dde56428b4f5e21e92cf4551c5db23ad5509b';
+  prior.drivers['verify.mjs'] = 'ccfd2eb506074a3e37feb9703876bccde2afc272c04c51f31d2fb3edefa41a5e';
+  delete prior.sha256;
+  prior.sha256 = hashJson(prior);
+  assert.equal(verify(prior)[0].results[cases[2]], 'FAIL');
+  prior.drivers['transfer.mjs'] = actual;
+  delete prior.sha256;
+  prior.sha256 = hashJson(prior);
+  assert.throws(() => verify(prior));
+});
+
+test('a duplicate reply must identify the exact original and avoid a second import', async () => {
+  const { checkDuplicate } = await import('../infra/payments/onecolor-wallet/transfer.mjs');
+  const original = { txid: 'a'.repeat(64), id: 'b'.repeat(64) + '_0', units: 5n };
+  const existing = { ...original, state: 'existing' };
+  checkDuplicate(original, existing, 1);
+  for (const changed of [{ state: 'added' }, { state: undefined }, { txid: 'c'.repeat(64) },
+    { id: 'other' }, { units: 6n }]) {
+    assert.throws(() => checkDuplicate(original, { ...existing, ...changed }, 1));
+  }
+  assert.throws(() => checkDuplicate(original, existing, 2));
 });

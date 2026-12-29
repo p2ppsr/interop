@@ -46,6 +46,16 @@ export function assertRecipient(person, tx, receipt, asset, amount) {
   assert.equal(tx.outputs[0].lockingScript.toHex(), expected.toHex(), 'recipient mismatch');
 }
 
+// A repeated success must explicitly identify the previously filed output.
+// It cannot represent another effective credit or another import attempt.
+export function checkDuplicate(first, repeat, imports) {
+  assert.equal(imports, 1);
+  assert.equal(repeat.state, 'existing');
+  assert.equal(repeat.txid, first.txid);
+  assert.equal(repeat.id, first.id);
+  assert.equal(repeat.units, first.units);
+}
+
 // Produce the minimum legitimate scripts at the createAction boundary.
 // The lab checks that the adapter's exact output can be credited by its peer.
 // It does not substitute for the separate CPM / storage integration lane.
@@ -127,11 +137,24 @@ export async function issueTransfer(sender, recipient, supply, quantity, interru
   assert.equal(sent.txid, payment.id('hex'));
   const point = sent.txid + '.0';
   const credits = new Set();
+  const duplicate = Error('duplicate fixture credit');
+  let imports = 0;
+  recipient.wallet.listOutputs = async ({ basket, include }) => {
+    assert.equal(basket, recipient.app.cpm.ASSETS_SELECTOR);
+    assert.equal(include, 'locking scripts');
+    // Reflect only a verified import. Overlay admission alone is not a credit.
+    const outputs = credits.has(point) ? [{
+      outpoint: point, spendable: true, satoshis: payment.outputs[0].satoshis,
+      lockingScript: payment.outputs[0].lockingScript.toHex()
+    }] : [];
+    return { outputs, totalOutputs: outputs.length };
+  };
   recipient.wallet.internalizeAction = async ({ tx, outputs }) => {
+    imports++;
     const received = recipient.app.sdk.Transaction.fromAtomicBEEF(tx);
     assert.equal(received.id('hex'), sent.txid);
     assertRecipient(recipient, received, outputs[0], asset, quantity);
-    assert(!credits.has(point), 'duplicate fixture credit');
+    if (credits.has(point)) throw duplicate;
     credits.add(point);
     return { accepted: true };
   };
@@ -150,7 +173,19 @@ export async function issueTransfer(sender, recipient, supply, quantity, interru
   assert.equal(credits.size, 0);
   const accepted = await accept(sent.code);
   assert.equal(accepted.txid, sent.txid);
-  await assert.rejects(accept(sent.code), /duplicate fixture credit/);
+  assert.equal(credits.size, 1);
+  assert.equal(imports, 1);
+  assert.equal(accepted.id, asset);
+  assert.equal(BigInt(accepted.units), BigInt(quantity));
+  // Older adapters rely on the wallet's duplicate rejection. Accept only
+  // that exact rejection or an explicit read of the original without writes.
+  try {
+    checkDuplicate(accepted, await accept(sent.code), imports);
+  } catch (error) {
+    if (error !== duplicate) throw error;
+    assert.equal(imports, 2);
+  }
+  assert.equal(credits.size, 1);
   const units = payment.outputs.map(out => Number(app.templates.OneColor.decode(out.lockingScript).amount));
   const issuedUnits = Number(app.templates.OneColor.decode(deploy.outputs[0].lockingScript).amount);
   const facts = { issued: issuedUnits, recipient: units[0], change: units[1], credited: Number(accepted.units),
