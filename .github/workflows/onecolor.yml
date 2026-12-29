@@ -63,6 +63,12 @@ jobs:
         run: |
           node infra/payments/onecolor/fees/run.mjs out/onecolor/fees.json out/isi8-archives
           node infra/payments/onecolor/fees/verify.mjs out/onecolor/fees.json
+      - name: Repeat the published wallet pair across all five component lanes
+        run: |
+          npm pack --ignore-scripts --silent --pack-destination out/isi8-archives \
+            @bsv/wallet-toolbox-client@3.1.0 @bsv/color-permission-module@0.4.1 @bsv/epic@0.1.2
+          node infra/payments/onecolor/release.mjs out/isi8-archives out/onecolor/release
+          node infra/payments/onecolor/release.mjs --verify out/onecolor/release
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         if: always()
         with:

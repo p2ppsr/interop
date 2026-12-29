@@ -1,12 +1,14 @@
 # Retry a 1Color transfer after funding the base wallet
 
-**LAB_SELF_TEST_ONLY** · [ISI-8](../../../../programs/ISI-8/0.1.0/README.md) · [Component setup](../README.md) · [Released observation](observation.json)
+**LAB_SELF_TEST_ONLY** · [ISI-8](../../../../programs/ISI-8/0.1.0/README.md) · [Component setup](../README.md) · [Baseline](observation.json) · [Updated pair](../observations/registry-3.1.0/fees.json)
 
 A recipient holds 17 of 100 units and tries to return them. The wallet has the token carrier but lacks the separate BSV funding needed to construct the return. After a definitive refusal and a base deposit, an explicit retry should use the original outpoint once. A lost reply leaves the creation outcome unknown.
 
 The lab uses the released permission manager, color module, Toolbox wallet and IndexedDB adapter. A local SQLite provider validates inputs, admits signed transactions and records the child spending each token. The only deferred receipt is the base deposit. Fresh synthetic wallets run each case twice. Fetch is disabled. Recorded posts go only to the fixture. This covers component behavior in one wallet session. Native application recovery and real network propagation require separate evidence.
 
-| Case | Acceptance condition | Released observation |
+The [release replay](../README.md#wallet-toolbox-310-and-color-permission-module-041) on Toolbox client 3.1.0 and Color Permission Module 0.4.1 passed all eight cases. The recipient returned 17 units once after funding. A concurrent transfer of another asset completed independently. An ambiguous request or a lost signable reply produced no replacement spend.
+
+| Case | Acceptance condition | Toolbox 3.0.2 and Color Permission Module 0.4.0 |
 | --- | --- | --- |
 | Insufficient fees | After `WERR_INSUFFICIENT_FUNDS` and a deposit, the same input returns 17 exactly once. | **FAIL × 2**. The retry stops before wallet creation with 17 still available. |
 | Concurrent transfer | An unrelated asset stays reserved, completes once and leaves the refused input available to retry. | **FAIL × 2**. The independent transfer completes once. The refused input remains excluded. |

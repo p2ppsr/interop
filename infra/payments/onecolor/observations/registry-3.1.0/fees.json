@@ -1,0 +1,474 @@
+{
+  "payload": {
+    "scope": "LAB_SELF_TEST_ONLY",
+    "program": "ISI-8/0.1.0",
+    "supplement": "fee-retry",
+    "harness": "87707d0211f8e7ab7c5fbaf67f9652bcc93aa9dcc394b9cd8503ef2b3067d40b",
+    "pins": [
+      {
+        "name": "@bsv/wallet-toolbox-client",
+        "version": "3.1.0",
+        "sha256": "3b86022a6e3786ee8e2569ede5a7d4fb79abcf6fad9499ac2974f31709e470ae",
+        "mode": "archive"
+      },
+      {
+        "name": "@bsv/color-permission-module",
+        "version": "0.4.1",
+        "sha256": "30b632f1d862ec5e83716a40aecf247d4b6e7f19a16a5090df706ae40d8e0270",
+        "mode": "archive"
+      },
+      {
+        "name": "@bsv/overlay-topics",
+        "version": "2.1.0",
+        "sha256": "6ee8e1c7ddcab6bc171c813111bd456de8d373476df8a6879d7cfcdaf1da500d",
+        "mode": "archive"
+      },
+      {
+        "mode": "registry",
+        "name": "@bsv/sdk",
+        "version": "4.4.0",
+        "integrity": "sha512-GWyAwiCo1foErLTenVdVgRiBbFYRg/ZV7lvgzm6rZAPfH5mCUEtoIYuRI6oa6znGlqHL/Uc9q197CbRhaJa1kw=="
+      },
+      {
+        "mode": "registry",
+        "name": "@bsv/templates",
+        "version": "2.5.0",
+        "integrity": "sha512-OXK2pe0mmcf2ZHR0FScoNqxOquzGMeTblKlNo80d2rlPyI0fgao+tjaQhJoJLYxfVQcXv3r3ZtEFn1dluZUuDw=="
+      }
+    ],
+    "trials": [
+      [
+        {
+          "fault": "fees",
+          "first": {
+            "asset": "737aa3b211a3c38c64e0c7b8f4b159bbb288e92cea522d420874beca3d814aeb_0",
+            "input": "698f43deede0b5b750e53082fc070db652314a852695dd2211d730ced65b037c.0"
+          },
+          "observed": [
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "698f43deede0b5b750e53082fc070db652314a852695dd2211d730ced65b037c.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "698f43deede0b5b750e53082fc070db652314a852695dd2211d730ced65b037c.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "698f43deede0b5b750e53082fc070db652314a852695dd2211d730ced65b037c.0"
+              ]
+            },
+            {
+              "available": 0,
+              "provider": 0,
+              "wallet": []
+            }
+          ],
+          "calls": [
+            {
+              "input": "698f43deede0b5b750e53082fc070db652314a852695dd2211d730ced65b037c.0",
+              "result": "WERR_INSUFFICIENT_FUNDS"
+            },
+            {
+              "input": "698f43deede0b5b750e53082fc070db652314a852695dd2211d730ced65b037c.0",
+              "result": "signable"
+            }
+          ],
+          "retry": "c57c4deea773b6a6c5cff9352732cfdd71c1394d8008d89e6e49403f7b7f909a",
+          "signatures": [
+            "c57c4deea773b6a6c5cff9352732cfdd71c1394d8008d89e6e49403f7b7f909a"
+          ],
+          "issuer": 100,
+          "children": [
+            "c57c4deea773b6a6c5cff9352732cfdd71c1394d8008d89e6e49403f7b7f909a"
+          ],
+          "posts": [
+            "698f43deede0b5b750e53082fc070db652314a852695dd2211d730ced65b037c"
+          ],
+          "transactions": 3
+        },
+        {
+          "fault": "concurrent",
+          "first": {
+            "asset": "deb3539ea6cf28d4d0cc08a1fadf74942e58a7e449cf096bfaa034cdeed83185_0",
+            "input": "1a4b0ac127b896ea0689b23f562716981ab30480d3fbecb61336ad69fd1c1994.0"
+          },
+          "other": {
+            "asset": "0f192d7bd364928b7b287464c5832172aaf335f662b791a522c40e81193da5d4_0",
+            "input": "a4c2fa07b0f5ceec36f21579f9f2218f84392ba275e93f5bab239d4fe3d91d21.0"
+          },
+          "observed": [
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "1a4b0ac127b896ea0689b23f562716981ab30480d3fbecb61336ad69fd1c1994.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "1a4b0ac127b896ea0689b23f562716981ab30480d3fbecb61336ad69fd1c1994.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "1a4b0ac127b896ea0689b23f562716981ab30480d3fbecb61336ad69fd1c1994.0"
+              ]
+            },
+            {
+              "available": 0,
+              "provider": 0,
+              "wallet": []
+            }
+          ],
+          "calls": [
+            {
+              "input": "a4c2fa07b0f5ceec36f21579f9f2218f84392ba275e93f5bab239d4fe3d91d21.0",
+              "result": "signable"
+            },
+            {
+              "input": "1a4b0ac127b896ea0689b23f562716981ab30480d3fbecb61336ad69fd1c1994.0",
+              "result": "WERR_INSUFFICIENT_FUNDS"
+            },
+            {
+              "input": "1a4b0ac127b896ea0689b23f562716981ab30480d3fbecb61336ad69fd1c1994.0",
+              "result": "signable"
+            }
+          ],
+          "retry": "1c88ca799bde3f1d875b89ee96897e64f0b66f9d3dbad2b21aa0b9204e066f77",
+          "signatures": [
+            "8e95bba2ed11c299ca819be415e8c96577c3e36c041f4885889c1fd10a0eb002",
+            "1c88ca799bde3f1d875b89ee96897e64f0b66f9d3dbad2b21aa0b9204e066f77"
+          ],
+          "issuer": 100,
+          "children": [
+            "1c88ca799bde3f1d875b89ee96897e64f0b66f9d3dbad2b21aa0b9204e066f77",
+            "8e95bba2ed11c299ca819be415e8c96577c3e36c041f4885889c1fd10a0eb002"
+          ],
+          "posts": [
+            "1a4b0ac127b896ea0689b23f562716981ab30480d3fbecb61336ad69fd1c1994",
+            "a4c2fa07b0f5ceec36f21579f9f2218f84392ba275e93f5bab239d4fe3d91d21"
+          ],
+          "transactions": 6
+        },
+        {
+          "fault": "ambiguous",
+          "first": {
+            "asset": "c7fb6fc012a41df1d9378476833f6d09c9c39340068d4ea3dcfdd04a015fd064_0",
+            "input": "aab49683647a1735534d4ea51060ecc8737ca604238293e338c35fa1854f31cd.0"
+          },
+          "observed": [
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "aab49683647a1735534d4ea51060ecc8737ca604238293e338c35fa1854f31cd.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "aab49683647a1735534d4ea51060ecc8737ca604238293e338c35fa1854f31cd.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "aab49683647a1735534d4ea51060ecc8737ca604238293e338c35fa1854f31cd.0"
+              ]
+            }
+          ],
+          "calls": [
+            {
+              "input": "aab49683647a1735534d4ea51060ecc8737ca604238293e338c35fa1854f31cd.0",
+              "result": "unobserved"
+            }
+          ],
+          "retry": "excluded",
+          "signatures": [],
+          "issuer": 83,
+          "children": [
+            null
+          ],
+          "posts": [
+            "aab49683647a1735534d4ea51060ecc8737ca604238293e338c35fa1854f31cd"
+          ],
+          "transactions": 2
+        },
+        {
+          "fault": "lostSignable",
+          "first": {
+            "asset": "5ecb5a44c06730ff0b0bf7c3ec7875adb8d1b12e547e33670525220715d92265_0",
+            "input": "af808d0ddd834c7722bb94407775e1680daeacca0519ffe4a9a0779a10e30255.0"
+          },
+          "observed": [
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "af808d0ddd834c7722bb94407775e1680daeacca0519ffe4a9a0779a10e30255.0"
+              ]
+            },
+            {
+              "available": 0,
+              "provider": 1,
+              "wallet": []
+            },
+            {
+              "available": 0,
+              "provider": 1,
+              "wallet": []
+            }
+          ],
+          "calls": [
+            {
+              "input": "af808d0ddd834c7722bb94407775e1680daeacca0519ffe4a9a0779a10e30255.0",
+              "result": "signable"
+            }
+          ],
+          "retry": "excluded",
+          "signatures": [],
+          "issuer": 83,
+          "children": [
+            null
+          ],
+          "posts": [
+            "af808d0ddd834c7722bb94407775e1680daeacca0519ffe4a9a0779a10e30255"
+          ],
+          "transactions": 2
+        }
+      ],
+      [
+        {
+          "fault": "fees",
+          "first": {
+            "asset": "7749ae5e6253828bda4623b1a2f41c2183dbc6823f010fab0e281469cea4659c_0",
+            "input": "03b9809c1f8143fcf28f728b5b972703278ed9d3de396e2194dc9f46dd8ab4bb.0"
+          },
+          "observed": [
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "03b9809c1f8143fcf28f728b5b972703278ed9d3de396e2194dc9f46dd8ab4bb.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "03b9809c1f8143fcf28f728b5b972703278ed9d3de396e2194dc9f46dd8ab4bb.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "03b9809c1f8143fcf28f728b5b972703278ed9d3de396e2194dc9f46dd8ab4bb.0"
+              ]
+            },
+            {
+              "available": 0,
+              "provider": 0,
+              "wallet": []
+            }
+          ],
+          "calls": [
+            {
+              "input": "03b9809c1f8143fcf28f728b5b972703278ed9d3de396e2194dc9f46dd8ab4bb.0",
+              "result": "WERR_INSUFFICIENT_FUNDS"
+            },
+            {
+              "input": "03b9809c1f8143fcf28f728b5b972703278ed9d3de396e2194dc9f46dd8ab4bb.0",
+              "result": "signable"
+            }
+          ],
+          "retry": "7a72ab2a8dedec6c8c0fa0920b2db1251195f714c72067a8ea7e63bf52e8ed87",
+          "signatures": [
+            "7a72ab2a8dedec6c8c0fa0920b2db1251195f714c72067a8ea7e63bf52e8ed87"
+          ],
+          "issuer": 100,
+          "children": [
+            "7a72ab2a8dedec6c8c0fa0920b2db1251195f714c72067a8ea7e63bf52e8ed87"
+          ],
+          "posts": [
+            "03b9809c1f8143fcf28f728b5b972703278ed9d3de396e2194dc9f46dd8ab4bb"
+          ],
+          "transactions": 3
+        },
+        {
+          "fault": "concurrent",
+          "first": {
+            "asset": "19ddb04451f281677b3cd8c5941009f58df4a03374f157cd03d2ddeb4c3c30f1_0",
+            "input": "a87b03cf038c85e28c91053307a58d7bf81212d0e64ba3eac2166c264df35570.0"
+          },
+          "other": {
+            "asset": "2027936bb6635d10246185cb50be66a57b3b0c49a3e2923406eb76f14e688628_0",
+            "input": "40e995fddbb44333132b4b501997ef490e786a8985ffb3cc0135247564ec0edd.0"
+          },
+          "observed": [
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "a87b03cf038c85e28c91053307a58d7bf81212d0e64ba3eac2166c264df35570.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "a87b03cf038c85e28c91053307a58d7bf81212d0e64ba3eac2166c264df35570.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "a87b03cf038c85e28c91053307a58d7bf81212d0e64ba3eac2166c264df35570.0"
+              ]
+            },
+            {
+              "available": 0,
+              "provider": 0,
+              "wallet": []
+            }
+          ],
+          "calls": [
+            {
+              "input": "40e995fddbb44333132b4b501997ef490e786a8985ffb3cc0135247564ec0edd.0",
+              "result": "signable"
+            },
+            {
+              "input": "a87b03cf038c85e28c91053307a58d7bf81212d0e64ba3eac2166c264df35570.0",
+              "result": "WERR_INSUFFICIENT_FUNDS"
+            },
+            {
+              "input": "a87b03cf038c85e28c91053307a58d7bf81212d0e64ba3eac2166c264df35570.0",
+              "result": "signable"
+            }
+          ],
+          "retry": "1299cdec8b4227f5f91e526f5e5f4857be5bafe084b9d1b05b1a12c0b4b411cf",
+          "signatures": [
+            "925f27c426175bbf7d540de98db4fb181e8d2c16a0ad91403ab7307514b4252d",
+            "1299cdec8b4227f5f91e526f5e5f4857be5bafe084b9d1b05b1a12c0b4b411cf"
+          ],
+          "issuer": 100,
+          "children": [
+            "1299cdec8b4227f5f91e526f5e5f4857be5bafe084b9d1b05b1a12c0b4b411cf",
+            "925f27c426175bbf7d540de98db4fb181e8d2c16a0ad91403ab7307514b4252d"
+          ],
+          "posts": [
+            "a87b03cf038c85e28c91053307a58d7bf81212d0e64ba3eac2166c264df35570",
+            "40e995fddbb44333132b4b501997ef490e786a8985ffb3cc0135247564ec0edd"
+          ],
+          "transactions": 6
+        },
+        {
+          "fault": "ambiguous",
+          "first": {
+            "asset": "d6078f36432b59c9e83688081e1c2a969764961241a7226584ed55dcf88713e5_0",
+            "input": "69dcec009c098b6deb9e5a8f4b01850d54165238f6610a4beaa75c03e432cf0d.0"
+          },
+          "observed": [
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "69dcec009c098b6deb9e5a8f4b01850d54165238f6610a4beaa75c03e432cf0d.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "69dcec009c098b6deb9e5a8f4b01850d54165238f6610a4beaa75c03e432cf0d.0"
+              ]
+            },
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "69dcec009c098b6deb9e5a8f4b01850d54165238f6610a4beaa75c03e432cf0d.0"
+              ]
+            }
+          ],
+          "calls": [
+            {
+              "input": "69dcec009c098b6deb9e5a8f4b01850d54165238f6610a4beaa75c03e432cf0d.0",
+              "result": "unobserved"
+            }
+          ],
+          "retry": "excluded",
+          "signatures": [],
+          "issuer": 83,
+          "children": [
+            null
+          ],
+          "posts": [
+            "69dcec009c098b6deb9e5a8f4b01850d54165238f6610a4beaa75c03e432cf0d"
+          ],
+          "transactions": 2
+        },
+        {
+          "fault": "lostSignable",
+          "first": {
+            "asset": "0558c3f925853524226e33c53d7b416d128f0c64957e9f061f6cc82fa8b67679_0",
+            "input": "af2b43b9d7145b426ed8284c9f1db432e0ecc97b8b7be648da9540e13c72d98d.0"
+          },
+          "observed": [
+            {
+              "available": 17,
+              "provider": 1,
+              "wallet": [
+                "af2b43b9d7145b426ed8284c9f1db432e0ecc97b8b7be648da9540e13c72d98d.0"
+              ]
+            },
+            {
+              "available": 0,
+              "provider": 1,
+              "wallet": []
+            },
+            {
+              "available": 0,
+              "provider": 1,
+              "wallet": []
+            }
+          ],
+          "calls": [
+            {
+              "input": "af2b43b9d7145b426ed8284c9f1db432e0ecc97b8b7be648da9540e13c72d98d.0",
+              "result": "signable"
+            }
+          ],
+          "retry": "excluded",
+          "signatures": [],
+          "issuer": 83,
+          "children": [
+            null
+          ],
+          "posts": [
+            "af2b43b9d7145b426ed8284c9f1db432e0ecc97b8b7be648da9540e13c72d98d"
+          ],
+          "transactions": 2
+        }
+      ]
+    ],
+    "externalRequests": 0
+  },
+  "sha256": "f2c22b795d5bbc5d2d984e893b557b3b351c4bd6ab60b9f2fff5c897c845b646"
+}

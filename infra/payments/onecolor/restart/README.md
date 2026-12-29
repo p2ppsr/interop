@@ -11,6 +11,8 @@ The existing [component replay](../README.md) reopens the permission module. Thi
 
 Both cases passed twice with fresh identities. A final reopen and retry preserved the original outpoint and balance. Each case recorded one approval, one wallet creation call, one effective credit and zero broadcast requests. The provider validates the spend against independent funding. The lab retains transaction identifiers and proof digests, excluding key material and signed bytes. This fixture covers local recovery. It does not simulate an OS restart, production service availability or a mined transaction.
 
+The [updated pair](../observations/registry-3.1.0/restart.json) passed both cases twice. The [release replay](../README.md#wallet-toolbox-310-and-color-permission-module-041) exercises the same faults with the current pinned packages. Use `--current` after the archive directory for this runner alone.
+
 ## Replay
 
 From the repository root with the pinned Node version, set `OUT` to a new evidence directory. The runner checks all three archive digests against the [prior release pins](../observations/release-profiles.json) before executing any package. Use a separate output file for each run.

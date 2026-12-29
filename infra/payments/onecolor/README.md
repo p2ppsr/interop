@@ -56,7 +56,39 @@ The [observations](observations) bind the exact source or archive hash, dependen
 
 The [desktop source replay](../onecolor-wallet/README.md) has separate private inputs and outcomes. Its cases, native acceptance and unevaluated profile groups are excluded from these counts.
 
-## Released package observations
+## Wallet Toolbox 3.1.0 and Color Permission Module 0.4.1
+
+The [release replay](release.mjs) checks a single [package set](release-pins.mjs) in five independent Node processes. The lab pins the SDK and templates through the component lock. It checks each imported archive by SHA-256 before execution and verifies that each receipt names the expected versions and digests. All cases use synthetic funding. Counts include two repetitions.
+
+| Laboratory self-test | PASS | FAIL | BLOCKED |
+| --- | ---: | ---: | ---: |
+| [Component admission, custody and return](observations/registry-3.1.0/component.json) | 28 | 0 | 0 |
+| [Profile and signature](observations/registry-3.1.0/profiles.json) | 4 | 0 | 0 |
+| [EPIC funding](observations/registry-3.1.0/funding.json) | 4 | 0 | 0 |
+| [Restart and recovery](observations/registry-3.1.0/restart.json) | 4 | 0 | 0 |
+| [Fee refusal and lost replies](observations/registry-3.1.0/fees.json) | 8 | 0 | 0 |
+
+The [previous fee run](fees/observation.json) failed four of eight attempts. The updated pair permits an explicit retry after a definitive funding refusal and retains a reservation when the outcome is uncertain. The transfer of 29 of 100 units and the return of nine left balances of 80 and 20. These results cover controlled components. Signed applications, external overlay availability and live settlement require separate evidence.
+
+From the repository root, verify retained records offline or create a fresh directory and repeat the matrix with Node 24.22.1. The [CI workflow](../../../.github/workflows/onecolor.yml) retains both the baseline cases and the full release replay. A valid report can contain failed observations. Read the counts for each lane.
+
+```sh
+lane=infra/payments/onecolor
+node "$lane/release.mjs" --verify "$lane/observations/registry-3.1.0"
+node --test test/onecolor-release.test.mjs
+
+npm ci --ignore-scripts --prefix "$lane"
+npm ci --ignore-scripts --prefix infra/payments/onecolor-wallet
+mkdir -p out
+run=$(mktemp -d out/isi8.XXXXXX)
+npm pack --ignore-scripts --silent --pack-destination "$run" \
+  @bsv/wallet-toolbox-client@3.1.0 @bsv/color-permission-module@0.4.1 \
+  @bsv/overlay-topics@2.1.0 @bsv/epic@0.1.2
+node "$lane/release.mjs" "$run" "$run/receipts"
+node "$lane/release.mjs" --verify "$run/receipts"
+```
+
+## Earlier released package observations
 
 The npm archives for overlay topics 2.1.0, Wallet Toolbox client 3.0.2 and Color Permission Module 0.4.0 passed all 28 component checks in [run 1](observations/release-component-1.json) and [run 2](observations/release-component-2.json), each with fresh synthetic transactions. The same archives passed [four profile and signature checks](observations/release-profiles.json) and [four EPIC 0.1.2 funding checks](observations/release-funding.json). Each receipt retains the exact archive SHA-256 values and its original harness identity. These are laboratory self-tests. Desktop source receipts remain separate.
 

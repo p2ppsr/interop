@@ -6,10 +6,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { digest, equal } from '../../../../src/json.mjs';
 import { archives } from '../archives.mjs';
-import { pins, seal, verify } from './verify.mjs';
+import { pins as prior, seal, verify } from './verify.mjs';
+import { pins as current } from '../release-pins.mjs';
 
-const [destination, directory] = process.argv.slice(2);
-assert.ok(destination && directory, 'Expected OUTPUT.json DIRECTORY_OF_RELEASE_TARBALLS');
+const [destination, directory, mode, ...extra] = process.argv.slice(2);
+assert.ok(destination && directory && !extra.length && [undefined, '--current'].includes(mode),
+  'Expected OUTPUT.json DIRECTORY_OF_RELEASE_TARBALLS [--current]');
+const pins = mode === '--current' ? current : prior;
 const flags = ['--toolbox', '--color', '--tarball'];
 const args = flags.flatMap((flag, index) => {
   const { name, version, sha256 } = pins[index];
@@ -33,6 +36,6 @@ for (let i = 0; i < 2; i++) {
   }
   trials.push(cases);
 }
-const receipt = seal(trials, loaded.externalRequests());
+const receipt = seal(trials, loaded.externalRequests(), loaded.pins);
 writeFileSync(destination, JSON.stringify(receipt, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
 console.log(verify(receipt));

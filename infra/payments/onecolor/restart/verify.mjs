@@ -5,24 +5,32 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { digest, equal, hashJson, parseJson } from '../../../../src/json.mjs';
 import { harness } from '../verify.mjs';
+import { pins as current } from '../release-pins.mjs';
 
 const read = file => readFileSync(new URL(file, import.meta.url));
 export const pins = parseJson(read('../observations/release-profiles.json')).payload.pins;
-const files = ['run.mjs', 'exercise.mjs', 'verify.mjs', '../archives.mjs', '../observations/release-profiles.json'];
+const files = ['run.mjs', 'exercise.mjs', 'verify.mjs', '../archives.mjs', '../observations/release-profiles.json', '../release-pins.mjs'];
 const fingerprint = () => hashJson({ component: harness(), files: files.map(f => [f, digest(read(f))]) });
 const faults = ['missingParent', 'lostReply'];
 const hex = /^[a-f0-9]{64}$/;
 
-export function seal(trials, externalRequests) {
+export function seal(trials, externalRequests, packages = pins) {
   const payload = { scope: 'LAB_SELF_TEST_ONLY', program: 'ISI-8/0.1.0', vector: 'V010',
-    harness: fingerprint(), pins, trials, externalRequests };
+    harness: fingerprint(), pins: packages, trials, externalRequests };
   return { payload, sha256: hashJson(payload) };
 }
 
 export function verify(receipt) {
   const { trials } = receipt.payload;
   assert.ok(Array.isArray(trials));
-  assert.ok(equal(receipt, seal(trials, 0)), 'Unexpected harness, receipt, packages or network traffic');
+  const prior = equal(receipt.payload.pins, pins);
+  const expected = seal(trials, 0, prior ? pins : current);
+  // A receipt from ae18a32 can only describe the original dependency pair.
+  if (prior && receipt.payload.harness === '9c2950f057a2e45404504a5b12d7b1a04b7828185224027a7103868d2f675833') {
+    expected.payload.harness = receipt.payload.harness;
+    expected.sha256 = hashJson(expected.payload);
+  }
+  assert.ok(equal(receipt, expected), 'Unexpected harness, receipt, packages or network traffic');
   assert.equal(trials.length, 2);
   const seen = new Set();
   for (const cases of trials) {

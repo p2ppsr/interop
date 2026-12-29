@@ -88,19 +88,25 @@ export function seal(lane, pins, trials, externalRequests) {
   return { payload, sha256: hashJson(payload) };
 }
 
-// Frozen harness IDs at 7d6c773, before changing the adjacent wallet lock.
-// Recompute all observations with the same oracle for both generations.
+// Frozen harness IDs at 7d6c773 and ae18a32, before the wallet lock changes.
+// Recompute all observations with the same oracle for each generation.
 const previous = {
-  funding: 'f29d0140908ec5c6c42bdeb396e3b057d80490b8af33f0f9500d8e585b71e2c3',
-  profiles: '7332a88ee98d5f295518e7dfefb2766fc1c4da459fc13810871bb133655ae858'
+  funding: [
+    'f29d0140908ec5c6c42bdeb396e3b057d80490b8af33f0f9500d8e585b71e2c3',
+    '9dd640ba504c993b88136fcfca06b2ca894cd4c9b24a31933621ec20c125ab7c'
+  ],
+  profiles: [
+    '7332a88ee98d5f295518e7dfefb2766fc1c4da459fc13810871bb133655ae858',
+    'd6dee8cc6916cebf337f60bcaa98758246d46d08058474b7cfb71e9a9f8dcce2'
+  ]
 };
 
-export function verifyExtra(receipt) {
+export function verifyExtra(receipt, { currentOnly = false } = {}) {
   const data = structuredClone(receipt);
   const { lane, pins, trials, externalRequests } = data.payload;
   const expected = seal(lane, pins, trials, externalRequests);
-  if (data.payload.harness === previous[lane]) {
-    expected.payload.harness = previous[lane];
+  if (!currentOnly && previous[lane].includes(data.payload.harness)) {
+    expected.payload.harness = data.payload.harness;
     expected.sha256 = hashJson(expected.payload);
   }
   assert.deepEqual(data, expected);
