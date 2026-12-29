@@ -87,15 +87,18 @@ export function combinedReceipt(overlay, candidate, layers) {
 }
 
 // Historical receipts keep their engine, lock and driver identities. Match
-// the entire prior bundle at 7d6c773 and still derive every verdict and pin.
+// each entire prior bundle at 7d6c773 or d54e3f7 and still derive every verdict and pin.
 function compare(receipt, expected) {
   const { drivers, upgraded, combinedDrivers } = receipt;
   const previous = combinedDrivers
     ? 'dc41b611fcd436e368fa558ce0fe384da9066ec47c5f587d2d6ed50a833fdd0d'
     : 'e44cdb3f69f6562f7422899bc946a6d02615d786746e63e288fbe1804f106da1';
+  const beforeInventory = combinedDrivers
+    ? '450e7f37bb7529dfd0bef451d4e7726c1734dba7c214206944318052e8054d33'
+    : '49c82a8d351416a19bcdb05c96e84342ca798c69946883fe7351734602864eb3';
   const bundle = { drivers, upgraded };
   if (expected.combinedDrivers) bundle.combinedDrivers = combinedDrivers;
-  if (hashJson(bundle) === previous) {
+  if ([previous, beforeInventory].includes(hashJson(bundle))) {
     const { sha256, ...body } = { ...expected, ...bundle };
     expected = { ...body, sha256: hashJson(body) };
   }

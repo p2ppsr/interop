@@ -11,6 +11,13 @@
 | ISI8-WALLET-05 | Repeat with the interruption immediately before credit. Reopening must finish crediting the original receipt exactly once. A warning alone fails recovery. |
 | ISI8-WALLET-06 | Run both desktop directions through the permission manager, 1Color module, Toolbox, IndexedDB and recording overlay. After a 29-unit transfer, the recipient must be able to list the units and return 9. The final balances must be 80 and 20. |
 
+For the first two cases, the fixture lists an owned output only after checking
+its transaction and recipient. Reopening the same handoff must leave exactly
+one credit. A reader can report the same transaction, asset and quantity as
+already received without another import. An adapter that relies on storage
+deduplication must return the exact rejection raised by the fixture. An
+unrelated error or a second success cannot establish idempotence.
+
 ## Inputs and execution
 
 Use Node 24.22.1. Prepare two isolated Git checkouts at the exact revisions named in a reviewed local manifest. Each checkout must include the Git object, original lockfile and installed application dependencies. Use the product lockfile with package scripts disabled. The runner checks source bytes and dependency versions. The upgrade lane uses the same adapter files in a separate process with the dependency versions in [package.json](package.json).
