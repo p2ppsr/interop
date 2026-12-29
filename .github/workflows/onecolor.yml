@@ -52,6 +52,13 @@ jobs:
           node infra/payments/onecolor/run.mjs out/onecolor/current.json --repo out/stack
           node infra/payments/onecolor/verify.mjs out/onecolor/prior.json
           node infra/payments/onecolor/verify.mjs out/onecolor/current.json
+      - name: Reopen the wallet and retry the original issuance on the released packages
+        run: |
+          mkdir -p out/isi8-archives
+          npm pack --ignore-scripts --silent --pack-destination out/isi8-archives \
+            @bsv/wallet-toolbox-client@3.0.2 @bsv/color-permission-module@0.4.0 @bsv/overlay-topics@2.1.0
+          node infra/payments/onecolor/restart/run.mjs out/onecolor/restart.json out/isi8-archives
+          node infra/payments/onecolor/restart/verify.mjs out/onecolor/restart.json
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         if: always()
         with:

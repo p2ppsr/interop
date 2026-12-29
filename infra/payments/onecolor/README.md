@@ -71,6 +71,8 @@ node "$lane/verify-extra.mjs" "$lane/observations/release-funding.json"
 node --test test/onecolor.test.mjs
 ```
 
+The [V010 restart supplement](restart/README.md) closes the wallet and provider databases, then retries the original signed issuance with missing ancestry and after a lost overlay reply.
+
 ## Optional profile, signature and invoice funding observations
 
 Use the three independently verified archives together. The EPIC command uses the adjacent adapter lockfile for runtime dependencies. It does not need source checkouts or private bindings. Keep the SDK and templates on the same module instance across package boundaries. Both commands use new output paths and execute two fresh repetitions.
