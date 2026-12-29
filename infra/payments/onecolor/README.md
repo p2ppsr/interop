@@ -1,6 +1,6 @@
 # 1Color wallet and service replay
 
-**LAB_SELF_TEST_ONLY** · [ISI-8](../../../programs/ISI-8/0.1.0/README.md) · [Desktop cases](../onecolor-wallet/README.md)
+**LAB_SELF_TEST_ONLY** · [ISI-8](../../../programs/ISI-8/0.1.0/README.md) · [Desktop cases](../onecolor-wallet/README.md) · [Signed discovery withdrawals](discovery/README.md)
 
 ## Run
 
