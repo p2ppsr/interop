@@ -18,6 +18,9 @@ unmodified failures visible. No GUI, live relay, mined payment or third-party
 service ran. The Rust probe calls extracted functions in a temporary Cargo
 workspace. The TS driver supplies authenticated HTTP to a loopback relay.
 
+The [HandCash #83 comparison](repair/README.md) replays both directions on the
+newer Rust source with and without the proposed ID fix.
+
 ## Replay
 
 Use the lab Node version, Rust, Python 3, Git and trusted local sources.
