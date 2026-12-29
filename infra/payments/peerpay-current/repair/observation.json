@@ -1,0 +1,176 @@
+{
+  "payload": {
+    "claim": "LAB_SELF_TEST_ONLY",
+    "schema": "peerpay-notice-ids@1",
+    "pins": {
+      "baseline": {
+        "commit": "f25275afefac359ccd4ff1091bfe87796394c12e",
+        "serializer": "d002aee18930f0a5616e919fb1895fd5c12ab217555cd2322a105f28a1664ea2"
+      },
+      "repair": {
+        "commit": "3382500d9928b643c104eb1909b153bd4cf4671a",
+        "serializer": "bd29166c520b2e329ec5249a5a316c41cde77d40415503baeb47d210db5cb54d"
+      }
+    },
+    "driver": "bd1d4b385a35fd0a3523ebcc4bc16d301677499ea1bf4a74012833d064f4dcd3",
+    "artifacts": {
+      "@bsv/message-box-client": {
+        "version": "2.10.0",
+        "integrity": "sha512-skMixl9zn8AdQ1YZPgmAZpgjrbV4AtPAXlx09lnxOSeXxS0k/qv6fj++ex+23bgR3KxPvNfK4roZo2QVst34pg=="
+      },
+      "@bsv/sdk": {
+        "version": "4.4.0",
+        "integrity": "sha512-FB/rf5Xz7qWFprE6XEHlea0uKv/sV+Nq7bQ4wfQtKB86imqdk0zwVuo6ygFWx7cMOep+m5YnRUL60yHbnw1QGQ=="
+      }
+    },
+    "probes": {
+      "baseline": "624ab16b67efd768b01e4922971a9e93014363738f70ee6fc3df2d709f6818c6",
+      "repair": "c5b282c0224b9432c8172bcf986dd30a944d2105f7e9cae8921f8e673022283d"
+    },
+    "rows": [
+      {
+        "profile": "baseline",
+        "repetition": 1,
+        "direction": "ts-rust",
+        "outputIndex": 0,
+        "verifiedSpend": true,
+        "outcome": "PASS"
+      },
+      {
+        "profile": "baseline",
+        "repetition": 1,
+        "direction": "rust-ts",
+        "original": "7b71ddf661721f722863cb192dca0563d703b07631749b5ebe4b2e0420c574b4:1",
+        "primary": "ERR_MESSAGEID_REQUIRED",
+        "payment": "ERR_MESSAGEID_REQUIRED",
+        "credits": 0,
+        "acknowledgements": 0,
+        "retained": [],
+        "outcome": "FAIL"
+      },
+      {
+        "profile": "baseline",
+        "repetition": 1,
+        "direction": "id-control",
+        "original": "7b71ddf661721f722863cb192dca0563d703b07631749b5ebe4b2e0420c574b4:1",
+        "payment": 200,
+        "verifiedSpend": true,
+        "credits": 1,
+        "acknowledgements": 1,
+        "retained": [],
+        "outcome": "PASS"
+      },
+      {
+        "profile": "baseline",
+        "repetition": 2,
+        "direction": "ts-rust",
+        "outputIndex": 0,
+        "verifiedSpend": true,
+        "outcome": "PASS"
+      },
+      {
+        "profile": "baseline",
+        "repetition": 2,
+        "direction": "rust-ts",
+        "original": "d2d287b8a09142542b69a1102078474a4993385aaa4dbf4f584aac94b2e60b48:1",
+        "primary": "ERR_MESSAGEID_REQUIRED",
+        "payment": "ERR_MESSAGEID_REQUIRED",
+        "credits": 0,
+        "acknowledgements": 0,
+        "retained": [],
+        "outcome": "FAIL"
+      },
+      {
+        "profile": "baseline",
+        "repetition": 2,
+        "direction": "id-control",
+        "original": "d2d287b8a09142542b69a1102078474a4993385aaa4dbf4f584aac94b2e60b48:1",
+        "payment": 200,
+        "verifiedSpend": true,
+        "credits": 1,
+        "acknowledgements": 1,
+        "retained": [],
+        "outcome": "PASS"
+      },
+      {
+        "profile": "repair",
+        "repetition": 1,
+        "direction": "ts-rust",
+        "outputIndex": 0,
+        "verifiedSpend": true,
+        "outcome": "PASS"
+      },
+      {
+        "profile": "repair",
+        "repetition": 1,
+        "direction": "rust-ts",
+        "original": "7b71ddf661721f722863cb192dca0563d703b07631749b5ebe4b2e0420c574b4:1",
+        "primary": 200,
+        "slimRetry": "ERR_DUPLICATE_MESSAGE",
+        "lostReply": "ERR_REPLY_INTERRUPTED",
+        "payment": "ERR_DUPLICATE_MESSAGE",
+        "verifiedSpend": true,
+        "credits": 1,
+        "acknowledgements": 1,
+        "retained": [
+          "inbox"
+        ],
+        "outcome": "PASS"
+      },
+      {
+        "profile": "repair",
+        "repetition": 1,
+        "direction": "id-control",
+        "original": "7b71ddf661721f722863cb192dca0563d703b07631749b5ebe4b2e0420c574b4:1",
+        "payment": "ERR_MESSAGEID_REQUIRED",
+        "credits": 0,
+        "acknowledgements": 0,
+        "retained": [],
+        "outcome": "PASS"
+      },
+      {
+        "profile": "repair",
+        "repetition": 2,
+        "direction": "ts-rust",
+        "outputIndex": 0,
+        "verifiedSpend": true,
+        "outcome": "PASS"
+      },
+      {
+        "profile": "repair",
+        "repetition": 2,
+        "direction": "rust-ts",
+        "original": "d2d287b8a09142542b69a1102078474a4993385aaa4dbf4f584aac94b2e60b48:1",
+        "primary": 200,
+        "slimRetry": "ERR_DUPLICATE_MESSAGE",
+        "lostReply": "ERR_REPLY_INTERRUPTED",
+        "payment": "ERR_DUPLICATE_MESSAGE",
+        "verifiedSpend": true,
+        "credits": 1,
+        "acknowledgements": 1,
+        "retained": [
+          "inbox"
+        ],
+        "outcome": "PASS"
+      },
+      {
+        "profile": "repair",
+        "repetition": 2,
+        "direction": "id-control",
+        "original": "d2d287b8a09142542b69a1102078474a4993385aaa4dbf4f584aac94b2e60b48:1",
+        "payment": "ERR_MESSAGEID_REQUIRED",
+        "credits": 0,
+        "acknowledgements": 0,
+        "retained": [],
+        "outcome": "PASS"
+      }
+    ],
+    "latest": "7e5491a0fcff024db536de81f0f179812e28352e",
+    "runtime": [
+      "v24.22.1",
+      "darwin",
+      "arm64"
+    ]
+  },
+  "sha256": "0c886e24ca5bffd1e0d301e1ecdfa820deb7f8e49bb71f8b60d1e4382b4262ea"
+}
