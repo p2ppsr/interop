@@ -58,7 +58,7 @@ export async function issueTransfer(sender, recipient, supply, quantity, interru
   const fundKey = PrivateKey.fromRandom();
   funding.addOutput({ satoshis: 6, lockingScript: coins.lock(fundKey.toPublicKey().toAddress()) });
   const change = Hash.hash160(Utils.toArray(id, 'hex'));
-  let deploy, payment, asset, deployKey;
+  let deploy, payment, asset, deployKey, recovery;
   let signatures = 0;
   wallet.createAction = async ({ labels, outputs }) => {
     const plan = app.cpm.ColorPlan.fromLabels(labels);
@@ -85,6 +85,9 @@ export async function issueTransfer(sender, recipient, supply, quantity, interru
     payment.addInput({ sourceTransaction: deploy, sourceOutputIndex: 1, unlockingScriptTemplate: coins.unlock(fundKey) });
     payment.addOutput(output);
     payment.addOutput({ satoshis: 1, lockingScript: color.lock(asset, BigInt(supply - quantity), change) });
+    if (interrupt) await recovery?.beforeSign?.({
+      transaction: payment, reference: Buffer.alloc(16, 44).toString('base64')
+    });
     await payment.sign();
     signatures++;
     for (const i of [0, 1]) app.cpm.assertUnlocks(payment, i);
@@ -93,26 +96,37 @@ export async function issueTransfer(sender, recipient, supply, quantity, interru
   };
   const issued = await app.actions.issueOrSend(wallet, id, String(supply));
   assert.equal(issued.id, asset);
-  const send = () => app.actions.issueOrSend(wallet, id, String(quantity), { holding: issued, recipient: recipient.id });
+  const invoke = options => app.actions.issueOrSend(wallet, id, String(quantity),
+    { holding: issued, recipient: recipient.id, ...options });
+  const lookup = history => async (token, points) => {
+    assert.equal(token, asset);
+    const outputs = [];
+    for (const point of points) {
+      const tx = [deploy, payment].find(t => t && point === t.id('hex') + '.0');
+      if (tx && (tx !== deploy || !payment || history)) {
+        outputs.push({ txid: tx.id('hex'), outputIndex: 0, beef: tx.toAtomicBEEF() });
+      }
+    }
+    return { type: 'output-list', outputs };
+  };
+  const provider = { spendability: lookup(false), admission: lookup(true) };
+  recovery = interrupt && await app.recovery?.prepareTransfer?.({
+    app, wallet, sender: id, asset, recipient: recipient.id, quantity, provider
+  });
   let sent;
   try {
-    sent = await send();
+    sent = recovery ? await recovery.send(invoke) : await invoke();
   } catch (error) {
     if (!interrupt || error.message !== 'Lost signed response') throw error;
-    // Only the signed bytes survive. A digest alone cannot replace the
-    // original random derivation fields. Never synthesize a new transfer.
-    sent = { txid: payment.id('hex') };
+    // A journal can recover the exact remittance. A transaction ID by itself
+    // is never sufficient. The recipient independently checks the destination.
+    const txid = payment.id('hex');
+    const result = recovery && await recovery.recover({ txid, tx: payment.toAtomicBEEF() });
+    sent = { txid, code: typeof result === 'string' ? result : result?.code };
   }
   assert.equal(sent.txid, payment.id('hex'));
   const point = sent.txid + '.0';
   const credits = new Set();
-  const provider = {
-    async spendability(token, points) {
-      assert.equal(token, asset);
-      assert.deepEqual(points, [point]);
-      return { type: 'output-list', outputs: [{ txid: sent.txid, outputIndex: 0, beef: payment.toAtomicBEEF() }] };
-    }
-  };
   recipient.wallet.internalizeAction = async ({ tx, outputs }) => {
     const received = recipient.app.sdk.Transaction.fromAtomicBEEF(tx);
     assert.equal(received.id('hex'), sent.txid);

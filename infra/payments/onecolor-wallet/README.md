@@ -48,3 +48,12 @@ Cases 04–05 construct a sealed invoice and a signed payment locally. The payer
 Case 06 prints distinct published and candidate results. The overlay and wallet services use recording fixtures. The laboratory supplies local consent, the checkpoint and key access. This path tests wallet storage and permissions processing without qualifying native prompts or vault behavior.
 
 Receipts include versions, driver digests and observed counts. The verifier recomputes verdicts from those observations. A valid receipt can contain failures. These records provide local reproducibility, without attesting a signed distribution build, real balances, or third-party conformance.
+
+### Optional recovery adapters
+
+Each side may add a `recovery` object to its local manifest. Set `path` to a trusted standalone ES module outside the public workspace, `sha256` to its reviewed digest and `imports` to the list of additional, revision-bound application modules it needs. The loader exposes these as `app.recoveryImports[path]`. The local binding runs with the same privileges as the replay. Review the implementation and every transitive input before running it.
+
+- `prepareTransfer({app, wallet, sender, asset, recipient, quantity, provider})` returns `send(invoke)`, optional `beforeSign({transaction, reference})` and `recover({txid, tx})`. Use the pre-sign callback to exercise the application's own custody journal. Recovery must reconstruct the original handoff from its retained intent and signed Atomic BEEF. The recipient independently validates the full code, destination and credit.
+- `attachReceiptStore({app, wallet, observe})` connects the application's read path to the controlled store. `observe()` returns the original `txid`, insertion `receipt`, effective `credit` and signed Atomic BEEF `tx`. A break before credit requires a second attempt. A break after credit requires no second internalization. Both outcomes require one effective credit, one deposit and no new signature.
+
+Without these hooks the fixture exercises the adapter's default APIs. A lost transfer code or an unresolved pre-credit interruption remains visible in the result.

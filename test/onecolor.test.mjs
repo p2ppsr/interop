@@ -87,3 +87,50 @@ test('rehashed receipts cannot omit a repetition, invent a credit or present a s
     assert.throws(() => verify(receipt));
   }
 });
+
+test('staged wallet, profile, signature and EPIC checks share the same pinned stack', async () => {
+  const { verifyExtra } = await import('../infra/payments/onecolor/verify-extra.mjs');
+  const staged = observation('staged');
+  const pins = staged.payload.pins;
+  assert.deepEqual(verify(staged), { PASS: 28, FAIL: 0, BLOCKED: 0 });
+  assert.deepEqual(pins.slice(0, 3).map(p => p.version), ['2.1.0', '3.0.2', '0.4.0']);
+  for (const name of ['profiles', 'prior-funding', 'funding']) {
+    const receipt = observation(name);
+    assert.deepEqual(receipt.payload.pins.slice(0, 5), [pins[1], pins[2], pins[0], pins[3], pins[4]]);
+    const prior = name === 'prior-funding';
+    assert.deepEqual(verifyExtra(receipt), prior ? { PASS: 0, FAIL: 4 } : { PASS: 4, FAIL: 0 });
+    if (name !== 'profiles') {
+      const epic = receipt.payload.pins.at(-1);
+      assert.equal(epic.version, prior ? '0.1.1' : '0.1.2');
+      assert.equal(epic.sha256, prior
+        ? 'f6b1fb2dea58d23a1c357f10c828a53529ebedb6f145681caf9c8237710d4a92'
+        : '0ef625acbbbe7834e306a4c769c292c019744fc8c5dec672ccaa0a51d62b0484');
+      if (prior) for (const trial of receipt.payload.trials) {
+        assert.equal(trial.issuance.reason, 'ADMITTED_ISSUANCE_NOT_SELECTED');
+        assert.equal(trial.transfer.reason, 'HOST_COULD_NOT_READ_CUSTODY');
+      }
+    }
+  }
+});
+
+test('archive evidence binds trials, scope, consent, custody and exact delivery', async () => {
+  const { verifyExtra } = await import('../infra/payments/onecolor/verify-extra.mjs');
+  for (const [name, change] of [
+    ['profiles', p => { p.trials[1] = p.trials[0]; }],
+    ['profiles', p => { p.trials[0].signature.broadcast++; }],
+    ['profiles', p => { p.trials[0].signature.scopes.pop(); }],
+    ['profiles', p => { p.trials[0].profile.approvals = 0; }],
+    ['profiles', p => { p.trials[0].profile.after = 71; }],
+    ['profiles', p => { p.trials[0].appendix.pop(); }],
+    ['funding', p => { p.trials[0].issuance.outputs.reverse(); }],
+    ['funding', p => { p.trials[0].transfer.encrypted = false; }],
+    ['funding', p => { p.trials[1].transfer.checks.pop(); }],
+    ['funding', p => { p.externalRequests++; }],
+    ['prior-funding', p => { p.summary.PASS = 4; }]
+  ]) {
+    const receipt = observation(name);
+    change(receipt.payload);
+    receipt.sha256 = hashJson(receipt.payload);
+    assert.throws(() => verifyExtra(receipt));
+  }
+});

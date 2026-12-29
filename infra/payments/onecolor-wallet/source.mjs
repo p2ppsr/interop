@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { registerHooks, stripTypeScriptTypes } from 'node:module';
-import { join, resolve } from 'node:path';
+import { isAbsolute, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { digest, parseJson } from '../../../src/json.mjs';
 import { safeRelative } from '../../../src/core.mjs';
@@ -23,6 +23,12 @@ export function requirePair() {
     assert.match(pin.revision, /^[a-f0-9]{40}$/);
     assert.match(pin.lock, /^[a-f0-9]{64}$/);
     assert.ok(Array.isArray(pin.inputs));
+    if (pin.recovery) {
+      assert.ok(isAbsolute(pin.recovery.path));
+      assert.ok(Array.isArray(pin.recovery.imports));
+      assert.match(pin.recovery.sha256, /^[a-f0-9]{64}$/);
+      for (const path of pin.recovery.imports) safeRelative(path);
+    }
     for (const path of [pin.actions, pin.invoice, pin.chain, ...pin.inputs]) safeRelative(path);
     for (const field of ['sdk', 'color']) assert.match(pin[field], /^\d+\.\d+\.\d+$/);
   }
@@ -47,12 +53,17 @@ export async function load(name, dir, upgrade = false) {
     const data = JSON.parse(readFileSync(join(pkg, dep, 'package.json')));
     assert.equal(data.version, version, name + ' ' + dep);
   }
-  const files = [pin.actions, pin.invoice, pin.chain, ...pin.inputs];
+  const files = [pin.actions, pin.invoice, pin.chain, ...pin.inputs, ...(pin.recovery?.imports ?? [])];
   const modules = new Map();
   for (const file of files) {
     const bytes = execFileSync('git', ['-C', root, 'show', pin.revision + ':' + file]);
     assert.deepEqual(bytes, readFileSync(join(root, file)), 'Unexpected source ' + file);
     modules.set(pathToFileURL(join(root, file)).href, bytes.toString());
+  }
+  if (pin.recovery) {
+    const bytes = readFileSync(pin.recovery.path);
+    assert.equal(digest(bytes), pin.recovery.sha256, 'Unexpected local recovery adapter');
+    modules.set(pathToFileURL(pin.recovery.path).href, bytes.toString());
   }
   // Resolve the bundler's extensionless relative TS imports with Node.
   const hook = registerHooks({
@@ -79,6 +90,9 @@ export async function load(name, dir, upgrade = false) {
     return {
       name, actions: await from(pin.actions), epic: await from(pin.invoice),
       chain: await from(pin.chain),
+      recovery: pin.recovery && await import(pathToFileURL(pin.recovery.path)),
+      recoveryImports: Object.fromEntries(await Promise.all((pin.recovery?.imports ?? [])
+        .map(async path => [path, await from(path)]))),
       sdk: await lib('sdk/dist/esm/mod.js'), cpm: await lib('color-permission-module/dist/index.mjs'),
       templates: await lib('templates/dist/mod.js'), protocol: await lib('epic/dist/protocol/index.js'),
       core: await lib('epic/dist/core/index.js'), profiles: await lib('epic/dist/profiles/index.js')

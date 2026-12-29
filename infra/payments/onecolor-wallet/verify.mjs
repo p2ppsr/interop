@@ -21,7 +21,7 @@ const targets = {
   'ISI8-WALLET-02': { issued: 12, recipient: 5, change: 7, credited: 5, signed: 1, fixtureCredits: 1 },
   'ISI8-WALLET-03': { signed: 1, recipientCredit: 29, handoffRecovered: true },
   'ISI8-WALLET-04': invoice,
-  'ISI8-WALLET-05': invoice
+  'ISI8-WALLET-05': { ...invoice, attempts: 2 }
 };
 export const cases = Object.keys(targets);
 

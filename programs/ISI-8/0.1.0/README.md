@@ -15,10 +15,12 @@ The [pinned BRC-207](https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588f
 | V010 | Shared discovery succeeds while per-asset evidence is absent | Observe zero spendable units, reopen the module and recover the original issuance once after restoration. |
 | V011–V016 | Two desktop adapter directions, an interrupted handoff and two invoice failure points | Separate delivery, effective wallet credit and acknowledgement. Count the original transfer once. |
 | V017–V018 | Plan labels, wire protocol ID, inventory, authority and balance reads | Refuse malformed plans. Mint 12, burn 12 and retire the capability. |
-| V019–V020 | Composable signatures, non-final transactions and required processing profiles | Require dedicated evidence before asserting these capabilities. |
+| V019–V020 | Composable signatures, non-final transactions and required processing profiles | Exercise four public signature scopes, refusal, plain noSend, BRC-177 and a required-profile handler. Non-final processing remains unsupported in this module. |
 | V021–V022 | Mature receipt with compact chain evidence, and a credit already spent before journal cleanup | Require independent membership. A retry preserves the spent state and original transfer. |
 
 The [component runner](../../../infra/payments/onecolor/README.md) and [desktop replay](../../../infra/payments/onecolor-wallet/README.md) use synthetic local funding. The coverage map assigns every numbered example A.01–A.159, B01–B45 and C01–C56 to its leading vector. A.0, A.141a and the C.0/C.3 reference material supply setup or wire examples. A partial group records related observations only. An unsupported capability is a declared limit of the pinned implementation. A blocked group needs an additional host, processor, profile or evidence source. No group count represents a pass rate.
+
+The [additional archive runs](../../../infra/payments/onecolor/README.md#optional-profile-signature-and-invoice-funding-observations) cover portions of V014, V019 and V020 beyond the original component map. They keep the eight static A.141a scripts separate from a synthetic live processing profile. Neither result completes the blocked processor or revision-profile groups.
 
 ## Conditions for scored execution
 

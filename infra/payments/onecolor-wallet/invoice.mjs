@@ -138,6 +138,10 @@ export async function replay(left, right, fault) {
   issuer.wallet.listOutputs = async () => ({
     outputs: credit ? [{ outpoint: txid + '.0', spendable: true }] : [], totalOutputs: credit ? 1 : 0
   });
+  await right.recovery?.attachReceiptStore?.({
+    app: right, wallet: issuer.wallet,
+    observe: () => ({ txid, receipt: structuredClone(receipt), credit, tx: [...blob] })
+  });
   issuer.wallet.internalizeAction = async ({ tx, outputs }) => {
     attempts++;
     assert.equal(base64(tx), beef);

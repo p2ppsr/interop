@@ -62,3 +62,16 @@ test('wallet storage evidence retains both directions and requires the return ba
   report.sha256 = hashJson(report);
   assert.throws(() => verify(report));
 });
+
+test('a verified pre-credit interruption requires a fresh attempt but only one effective credit', () => {
+  const recovered = sample();
+  recovered[2].evidence = { signed: 1, recipientCredit: 29, handoffRecovered: true };
+  recovered[4].evidence = { ...recovered[3].evidence, attempts: 2 };
+  const reports = verify(record({ control: sample(), upgrade: recovered }));
+  assert.deepEqual(Object.values(reports[1].results), Array(5).fill('PASS'));
+  for (const change of [{ attempts: 1 }, { credit: 58 }, { signCalls: 1 }, { deposits: 2 }]) {
+    const altered = structuredClone(recovered);
+    Object.assign(altered[4].evidence, change);
+    assert.equal(verify(record({ control: sample(), upgrade: altered }))[1].results[cases[4]], 'FAIL');
+  }
+});

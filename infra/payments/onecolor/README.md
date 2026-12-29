@@ -55,3 +55,31 @@ The [observations](observations) bind the exact source or archive hash, dependen
 | [Combined archives](observations/combined.json) | 28 | 0 | 0 | The lost reply uses one original submission. All component probes pass. |
 
 The [desktop source replay](../onecolor-wallet/README.md) has separate private inputs and outcomes. Its cases, native acceptance and unevaluated profile groups are excluded from these counts.
+
+## Optional profile, signature and invoice funding observations
+
+Use the three independently verified archives together. The EPIC command uses the adjacent adapter lockfile for runtime dependencies. It does not need source checkouts or private bindings. Keep the SDK and templates on the same module instance across package boundaries. Both commands use new output paths and execute two fresh repetitions.
+
+```sh
+node "$lane/run-extra.mjs" "$OUT/profiles.json" \
+  --tarball "$TOPICS_PACK" "$TOPICS_SHA256" \
+  --toolbox "$CLIENT_PACK" "$CLIENT_SHA256" \
+  --color "$COLOR_PACK" "$COLOR_SHA256"
+node "$lane/verify-extra.mjs" "$OUT/profiles.json"
+
+npm ci --ignore-scripts --prefix infra/payments/onecolor-wallet
+node "$lane/run-epic.mjs" "$OUT/funding.json" \
+  --epic "$EPIC_PACK" "$EPIC_SHA256" \
+  --tarball "$TOPICS_PACK" "$TOPICS_SHA256" \
+  --toolbox "$CLIENT_PACK" "$CLIENT_SHA256" \
+  --color "$COLOR_PACK" "$COLOR_SHA256"
+node "$lane/verify-extra.mjs" "$OUT/funding.json"
+```
+
+The [staged component run](observations/staged.json) used overlay topics 2.1.0, Toolbox client 3.0.2 and color module 0.4.0. All 28 observations passed. These separate checks use the same three archives.
+
+- [V019 and V020](observations/profiles.json) passed both journeys twice. [profiles.mjs](profiles.mjs) reads the eight static [A.141a](https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L9352-L9381) scripts. A separate issuer creates a live synthetic asset with an independent required-profile handler. It checks unrecognized profiles, versions and parameters, pending credit, refusal before admission, one explicit handover approval for 29 units and 71 pending change. Only the host submits the signed handover. Reopening and repeating settlement leaves 71 available and zero pending.
+- The manager advertises the capability only while enabled. A declined signature with `seekPermission: false` stays declined. Four accepted scopes cover ALL and SINGLE with and without ANYONECANPAY. An independent script evaluator checks each signature on a distinct proposal. No proposal is submitted. The ordinary BRC-177 handoff submits its revocation anchor locally and leaves delivery to the receiver. Generic action-label and spending prompts are disabled to isolate color consent.
+- [V014 funding control](observations/prior-funding.json) reproduced four failures with EPIC 0.1.1. A directly issued token was overlooked, and an ordinary incoming transfer failed on encrypted custody metadata. [EPIC 0.1.2](observations/funding.json) passed all four attempts. [epic.mjs](epic.mjs) creates a native one-satoshi carrier with 100 units through the permission manager. It calls `walletColorFunding` through the app interface and raw host, refuses unavailable inputs at selection and preflight, executes the approved scripts, checks the independent overlay for 35 paid and 65 returned, and rejects spent inputs. This covers funding independently of invoice settlement or crash recovery.
+
+These optional checks extend the original component coverage map. A full revision profile, BRC-209, protected processors, and non-final bids remain outside the exercised capabilities. The profile-aware reader alone grants no spending authority. The independent local handler checks its own profile. It does not implement every example profile in the standard. None of the unscored checks changes wallet admission.
