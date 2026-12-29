@@ -2,7 +2,9 @@
 
 **LAB_SELF_TEST_ONLY** · [Wallet and overlay scope](../../../programs/ISI-8/0.1.0/README.md)
 
-[BSV Browser 1.8.1](https://github.com/bsv-blockchain/bsv-browser/tree/d25b8f275eb6fb2a58aef1d0f7652ae0e23d2f6a) registers a Mandala issuer profile and its configured provider. Its LocalPay receiver checks the named output, the payment key, session asset, exact units and operator coverage. A decoy token output does not turn an ordinary receipt into a token payment. The application and admin protocol tests exercise distinct access paths.
+The [BSV Browser 1.8.1 source tests](https://github.com/bsv-blockchain/bsv-browser/blob/d25b8f275eb6fb2a58aef1d0f7652ae0e23d2f6a/__tests__/localpayVerify.test.ts#L495-L515) configure the optional Expo Mandala module with fixture endpoints and reject overlay requests. The [application configuration](https://github.com/bsv-blockchain/bsv-browser/blob/d25b8f275eb6fb2a58aef1d0f7652ae0e23d2f6a/app/_layout.tsx#L65) supplies no Mandala endpoints, so the live module is disabled in this revision.
+
+The LocalPay test receiver checks the named output, the payment key, session asset, exact units and operator coverage. A decoy token output does not turn an ordinary receipt into a token payment. The application and admin protocol tests exercise distinct access paths.
 
 The runner executes the wallet's own LocalPay verifier and vault guard suites, including 13 token-related checks within 200 total. It requires both complete suites and checks source revision, test names, package lock and [installed package bytes](inputs.json) before accepting the result. The [observed replay](observed.json) records the same outcome on both dependency sets. Compare the complete receipt when repeating the run with the same Node version.
 

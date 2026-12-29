@@ -20,7 +20,7 @@ The [pinned BRC-207](https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588f
 
 The [component runner](../../../infra/payments/onecolor/README.md) and [desktop replay](../../../infra/payments/onecolor-wallet/README.md) use synthetic local funding. The coverage map assigns every numbered example A.01–A.159, B01–B45 and C01–C56 to its leading vector. A.0, A.141a and the C.0/C.3 reference material supply setup or wire examples. A partial group records related observations only. An unsupported capability is a declared limit of the pinned implementation. A blocked group needs an additional host, processor, profile or evidence source. No group count represents a pass rate.
 
-The optional [BSV Browser source replay](../../../infra/payments/onecolor-browser/README.md) compares Mandala token receipt and vault checks on two dependency sets. Native delivery and cross-wallet acceptance remain separate.
+The [BSV Browser source tests](../../../infra/payments/onecolor-browser/README.md) configure the optional Expo Mandala module for token receipt checks. Browser 1.8.1 supplies no Mandala endpoints in the app, so the live module is disabled. The replay covers two dependency sets and leaves native delivery and cross-wallet acceptance unverified.
 
 The [additional archive runs](../../../infra/payments/onecolor/README.md#optional-profile-signature-and-invoice-funding-observations) cover portions of V014, V019 and V020 beyond the original component map. They keep the eight static A.141a scripts separate from a synthetic live processing profile. Neither result completes the blocked processor or revision-profile groups.
 
