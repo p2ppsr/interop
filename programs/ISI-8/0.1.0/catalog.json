@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "ISI-8",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "BRC-207 1Color wallets and overlay services",
+  "itcve": {
+    "id": "ITCVE-1",
+    "version": "4.8.0"
+  },
+  "profile": "onecolor",
+  "vectors": [
+    {
+      "id": "ISI-8-V001",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R001",
+      "title": "Fixed issuance, consent and change",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L790-L823",
+      "applicability": "Every issuer and sender.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Issue 100 with a seven-satoshi carrier. Decline a transfer, then approve 29 to a separate recipient."
+      ],
+      "expected": [
+        "Declining has no effect. Exactly one authorized transfer debits 29 units and returns 71 to the sender."
+      ],
+      "evidence": [
+        "deployment",
+        "input signatures",
+        "approval decisions",
+        "change"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V002",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R002",
+      "title": "Scoped lookup and exact proof binding",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L695-L789",
+      "applicability": "All admission and lookup providers.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Send valid and malformed BRC-24 questions, truncated proofs and rows with absent or non-boolean spent state."
+      ],
+      "expected": [
+        "Only an exact current row with explicit unspent status can authorize a spend. Wrong scopes and malformed proofs fail."
+      ],
+      "evidence": [
+        "query",
+        "source bytes",
+        "response",
+        "rejected cases"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V003",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R003",
+      "title": "Discovery, replication and reversible membership",
+      "origin": "laboratory-profile",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L695-L823",
+      "applicability": "Services supporting registration and reorganization.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Register two trusted routes and an unrelated route. Submit a child before its parent, restart, replay, withdraw, rewind and reapply the payment."
+      ],
+      "expected": [
+        "The unknown route is unused. Missing parents and invalid signatures have no effect. Disagreement blocks a decision. Historical and current answers diverge until the spend is undone."
+      ],
+      "evidence": [
+        "route inventory",
+        "parent and child",
+        "historical and current snapshots",
+        "crash point"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V004",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R004",
+      "title": "No credit on insufficient evidence",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1426-L1491",
+      "applicability": "Every receiver.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Replay a valid transfer with missing, corrupt, unrelated, duplicate or unavailable evidence and wrong ownership."
+      ],
+      "expected": [
+        "The wallet refuses custody without submitting the transaction or changing inventory."
+      ],
+      "evidence": [
+        "each refusal",
+        "before and after balances",
+        "submit count"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V005",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R005",
+      "title": "Receipt visibility and replay",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1426-L1491",
+      "applicability": "Every recipient storage implementation.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Accept a transfer, read the locking script, inspect the balance directly and over the wallet wire, then internalize the same receipt."
+      ],
+      "expected": [
+        "The signature can be checked against the original script. Both views show 29 units and the retry preserves one record."
+      ],
+      "evidence": [
+        "stored and returned script lengths",
+        "balances",
+        "merge observation"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V006",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R006",
+      "title": "Spend the received asset and reconcile both wallets",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1162-L1254",
+      "applicability": "Each ordered wallet pair.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Return nine units from the 29-unit receipt and independently inspect the remaining three outputs."
+      ],
+      "expected": [
+        "Three unique transactions leave balances of 80 and 20, with the original 29-unit outpoint spent."
+      ],
+      "evidence": [
+        "signed return",
+        "output identities",
+        "both balances",
+        "provider census"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V007",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R007",
+      "title": "Quantity, burn and authority accounting",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L10102-L10166",
+      "applicability": "Each supported encoding and authority role.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Evaluate B01\u2013B29 independently, including mixed JSON/binary amounts and two maximum uint64 inputs."
+      ],
+      "expected": [
+        "Only the covered portion is admissible. The wallet rejects incomplete transitions, accounts for mint and burn separately, and treats authority as a capability."
+      ],
+      "evidence": [
+        "vector inputs",
+        "admitted indexes",
+        "supply and authority operations"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V008",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R008",
+      "title": "Legacy identifiers and positive amounts",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L32-L59",
+      "applicability": "Providers accepting BRC-161 and BRC-162.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Deploy at legacy index one, reference it in binary form and present zero-value JSON mint, deployment and transfer outputs."
+      ],
+      "expected": [
+        "The 36-byte reference round-trips with its index. Zero-value JSON cannot enter value custody."
+      ],
+      "evidence": [
+        "legacy and binary scripts",
+        "asset ID",
+        "refusal set"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V009",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R009",
+      "title": "Multiple assets and independently routed submission",
+      "origin": "laboratory-profile",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L695-L789",
+      "applicability": "Hosts with separately routed assets or per-topic payloads.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Submit two assets as one batch, then add off-chain bytes to one topic and compare both resulting receipts."
+      ],
+      "expected": [
+        "Strict whole-transaction mode refuses a partial route. Requested-topic mode binds each output and the payload to its own topic."
+      ],
+      "evidence": [
+        "topic order",
+        "payload counts",
+        "outputs admitted",
+        "prior snapshot"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V010",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R010",
+      "title": "Discovery alone cannot credit an issuance",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L8802-L8864",
+      "applicability": "Every issuing wallet.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Return a shared deployment acknowledgement with no accepted per-asset evidence. Restart the module and restore the service."
+      ],
+      "expected": [
+        "Keep the issued units unavailable and retain exactly one original transaction. Retry restores that issuance without a second user approval."
+      ],
+      "evidence": [
+        "distinct signed IDs",
+        "per-asset calls",
+        "pending inventory",
+        "recovered balance"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V011",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R011",
+      "title": "First wallet issues and sends",
+      "origin": "laboratory-profile",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1162-L1254",
+      "applicability": "First to second source adapter.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Exercise issue, transfer, change and recipient authorization with independent synthetic identities."
+      ],
+      "expected": [
+        "The exact signed asset is accepted once and the sum of all spendable balances matches issuance."
+      ],
+      "evidence": [
+        "sender and receiver calls",
+        "outpoints",
+        "signed transfer and change"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V012",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R012",
+      "title": "Second wallet issues and sends",
+      "origin": "laboratory-profile",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1162-L1254",
+      "applicability": "Second to first source adapter.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Reverse the host roles using independent funding, identity and transfer material."
+      ],
+      "expected": [
+        "Both counterparties identify the same asset and the recipient receives exactly one credit."
+      ],
+      "evidence": [
+        "sender and receiver calls",
+        "outpoints",
+        "signed transfer and change"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V013",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R013",
+      "title": "Recover the original handoff before credit",
+      "origin": "laboratory-profile",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1426-L1491",
+      "applicability": "Hosts using a transferable receipt.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Interrupt after the wallet signs but before delivery. Reopen with the original transaction and custody material."
+      ],
+      "expected": [
+        "The user can recover the same transfer without recreating a payment. Any lost custody material remains a failure."
+      ],
+      "evidence": [
+        "pre-credit interruption",
+        "pending handoff",
+        "reopened credit and payment count"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V014",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R014",
+      "title": "EPIC lost acknowledgement after credit",
+      "origin": "laboratory-profile",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1426-L1491",
+      "applicability": "Hosts collecting token invoices.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Lose the response after wallet credit, reopen and request collection again."
+      ],
+      "expected": [
+        "The same invoice resolves to the original receipt, one deposit and one credit."
+      ],
+      "evidence": [
+        "invoice binding",
+        "deposit count",
+        "persisted receipt",
+        "credit count"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V015",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R015",
+      "title": "EPIC interruption before credit",
+      "origin": "laboratory-profile",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1426-L1491",
+      "applicability": "Hosts collecting token invoices.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Interrupt after authorization, before internalization, then attempt recovery."
+      ],
+      "expected": [
+        "Collection recovers exactly once. An indefinitely pending authorization with no credit fails this recovery requirement."
+      ],
+      "evidence": [
+        "before and after invoice state",
+        "credit attempts",
+        "effective balance"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V016",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R016",
+      "title": "Real wallet hosts under both application adapters",
+      "origin": "laboratory-profile",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L600-L694",
+      "applicability": "Each supported desktop pair.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Run both application adapters against the permission module and wallet storage in both directions with the published and candidate libraries."
+      ],
+      "expected": [
+        "Each issue, send, read, return and reconciliation agrees with the admitted outpoints and both wallet stores."
+      ],
+      "evidence": [
+        "source and package pins",
+        "direct balances",
+        "return and spent state"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V017",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R017",
+      "title": "Plan decoding and key namespace",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L973-L1025",
+      "applicability": "Every permission module.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Reorder label chunks, then present duplicates, missing data, unsupported versions, routing hints, malformed bytes and alternate spellings."
+      ],
+      "expected": [
+        "Only the complete canonical plan succeeds. The original ISSUE counterparty namespace is preserved."
+      ],
+      "evidence": [
+        "chunk order",
+        "refusal set",
+        "expected wire protocol ID"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V018",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R018",
+      "title": "Authority custody and inventory",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L600-L694",
+      "applicability": "Every authority-capable wallet.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Issue a zero-amount binary authority, discover the asset, transfer control, mint 12, burn 12 and end the capability."
+      ],
+      "expected": [
+        "Exactly one capability moves. Value rises from zero to 12 on mint, returns to zero at burn, and the authority disappears at termination."
+      ],
+      "evidence": [
+        "asset ID",
+        "inventory",
+        "sender and receiver counts"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V019",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R019",
+      "title": "Signing, partial offers and settlement",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1026-L1425",
+      "applicability": "Hosts offering composable signatures or non-final settlement.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Exercise signature scopes, reservation conflicts, abort, non-final bids and processor revisions with independent signing and processing counterparts."
+      ],
+      "expected": [
+        "No unapproved commitment or duplicate release occurs. Processor evidence determines finality."
+      ],
+      "evidence": [
+        "signature preimages",
+        "refusal boundaries",
+        "reservations",
+        "processor records"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V020",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R020",
+      "title": "Required profiles and offline admission",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L60-L518",
+      "applicability": "Each advertised processing profile.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Evaluate policy changes, graph completeness, unsupported requirements and protected transitions against the configured profiles."
+      ],
+      "expected": [
+        "Missing required evidence keeps assets unavailable. A declared offline policy cannot weaken unrelated assets."
+      ],
+      "evidence": [
+        "profile and handler pins",
+        "signer snapshot",
+        "graph",
+        "settlement and refusal evidence"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V021",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R021",
+      "title": "Proven Atomic BEEF and independent membership",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L1426-L1491",
+      "applicability": "Every receiving wallet.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Deliver an issuance descendant as a proven subject without source transactions. Repeat with a missing header, wrong Merkle root and absent overlay membership."
+      ],
+      "expected": [
+        "Only the verified, admitted receipt is credited. The recipient can return nine units and both balances reconcile."
+      ],
+      "evidence": [
+        "header result",
+        "outpoint",
+        "negative cases",
+        "credit and return"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    },
+    {
+      "id": "ISI-8-V022",
+      "version": "0.1.0",
+      "requirementId": "ISI-8-R022",
+      "title": "Recover an already spent issuance",
+      "origin": "standard",
+      "reference": "https://github.com/bsv-blockchain/BRCs/blob/c2cfa5d78d4588fa4c794025eb9de0185af3fee9/wallet/0207.md#L790-L823",
+      "applicability": "Each issuing wallet with persistent storage.",
+      "executable": false,
+      "preconditions": [
+        "Freeze the artifact, dependency set, trust policy, supported roles and initial state for each ordered pair."
+      ],
+      "steps": [
+        "Interrupt the final journal write after credit. Spend 29 of 100 and reopen with the original deployment reference."
+      ],
+      "expected": [
+        "The spent output stays spent. Exactly one credit and one transfer leave 71 units available."
+      ],
+      "evidence": [
+        "original receipt",
+        "reference lookup",
+        "action count",
+        "available balance"
+      ],
+      "blockers": [
+        "Scored execution requires admitted artifacts, authenticated controlled services and an independent evidence collector."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Program register
 
-TPNIL defines seven independently selected programs. [index.json](index.json) selects their current versions and earlier definitions remain available.
+TPNIL defines eight independently selected programs. [index.json](index.json) selects their current versions and earlier definitions remain available.
 
 | Program | Scope | Initial profile |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ TPNIL defines seven independently selected programs. [index.json](index.json) se
 | [ISI-5](ISI-5/0.1.0/README.md) | Multicast transaction and object delivery | `multicast-delivery` |
 | [ISI-6](ISI-6/0.1.0/README.md) | Optional UMP and wallet profile continuity semantics | `ump-profiles` |
 | [ISI-7](ISI-7/0.1.0/README.md) | EPIC implementation interoperability and certification | `epic-host` |
+| [ISI-8](ISI-8/0.1.0/README.md) | 1Color wallet and overlay interoperability | `onecolor` |
 
 Program identifiers are permanent. ISI-1 defines full integration; ISI-2 through ISI-4 select versioned profiles of ITCVE-1, and ISI-5 selects ITCVE-2. ISI-4 1.0.0 supersedes mandatory wallet regtest admission with production-fidelity intake.
 

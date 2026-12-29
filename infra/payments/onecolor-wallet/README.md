@@ -1,0 +1,59 @@
+# Desktop 1Color and EPIC adapter replay
+
+**LAB_SELF_TEST_ONLY.** These cases run two locally selected source adapters with fresh, isolated identities. The laboratory supplies the wallet boundary, storage responses, synthetic funding and a simulated mailbox. No test needs a browser profile, network credentials, wallet secrets, live relay or spendable coins.
+
+| Case | Required observation |
+| --- | --- |
+| ISI8-WALLET-01 | The first wallet issues 100 and sends 29 to the second wallet. The recipient verifies its output and credits 29 once. The sender retains 71. |
+| ISI8-WALLET-02 | The second wallet issues 12 and sends 5 to the first wallet. The recipient verifies its output and credits 5 once. The sender retains 7. |
+| ISI8-WALLET-03 | Interrupt the response after the wallet signs. Recover the original handoff and credit it once without requesting another signature. |
+| ISI8-WALLET-04 | Drop the first EPIC settlement response after recording it. Reopen, deliver identical bytes and interrupt the credit response after internalization. Reopening the collecting wallet must find exactly one credit. |
+| ISI8-WALLET-05 | Repeat with the interruption immediately before credit. Reopening must finish crediting the original receipt exactly once. A warning alone fails recovery. |
+| ISI8-WALLET-06 | Run both desktop directions through the permission manager, 1Color module, Toolbox, IndexedDB and recording overlay. After a 29-unit transfer, the recipient must be able to list the units and return 9. The final balances must be 80 and 20. |
+
+## Inputs and execution
+
+Use Node 24.22.1. Prepare two isolated Git checkouts at the exact revisions named in a reviewed local manifest. Each checkout must include the Git object, original lockfile and installed application dependencies. Use the product lockfile with package scripts disabled. The runner checks source bytes and dependency versions. The upgrade lane uses the same adapter files in a separate process with the dependency versions in [package.json](package.json).
+
+Set `ISI8_ADAPTERS` to the absolute path of a private JSON file with `left` and `right` entries. Each entry contains the following fields.
+
+| Fields | Value |
+| --- | --- |
+| `revision`, `lock` | Full Git commit and SHA-256 of package-lock.json |
+| `sdk`, `color`, `templates`, `epic`, `toolbox` | Exact versions of SDK, permission module, templates, invoice library and client |
+| `actions`, `invoice`, `chain` | Paths relative to the checkout for the three entry modules |
+| `inputs` | List of additional local source paths needed by the modules |
+
+Use a reviewed adapter for each implementation. The actions module exports `issueOrSend`, `receive` and `holdings` for [transfer](transfer.mjs) and [storage](combined.mjs). The invoice module exports `openTerms`, `destination`, `checkPlan` and `connectInvoice` for [collection](invoice.mjs). The chain module exports the test network identity `ttn`. An implementation without a compatible binding remains outside the executed pair. Keep manifests and receipts private.
+
+Run from the repository root. Set the variables to the respective local checkouts and a new private output directory. The storage comparison additionally requires the pinned overlay revision in the TS Stack checkout and an independently reviewed Toolbox client archive with its expected SHA-256.
+
+```sh
+export ISI8_ADAPTERS="$PRIVATE/manifest.json"
+lane=infra/payments/onecolor-wallet
+npm ci --prefix "$lane" --legacy-peer-deps --ignore-scripts
+npm ci --prefix infra/payments/onecolor --ignore-scripts
+node "$lane/run.mjs" "$LEFT" "$RIGHT" "$OUT/adapters.json"
+node "$lane/verify.mjs" "$OUT/adapters.json"
+node "$lane/combined.mjs" "$LEFT" "$RIGHT" "$STACK" "$ARCHIVE" "$SHA256" "$OUT/storage.json"
+node "$lane/verify.mjs" "$OUT/storage.json"
+unset ISI8_ADAPTERS
+node --test test/onecolor-wallet.test.mjs
+```
+
+Cases 01–03 exercise issuance, transfer, parsing and acceptance with synthetic wallet actions. The fixture checks signatures, verifies the destination independently and enforces one credit per outpoint. Case 03 retains only the transaction after a failed response. It measures whether the adapter can recover the handoff. A transaction ID cannot replace the private derivation data.
+
+Cases 04–05 construct a sealed invoice and a signed payment locally. The payer and recipient independently open the invoice. The fixture initializes the journal **after signing** and reopens the actual delivery and collection controllers. The mailbox compares the original receipt and payment bytes. An acknowledgement failure, wallet credit and successful reconciliation are separate observations. Registration, live discovery, normal password entry, a crash during signing and actual block inclusion require separate evidence.
+
+Case 06 prints distinct published and candidate results. The overlay and wallet services use recording fixtures. The laboratory supplies local consent, the checkpoint and key access. This path tests wallet storage and permissions processing without qualifying native prompts or vault behavior.
+
+Receipts include versions, driver digests and observed counts. The verifier recomputes verdicts from those observations. A valid receipt can contain failures. These records provide local reproducibility, without attesting a signed distribution build, real balances, or third-party conformance.
+
+### Optional recovery adapters
+
+Each side may add a `recovery` object to its local manifest. Set `path` to a trusted standalone ES module outside the public workspace, `sha256` to its reviewed digest and `imports` to the list of additional, revision-bound application modules it needs. The loader exposes these as `app.recoveryImports[path]`. The local binding runs with the same privileges as the replay. Review the implementation and every transitive input before running it.
+
+- `prepareTransfer({app, wallet, sender, asset, recipient, quantity, provider})` returns `send(invoke)`, optional `beforeSign({transaction, reference})` and `recover({txid, tx})`. Use the pre-sign callback to exercise the application's own custody journal. Recovery must reconstruct the original handoff from its retained intent and signed Atomic BEEF. The recipient independently validates the full code, destination and credit.
+- `attachReceiptStore({app, wallet, observe})` connects the application's read path to the controlled store. `observe()` returns the original `txid`, insertion `receipt`, effective `credit` and signed Atomic BEEF `tx`. A break before credit requires a second attempt. A break after credit requires no second internalization. Both outcomes require one effective credit, one deposit and no new signature.
+
+Without these hooks the fixture exercises the adapter's default APIs. A lost transfer code or an unresolved pre-credit interruption remains visible in the result.

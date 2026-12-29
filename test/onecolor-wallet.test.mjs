@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: Apache-2.0
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cases, record, verify } from '../infra/payments/onecolor-wallet/verify.mjs';
+import { hashJson } from '../src/json.mjs';
+
+function sample() {
+  const payment = { delivered: 2, distinct: 1, deposits: 1, signCalls: 0, attempts: 1,
+    credit: 29, review: false, stage: 'credited' };
+  return [
+    { issued: 100, recipient: 29, change: 71, credited: 29, signed: 1, fixtureCredits: 1 },
+    { issued: 12, recipient: 5, change: 7, credited: 5, signed: 1, fixtureCredits: 1 },
+    { signed: 1, recipientCredit: 0, handoffRecovered: false },
+    payment,
+    { ...payment, credit: 0, review: true, stage: 'authorized' }
+  ].map((evidence, index) => ({ id: cases[index], evidence }));
+}
+
+test('wallet recovery has its own verdict even when redelivery and duplicate prevention pass', () => {
+  const receipt = record({ control: sample(), upgrade: sample() });
+  for (const attempt of verify(receipt)) {
+    assert.deepEqual(Object.values(attempt.results), ['PASS', 'PASS', 'FAIL', 'PASS', 'FAIL']);
+  }
+  const bad = sample();
+  bad[3].evidence.credit = 58;
+  assert.equal(verify(record({ control: sample(), upgrade: bad }))[1].results[cases[3]], 'FAIL');
+});
+
+test('recomputes verdicts and rejects relabeling, missing cases, changed pins and extra fields', () => {
+  for (const alter of [
+    r => { r.claim = 'certified'; },
+    r => { r.attempts[0].cases[2].verdict = 'PASS'; },
+    r => { r.attempts[1].cases.pop(); },
+    r => { r.attempts[1].cases[0].evidence.extra = 'unreviewed'; },
+    r => { r.pins.right.revision = 'other'; },
+    r => { r.attempts.reverse(); }
+  ]) {
+    const r = structuredClone(record({ control: sample(), upgrade: sample() }));
+    alter(r);
+    delete r.sha256;
+    r.sha256 = hashJson(r);
+    assert.throws(() => verify(r));
+  }
+});
+
+test('wallet storage evidence retains both directions and requires the return balance', async () => {
+  const { combinedReceipt } = await import('../infra/payments/onecolor-wallet/verify.mjs');
+  const pairs = [['left', 'right'], ['right', 'left']];
+  const before = pairs.map(([issuer, recipient]) => ({ issuer, recipient, supply: 100, change: 71, accepted: 29 }));
+  const report = combinedReceipt(
+    { commit: 'a'.repeat(40), sourceHash: 'b'.repeat(64) },
+    { mode: 'archive', name: '@bsv/wallet-toolbox-client', version: '3.0.1', sha256: 'c'.repeat(64) },
+    {
+      published: before.map(row => ({ ...row, reason: 'RECEIVED_LOCKING_SCRIPT_MISSING' })),
+      candidate: before.map(row => ({ ...row, inventory: 29, available: 29, afterReturn: [80, 20] }))
+    }
+  );
+  assert.deepEqual(verify(report).candidate.map(row => row.verdict), ['PASS', 'PASS']);
+  assert.deepEqual(verify(report).published.map(row => row.verdict), ['FAIL', 'FAIL']);
+  report.layers.candidate[0].afterReturn = [71, 29];
+  delete report.sha256;
+  report.sha256 = hashJson(report);
+  assert.throws(() => verify(report));
+});
+
+test('a verified pre-credit interruption requires a fresh attempt but only one effective credit', () => {
+  const recovered = sample();
+  recovered[2].evidence = { signed: 1, recipientCredit: 29, handoffRecovered: true };
+  recovered[4].evidence = { ...recovered[3].evidence, attempts: 2 };
+  const reports = verify(record({ control: sample(), upgrade: recovered }));
+  assert.deepEqual(Object.values(reports[1].results), Array(5).fill('PASS'));
+  for (const change of [{ attempts: 1 }, { credit: 58 }, { signCalls: 1 }, { deposits: 2 }]) {
+    const altered = structuredClone(recovered);
+    Object.assign(altered[4].evidence, change);
+    assert.equal(verify(record({ control: sample(), upgrade: altered }))[1].results[cases[4]], 'FAIL');
+  }
+});

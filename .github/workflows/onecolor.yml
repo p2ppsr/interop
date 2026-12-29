@@ -1,0 +1,57 @@
+name: 1Color component replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/onecolor.yml
+      - infra/payments/onecolor*/**
+      - programs/ISI-8/**
+      - src/json.mjs
+      - test/onecolor*.test.mjs
+      - .nvmrc
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/onecolor.yml
+      - infra/payments/onecolor*/**
+      - programs/ISI-8/**
+      - src/json.mjs
+      - test/onecolor*.test.mjs
+      - .nvmrc
+permissions:
+  contents: read
+jobs:
+  component:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: bsv-blockchain/ts-stack
+          ref: dccee0c7120e72ceb172d6f2c6d0e6fe20ebfd88
+          path: out/stack
+          fetch-depth: 2
+          sparse-checkout: packages/overlays/topics/src/color
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --prefix infra/payments/onecolor
+      - name: Repeat both source revisions and verify every observation
+        run: |
+          mkdir -p out/onecolor
+          node --test test/onecolor*.test.mjs
+          node infra/payments/onecolor/run.mjs out/onecolor/prior.json --repo out/stack --prior
+          node infra/payments/onecolor/run.mjs out/onecolor/current.json --repo out/stack
+          node infra/payments/onecolor/verify.mjs out/onecolor/prior.json
+          node infra/payments/onecolor/verify.mjs out/onecolor/current.json
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        if: always()
+        with:
+          name: onecolor-component-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out/onecolor
+          if-no-files-found: warn
+          retention-days: 30

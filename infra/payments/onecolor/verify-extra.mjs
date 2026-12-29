@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: Apache-2.0
+// Unscored component observations. Recompute expected facts without loading
+// any wallet or archive. A failed control remains a valid negative record.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { digest, hashJson, parseJson } from '../../../src/json.mjs';
+import { harness, published } from './verify.mjs';
+
+const files = {
+  profiles: ['run-extra.mjs', 'profiles.mjs', 'appendix-a141a.json'],
+  funding: ['run-epic.mjs', 'epic.mjs', '../onecolor-wallet/package-lock.json']
+};
+const hex = /^[0-9a-f]{64}$/;
+function fingerprint(lane) {
+  const names = ['archives.mjs', 'verify-extra.mjs', ...files[lane]];
+  const driver = names.map(path => [path, digest(readFileSync(new URL(path, import.meta.url)))]);
+  return hashJson({ component: harness(), driver });
+}
+
+const profile = {
+  pending: 100, settled: 0, change: 71, after: 0, kept: 71, broadcast: 0,
+  refused: ['UnsupportedProfileError', 'UnsupportedProfileError', 'ProfileParamsError'],
+  admits: 1, outgoing: '29', approvals: 1, replayWrites: 0
+};
+const signature = {
+  enabled: '~J', guarded: '~I', scopes: [65, 67, 193, 195], broadcast: 0,
+  balance: 0, anchors: 1, requests: 5, approvals: 1
+};
+function assess(lane, trials) {
+  assert.equal(trials.length, 2);
+  const ids = new Set();
+  const checkId = id => {
+    assert.match(id, hex);
+    assert.ok(!ids.has(id), 'duplicate trial or transaction identity');
+    ids.add(id);
+  };
+  const summary = { PASS: 0, FAIL: 0 };
+  for (const trial of trials) {
+    const checks = lane === 'funding' ? ['issuance', 'transfer'] : ['profile', 'signature'];
+    const keys = lane === 'funding' ? checks : ['appendix', ...checks];
+    assert.deepEqual(Object.keys(trial).sort(), keys);
+    if (lane === 'profiles') assert.deepEqual(trial.appendix, ['C', 'D', 'L', 'M', 'N', 'U', 'V', 'X']);
+    for (const name of checks) {
+      const { txid, child, ...facts } = trial[name];
+      checkId(txid);
+      if (name === 'profile' || name === 'signature') {
+        assert.deepEqual(facts, name === 'profile' ? profile : signature);
+      } else {
+        const start = { balance: 100, encrypted: true };
+        if (facts.reason !== undefined) {
+          assert.equal(child, undefined);
+          assert.ok(facts.reason === 'HOST_COULD_NOT_READ_CUSTODY' ||
+            (name === 'issuance' && facts.reason === 'ADMITTED_ISSUANCE_NOT_SELECTED'));
+          assert.deepEqual(facts, { ...start, reason: facts.reason });
+          summary.FAIL++;
+          continue;
+        }
+        assert.deepEqual(facts, { ...start, outputs: [35, 65], checks: ['external', 'host', 'spent'] });
+      }
+      checkId(child);
+      summary.PASS++;
+    }
+  }
+  return summary;
+}
+
+export function seal(lane, pins, trials, externalRequests) {
+  assert.ok(['funding', 'profiles'].includes(lane));
+  assert.equal(externalRequests, 0);
+  const names = ['wallet-toolbox-client', 'color-permission-module', 'overlay-topics', 'sdk', 'templates'];
+  if (lane === 'funding') names.push('epic');
+  assert.equal(pins.length, names.length);
+  for (const [i, pkg] of names.entries()) {
+    const name = '@bsv/' + pkg;
+    const pin = pins[i];
+    if (['sdk', 'templates'].includes(pkg)) {
+      assert.deepEqual(pin, published(name));
+      continue;
+    }
+    assert.match(pin.sha256, hex);
+    assert.match(pin.version, /^\d+\.\d+\.\d+$/);
+    assert.deepEqual(pin, { name, version: pin.version, sha256: pin.sha256, mode: 'archive' });
+  }
+  const payload = {
+    program: 'ISI-8/0.1.0', scope: 'LAB_SELF_TEST_ONLY', lane,
+    harness: fingerprint(lane), pins, externalRequests, trials, summary: assess(lane, trials)
+  };
+  return { payload, sha256: hashJson(payload) };
+}
+
+export function verifyExtra(receipt) {
+  const data = structuredClone(receipt);
+  const { lane, pins, trials, externalRequests } = data.payload;
+  assert.deepEqual(data, seal(lane, pins, trials, externalRequests));
+  return data.payload.summary;
+}
+
+if (import.meta.main) console.log(verifyExtra(parseJson(readFileSync(process.argv[2]))));
