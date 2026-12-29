@@ -1,9 +1,10 @@
 # BRC-22 submit boundary vectors
 
-Version 0.1.0, **PROPOSED**. These vectors fix the BRC-22 submission boundary
-that [ISI-5](../../../0.1.0/README.md) V012 evaluates, and are proposed as inputs
-to ISI-2 V002 and V006. The ISI-2 0.1.0 catalog and its draft vectors retain
-their existing meanings.
+Version 0.1.0, **PROPOSED**. These are the canonical request and response
+vectors for the BRC-22 submission boundary, proposed as inputs to ISI-2 V002
+and V006. [ISI-5](../../../../ISI-5/0.1.0/README.md) V012 references this
+version by path and digest; it defines no vectors of its own. The ISI-2 0.1.0
+catalog and its draft vectors retain their existing meanings.
 
 ## Frozen references and scope
 
@@ -35,7 +36,16 @@ revision is the one ITCVE-1 1.1.0 selects.
   `OVERLAY-BRC22-SUBMIT-BOUNDARY-GO`: plan
   `infra/plans/overlay-brc22-submit-boundary-go.json`, which names this
   `vectors.json` as a digest-bound input through `${LAB_ROOT}`, and journal
-  `journals/component-qualification/2026-11-08/overlay-brc22-submit-boundary-go/`.
+  `journals/component-qualification/2026-11-24/overlay-brc22-submit-boundary-go/`.
+  An earlier run, of 2026-11-08, read the same vectors from a location under
+  ISI-5 and is retained beside it under `2026-11-08/`.
+- **go-overlay-services v1.3.10: the same observations.** The plan
+  `infra/plans/overlay-brc22-submit-boundary-go-v1.3.10.json` runs the same
+  harness at `lightwebinc/overlay-bridge` commit
+  `4cbdb734509b90b718c39693db1c7231992eddb7`, whose test module requires
+  go-overlay-services v1.3.10 (`9767795af0fae69820e635e0f1f9bbdacc3c7d98`) and
+  go-sdk v1.7.8. Every vector is observed as recorded for v1.3.8. Journal
+  `journals/component-qualification/2026-12-07/overlay-brc22-submit-boundary-go-v1.3.10/`.
 
 ## Classifications
 
@@ -73,10 +83,10 @@ extension.
 
 ## Proposed use
 
-| Vector set | ISI-5 V012 | ISI-2 |
+| Vector set | ISI-2 | ISI-5 V012 (by reference) |
 | --- | --- | --- |
-| standard | Scored request and response assertions | V002 request and response assertions; V006 boundary inventory entries with independent expected results |
-| extension | Recorded as supported or not supported, never as failures | V006 inventory entries, recorded the same way |
+| standard | V002 request and response assertions; V006 boundary inventory entries with independent expected results | Scored request and response assertions |
+| extension | V006 inventory entries, recorded as supported or not supported, never as failures | Recorded the same way |
 | open-interpretation | Held out of scoring until a versioned laboratory interpretation fixes the expected result | Held out the same way |
 
 The vectors use only BRC-22's example topic names and carry no transaction

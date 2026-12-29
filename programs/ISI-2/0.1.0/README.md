@@ -13,6 +13,10 @@ The [catalog](catalog.json) defines draft requirements, vector plans, references
 | ISI-2-R005 / ISI-2-V005 | Specified rejection and chain changes | open-interpretation | Draft; not executable |
 | ISI-2-R006 / ISI-2-V006 | Complete public boundary inventory | laboratory-profile | Draft; not executable |
 
+## Proposed inputs
+
+The [BRC-22 submit boundary vectors](../proposals/brc22-submit-boundary/0.1.0/README.md) are proposed as inputs to V002 and V006: request header encodings and the admittance response, each with its classification, clause and retained runtime observations. They change no vector of this version.
+
 ## Acceptance
 
 PASS requires every applicable mandatory vector to execute successfully in two clean repetitions with matching declared semantic projections. Reports include every matrix cell and attempted outcome. Prerequisites, applicability, and other outcomes follow the [common conformance model](../../../docs/conformance-model.md).
