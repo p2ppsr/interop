@@ -35,7 +35,7 @@ export function requirePair() {
 }
 
 export const upgraded = {
-  sdk: '4.4.0', color: '0.3.1', epic: '0.1.1', templates: '2.5.0', toolbox: '3.0.1'
+  sdk: '4.4.0', color: '0.4.0', epic: '0.1.2', templates: '2.5.0', toolbox: '3.0.2'
 };
 
 export async function load(name, dir, upgrade = false) {
