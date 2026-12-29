@@ -6,6 +6,8 @@ able to credit every intended output once, distinguish an outage from an
 empty inbox, and reopen without a second actionable copy. A payment
 substituted after review must never reach wallet acceptance.
 
+The [send and return replay](costs.md) independently checks disclosed charges, unsigned destinations and recovery after an interrupted wallet response.
+
 ## What ran
 
 Each profile used 19 cases twice. The [runner](run.mjs) sends synthetic
@@ -57,6 +59,19 @@ The result is limited to application behavior with these packages. It
 does not establish native wallet behavior, public routing, mining, browser
 layout or upgrade safety across every wallet.
 
+## Proof updates after credit
+
+The [proof replay](proof-run.mjs) changes the funding proof or payment proof without changing the original transaction ID and output index. Controls repeat the same notice, convert plain BEEF to AtomicBEEF, and deliver a distinct payment under a reused notice ID. Each reopened, authenticated SDK page must contain one readable notice. An empty or unreadable response cannot satisfy the check.
+
+| Frontend with published SDK 4.4.0 and Message Box Client 2.10.0 | PASS | FAIL |
+| --- | ---: | ---: |
+| [032f0e8](https://github.com/p2ppsr/peerpay/commit/032f0e8fdce34c00d5d1b9c685b6e7416d4439e9) · [Baseline](observations/2026-12-29/proof-baseline.json) | 6 | 4 |
+| [57b4a77](https://github.com/p2ppsr/peerpay/commit/57b4a771a85fbf6f03da0dffd7920f8a45b20787) · [Fixed](observations/2026-12-29/proof-fixed.json) | 10 | 0 |
+
+Both funding-proof updates on the baseline produced a second fixture credit. Both payment-proof updates prompted another attempt that the fixture rejected. The fixed application gave each original one credit and one acknowledgement across both repetitions. A second notice for a credited output remains at the fixture relay without another automatic acknowledgement. A separate original under a reused ID still credited once. The [full inbox workload](observations/2026-12-29/inbox-fixed.json) passed 38/38 on the same fixed receiver.
+
+This exercise covers recently confirmed outputs in the same browser. It cannot establish historical receipt migration, cross-device recovery or a second real debit. The adapter supplies a loopback host and network. It does not exercise the hosted application’s network selection.
+
 ## Replay
 
 Use trusted sources only. The runner executes TypeScript from the provided
@@ -77,6 +92,11 @@ npm ci --ignore-scripts --prefix "$lane"
 npm ci --ignore-scripts --legacy-peer-deps --prefix "$FRONTEND"
 node "$lane/run.mjs" "$STACK" "$FRONTEND" "$run/result.json"
 node "$lane/verify.mjs" "$run/result.json"
+
+# Use either of the two linked proof replay revisions.
+node "$lane/proof-run.mjs" "$STACK" "$FRONTEND" "$run/proof.json"
+node "$lane/proof-verify.mjs" "$run/proof.json"
+node --test test/peerpay-proof.test.mjs
 ```
 
 The runner preserves observed failures in its JSON. The final check requires

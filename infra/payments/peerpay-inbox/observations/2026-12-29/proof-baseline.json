@@ -1,0 +1,380 @@
+{
+  "payload": {
+    "claim": "LAB_SELF_TEST_ONLY",
+    "schema": "tpnil-peerpay-proof@1",
+    "driver": "7f183ae2f1c37053e94e1e72a0f1c2d01cc0d2fcdbe47d02ea8bbf9d1b032bd7",
+    "stack": "7adb874651059388195df550611fa05f13d1a674",
+    "sources": {
+      "lock": "21e8c1854e2ba5389a3508cc263d491dc25105d0ce5ff94147f4bb35beafb5ce",
+      "utils/CompatiblePeerPayClient.ts": "c6e3877613b5bb79b62a957d70f2e8994063eecc3d8cc849a5e2f6700dfd1789",
+      "utils/paymentTransaction.ts": "e9a1dc4844fbe6f0ff80c76168eb57303cc16df83bd18891d7d3bde82e3f3163",
+      "utils/byteArrayCompatibility.ts": "80ca64ddcfb2c576cf087148e37d4c7615e645c078597a8ec40b5dc4bd85b45e",
+      "App.tsx": "6f431e660d82c13cb2c1465a2ae4876104fbfab1ec3247fa486cea16f6335323",
+      "components/PaymentList.tsx": "3b1f97582ce678a0553f57e26b4f8dbd96cc9980d79818f1f027a94cfcab32f4",
+      "components/SatoshiAmount.tsx": "7f38bf7fa17ba0cf4ca96c53caf9bc08b4d1ab79cd6fab3c0401485dda57a80e",
+      "utils/paymentCompatibility.ts": "ce643b21e029c7fdc04578f8c55482c7e47aad1ed253b3ccc3f8df70e33ce67f",
+      "utils/paymentCosts.ts": "38e09ebfdc69ad245547758b46a2bde2f0661fd52e0f398ba140cc7ce44e204a",
+      "utils/paymentReview.ts": "912a4a4e10ae843eee8faaeb7404729da2e9d34a7971ab8566c9d149173ee56b",
+      "utils/useInbox.ts": "86ad42ec6a7f26c0c9dbd89da9779a3e634927ea02ccc5172b0c6afae594614a"
+    },
+    "versions": {
+      "react": "18.3.1",
+      "react-dom": "18.3.1",
+      "@mui/material": "5.18.0",
+      "@bsv/message-box-client": "2.10.0",
+      "@bsv/sdk": "4.4.0",
+      "@bsv/authsocket-client": "2.1.11"
+    },
+    "trials": [
+      {
+        "name": "identical",
+        "repetition": 1,
+        "deliveries": [
+          {
+            "format": "atomic",
+            "outpoint": "48a723861067ee1052973e089fcbc795e4b956ac60edc9d87e6e714b1c1a38ec:0",
+            "envelope": "adc65609c1dea1e8e0efa925f9cc70bd3f801a411dbb8e93b08dca13694f1636",
+            "notice": "331f985b8c01b3d72b5074f7535ae453fc9859e6040aec2929b848db5c74ece5",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "48a723861067ee1052973e089fcbc795e4b956ac60edc9d87e6e714b1c1a38ec:0",
+            "envelope": "adc65609c1dea1e8e0efa925f9cc70bd3f801a411dbb8e93b08dca13694f1636",
+            "notice": "331f985b8c01b3d72b5074f7535ae453fc9859e6040aec2929b848db5c74ece5",
+            "proof": "none"
+          }
+        ],
+        "reopened": {
+          "actionable": 0,
+          "result": "none"
+        },
+        "attempts": 1,
+        "credits": [
+          "48a723861067ee1052973e089fcbc795e4b956ac60edc9d87e6e714b1c1a38ec:0"
+        ],
+        "created": 1,
+        "signed": 1,
+        "acks": [
+          "331f985b8c01b3d72b5074f7535ae453fc9859e6040aec2929b848db5c74ece5"
+        ],
+        "retained": 1
+      },
+      {
+        "name": "parent-proof",
+        "repetition": 1,
+        "deliveries": [
+          {
+            "format": "atomic",
+            "outpoint": "07d8e3018aba331cc703fc629e1c4e04362dba4e36aaa59011a08c79f215c46d:0",
+            "envelope": "f4ac9b84c84012c114b09e30af1956233d4a42c19ae3885aca604f079e637861",
+            "notice": "8d024ebe38e5e10784ee8145eb710a0141e7f700434017a70030a9a428b36950",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "07d8e3018aba331cc703fc629e1c4e04362dba4e36aaa59011a08c79f215c46d:0",
+            "envelope": "aa7e9f7c5130e0de44c526ffbbea1044fb7b99fac8255e05a956ba7f80b852d3",
+            "notice": "0e524a6ece34f113270337686714b370f2d69c556bb9eefef162799c84303538",
+            "proof": "parent"
+          }
+        ],
+        "reopened": {
+          "actionable": 1,
+          "result": "accepted"
+        },
+        "attempts": 2,
+        "credits": [
+          "07d8e3018aba331cc703fc629e1c4e04362dba4e36aaa59011a08c79f215c46d:0",
+          "07d8e3018aba331cc703fc629e1c4e04362dba4e36aaa59011a08c79f215c46d:0"
+        ],
+        "created": 1,
+        "signed": 1,
+        "acks": [
+          "8d024ebe38e5e10784ee8145eb710a0141e7f700434017a70030a9a428b36950",
+          "0e524a6ece34f113270337686714b370f2d69c556bb9eefef162799c84303538"
+        ],
+        "retained": 0
+      },
+      {
+        "name": "subject-proof",
+        "repetition": 1,
+        "deliveries": [
+          {
+            "format": "atomic",
+            "outpoint": "ad52d2cac0670c56ad3c7c0bb25076c238eb56b51de01801ff0c1702479d2540:0",
+            "envelope": "9c9476a0cfae46d286d3c6b64a4599b49d68956d2f54466b54a12f528837e245",
+            "notice": "210686d77b370e1f51a8e52df26dd4b374e513f40a23c074ec44d3d10ae02754",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "ad52d2cac0670c56ad3c7c0bb25076c238eb56b51de01801ff0c1702479d2540:0",
+            "envelope": "1282656750cd724e67b39a120061bb0a8db30823e9def38bfe234ccbc0172b83",
+            "notice": "64ad1f787cc32ca1e0cb8198e2590e080b009c2f523223ebfdc4a4ea66f8156d",
+            "proof": "subject"
+          }
+        ],
+        "reopened": {
+          "actionable": 1,
+          "result": "failed"
+        },
+        "attempts": 2,
+        "credits": [
+          "ad52d2cac0670c56ad3c7c0bb25076c238eb56b51de01801ff0c1702479d2540:0"
+        ],
+        "created": 1,
+        "signed": 1,
+        "acks": [
+          "210686d77b370e1f51a8e52df26dd4b374e513f40a23c074ec44d3d10ae02754"
+        ],
+        "retained": 1
+      },
+      {
+        "name": "reused-id",
+        "repetition": 1,
+        "deliveries": [
+          {
+            "format": "atomic",
+            "outpoint": "32c2ef8d71c723c26a4a6171e868405e7cd9c4794f060a54575875b8fb4064b7:0",
+            "envelope": "e4b18ad051d2ae82a37b6617ed1c51677ae8e141dc8db46e890afe435f067cdb",
+            "notice": "e5775f394c0b5273209c14bd02fa871aa9aa15343a7a6a7e8c1c78a7442dc5be",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "6fccebcf03e9c3649260b95d990c9918d74bf89a0b8a6b714b615ff07a610d96:0",
+            "envelope": "f7345b9a854c29c2fa5bfd0ee6fa2122b99f3cafd93cec41b3ea87b798d0d0f5",
+            "notice": "e5775f394c0b5273209c14bd02fa871aa9aa15343a7a6a7e8c1c78a7442dc5be",
+            "proof": "none"
+          }
+        ],
+        "reopened": {
+          "actionable": 1,
+          "result": "accepted"
+        },
+        "attempts": 2,
+        "credits": [
+          "32c2ef8d71c723c26a4a6171e868405e7cd9c4794f060a54575875b8fb4064b7:0",
+          "6fccebcf03e9c3649260b95d990c9918d74bf89a0b8a6b714b615ff07a610d96:0"
+        ],
+        "created": 2,
+        "signed": 2,
+        "acks": [
+          "e5775f394c0b5273209c14bd02fa871aa9aa15343a7a6a7e8c1c78a7442dc5be",
+          "e5775f394c0b5273209c14bd02fa871aa9aa15343a7a6a7e8c1c78a7442dc5be"
+        ],
+        "retained": 0
+      },
+      {
+        "name": "plain-beef",
+        "repetition": 1,
+        "deliveries": [
+          {
+            "format": "plain",
+            "outpoint": "25a6b0afe09349213e2a56c0b32cccf650d5b75cf308b4afc8d412f5e81a5241:0",
+            "envelope": "5162495f60113904c6239d1b7e63161d921e3fa2ddd81bc35e362f227dd25dad",
+            "notice": "37bcb43bd7d3261ccd44edef9954be1fa845fde26763424456ebae543952307a",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "25a6b0afe09349213e2a56c0b32cccf650d5b75cf308b4afc8d412f5e81a5241:0",
+            "envelope": "84d842e0bd4734ba08646fa653d599ac133b09c99cf30ac8a6a21ff42fa29b90",
+            "notice": "698cab1ec830185934055a5ebb779706dee0746a26271f57166bccc7e6fa7666",
+            "proof": "none"
+          }
+        ],
+        "reopened": {
+          "actionable": 0,
+          "result": "none"
+        },
+        "attempts": 1,
+        "credits": [
+          "25a6b0afe09349213e2a56c0b32cccf650d5b75cf308b4afc8d412f5e81a5241:0"
+        ],
+        "created": 1,
+        "signed": 1,
+        "acks": [
+          "37bcb43bd7d3261ccd44edef9954be1fa845fde26763424456ebae543952307a"
+        ],
+        "retained": 1
+      },
+      {
+        "name": "identical",
+        "repetition": 2,
+        "deliveries": [
+          {
+            "format": "atomic",
+            "outpoint": "25a36e23412134ff0e726af641611ff6328b8ff4cbd0104edd962cf11581b064:0",
+            "envelope": "ba7483d90dd9a6a35ba4c533810306bc2be3c742ed5a0127b79c026450f20de6",
+            "notice": "3771e8188c182c604d94cc2799c8c21a87ef0ab70c62ab3e34657e3650e88e03",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "25a36e23412134ff0e726af641611ff6328b8ff4cbd0104edd962cf11581b064:0",
+            "envelope": "ba7483d90dd9a6a35ba4c533810306bc2be3c742ed5a0127b79c026450f20de6",
+            "notice": "3771e8188c182c604d94cc2799c8c21a87ef0ab70c62ab3e34657e3650e88e03",
+            "proof": "none"
+          }
+        ],
+        "reopened": {
+          "actionable": 0,
+          "result": "none"
+        },
+        "attempts": 1,
+        "credits": [
+          "25a36e23412134ff0e726af641611ff6328b8ff4cbd0104edd962cf11581b064:0"
+        ],
+        "created": 1,
+        "signed": 1,
+        "acks": [
+          "3771e8188c182c604d94cc2799c8c21a87ef0ab70c62ab3e34657e3650e88e03"
+        ],
+        "retained": 1
+      },
+      {
+        "name": "parent-proof",
+        "repetition": 2,
+        "deliveries": [
+          {
+            "format": "atomic",
+            "outpoint": "d82797c6aad61339c342b92e2d92c50665f89408442f21bddb4fce331b1c7d04:0",
+            "envelope": "d827994840567a84b9004dec9ff17f53055adaab402e0b17f9e82b83569ede4c",
+            "notice": "5f2dc06c267688c258adb3a5c80a65f8a603c1e2acb815cc93f1c83ee55789e4",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "d82797c6aad61339c342b92e2d92c50665f89408442f21bddb4fce331b1c7d04:0",
+            "envelope": "4bddb501806b3e382af32bfcc6a7775acb11b92e36d42b66cc36d99e25334665",
+            "notice": "40544929ee169ce8e5be1be2bff1ab8d7536f095496e3e1002093f791c54340e",
+            "proof": "parent"
+          }
+        ],
+        "reopened": {
+          "actionable": 1,
+          "result": "accepted"
+        },
+        "attempts": 2,
+        "credits": [
+          "d82797c6aad61339c342b92e2d92c50665f89408442f21bddb4fce331b1c7d04:0",
+          "d82797c6aad61339c342b92e2d92c50665f89408442f21bddb4fce331b1c7d04:0"
+        ],
+        "created": 1,
+        "signed": 1,
+        "acks": [
+          "5f2dc06c267688c258adb3a5c80a65f8a603c1e2acb815cc93f1c83ee55789e4",
+          "40544929ee169ce8e5be1be2bff1ab8d7536f095496e3e1002093f791c54340e"
+        ],
+        "retained": 0
+      },
+      {
+        "name": "subject-proof",
+        "repetition": 2,
+        "deliveries": [
+          {
+            "format": "atomic",
+            "outpoint": "aca2838c91d224b8c5616efba64f9ac8a5737c64bb4c7dfb42d89a3e8e19e705:0",
+            "envelope": "5492b09c8710e7102b973c7a571093ce15459eec62c784a061bbd8c0d2c3333b",
+            "notice": "dd879e64863d92aa21140f3b12fd07e1967fe1a0870b601bf6f1875f05c17b1a",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "aca2838c91d224b8c5616efba64f9ac8a5737c64bb4c7dfb42d89a3e8e19e705:0",
+            "envelope": "f3ced9fe489f3fb8a60124e125424cd87f44fd1ecea487b86202fcdcd11ba213",
+            "notice": "28858c6febbac7c4d157261d30aa58c95e661cbddb67ebafc368d99163d7b77d",
+            "proof": "subject"
+          }
+        ],
+        "reopened": {
+          "actionable": 1,
+          "result": "failed"
+        },
+        "attempts": 2,
+        "credits": [
+          "aca2838c91d224b8c5616efba64f9ac8a5737c64bb4c7dfb42d89a3e8e19e705:0"
+        ],
+        "created": 1,
+        "signed": 1,
+        "acks": [
+          "dd879e64863d92aa21140f3b12fd07e1967fe1a0870b601bf6f1875f05c17b1a"
+        ],
+        "retained": 1
+      },
+      {
+        "name": "reused-id",
+        "repetition": 2,
+        "deliveries": [
+          {
+            "format": "atomic",
+            "outpoint": "1d461a0e7201c07f02fb0944c758ef08ced7f74c8351165d367be7df60975986:0",
+            "envelope": "94157e1f95eb0d3cc28e1538562b89870870eb01e2c996fa678263b373ce2f9b",
+            "notice": "333cf181753bb038db71807e0662d509e4c90f9b715941713081ab61c09bfea4",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "6e4d6f5647652a16f9874f745ff9467106819ae135340dda5f3846d706998a22:0",
+            "envelope": "4d9bf82a2a0ba54d2b8562d745da7a49fa5013c0370324caf74b0dcb3f02ac05",
+            "notice": "333cf181753bb038db71807e0662d509e4c90f9b715941713081ab61c09bfea4",
+            "proof": "none"
+          }
+        ],
+        "reopened": {
+          "actionable": 1,
+          "result": "accepted"
+        },
+        "attempts": 2,
+        "credits": [
+          "1d461a0e7201c07f02fb0944c758ef08ced7f74c8351165d367be7df60975986:0",
+          "6e4d6f5647652a16f9874f745ff9467106819ae135340dda5f3846d706998a22:0"
+        ],
+        "created": 2,
+        "signed": 2,
+        "acks": [
+          "333cf181753bb038db71807e0662d509e4c90f9b715941713081ab61c09bfea4",
+          "333cf181753bb038db71807e0662d509e4c90f9b715941713081ab61c09bfea4"
+        ],
+        "retained": 0
+      },
+      {
+        "name": "plain-beef",
+        "repetition": 2,
+        "deliveries": [
+          {
+            "format": "plain",
+            "outpoint": "1ee78bd3c26015f59e8ad8a278e7ab65ab255a3a911b43230a701a0599ee02c2:0",
+            "envelope": "0e33271bc296f423dd68e48bf675728b81339e9de52b29d1b9f0a4a7115f549f",
+            "notice": "eac27c2bcc181795af9b951b8728077ca55cdc3273def7bf1da88fa61c873482",
+            "proof": "none"
+          },
+          {
+            "format": "atomic",
+            "outpoint": "1ee78bd3c26015f59e8ad8a278e7ab65ab255a3a911b43230a701a0599ee02c2:0",
+            "envelope": "ee98c27b661fc1bbab39daa64bd70a684b2edbca6c3c6304203f7991b5e4254e",
+            "notice": "46e8c741b06f36a39fa38f5ee6833c9a7e3bcc7f8d6772ffb2db79de3cc5963b",
+            "proof": "none"
+          }
+        ],
+        "reopened": {
+          "actionable": 0,
+          "result": "none"
+        },
+        "attempts": 1,
+        "credits": [
+          "1ee78bd3c26015f59e8ad8a278e7ab65ab255a3a911b43230a701a0599ee02c2:0"
+        ],
+        "created": 1,
+        "signed": 1,
+        "acks": [
+          "eac27c2bcc181795af9b951b8728077ca55cdc3273def7bf1da88fa61c873482"
+        ],
+        "retained": 1
+      }
+    ]
+  },
+  "sha256": "d7ece02ae32ed43d3d03835157be9782aab5659ed15df632457f6e31008e0a68"
+}

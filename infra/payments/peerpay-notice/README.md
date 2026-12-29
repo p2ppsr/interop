@@ -6,6 +6,10 @@ fresh repetitions of 23 checks alongside the [routing rehearsal](../../../docs/p
 It uses synthetic identities and no-input funding parents. No real funds,
 public relay, customer data or vendor account participates.
 
+The [interrupted advertisement replay](publication/README.md) covers a separate
+failure mode when the wallet already holds the advertisement and the overlay
+returns an empty result after a lost reply.
+
 ## Observed on 2026-12-22
 
 | Client | PASS | FAIL | BLOCKED |

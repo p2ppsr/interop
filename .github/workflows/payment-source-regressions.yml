@@ -6,6 +6,7 @@ on:
       - '.github/workflows/payment-source-regressions.yml'
       - 'infra/payments/**'
       - 'test/payment-notice.test.mjs'
+      - 'test/payment-publication.test.mjs'
       - 'test/payment-primary-selection.test.mjs'
       - 'test/payment-funded-spend.test.mjs'
       - 'infra/plans/isi4-*-source-regressions.json'
@@ -20,6 +21,7 @@ on:
       - '.github/workflows/payment-source-regressions.yml'
       - 'infra/payments/**'
       - 'test/payment-notice.test.mjs'
+      - 'test/payment-publication.test.mjs'
       - 'test/payment-primary-selection.test.mjs'
       - 'test/payment-funded-spend.test.mjs'
       - 'infra/plans/isi4-*-source-regressions.json'
@@ -117,6 +119,12 @@ jobs:
           node "$lane/run.mjs" out/stack out/probe/target/debug/peerpay-notice out/notice.json
           node "$lane/fallback.mjs" out/stack out/fallback.json
           node "$lane/anointment.mjs" out/anointment.json
+      - name: Check an interrupted Message Box advertisement against the published control
+        run: |
+          lane=infra/payments/peerpay-notice/publication
+          npm ci --prefix "$lane" --ignore-scripts
+          node "$lane/run.mjs" out/publication.json
+          node "$lane/verify.mjs" out/publication.json
       - name: Retain the full matrix including failures and blocked cases
         if: always()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
@@ -126,6 +134,7 @@ jobs:
             out/notice.json
             out/fallback.json
             out/anointment.json
+            out/publication.json
           if-no-files-found: warn
           retention-days: 90
   primary-selection:

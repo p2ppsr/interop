@@ -83,7 +83,7 @@ test('upgrade pins match the registry lock and reject mixed-generation receipts'
   const lock = read('package-lock.json').packages;
   const deps = read('package.json').dependencies;
   assert.deepEqual(upgraded, {
-    sdk: '4.4.0', color: '0.4.0', epic: '0.1.2', templates: '2.5.0', toolbox: '3.0.2'
+    sdk: '4.4.0', color: '0.4.1', epic: '0.1.2', templates: '2.5.0', toolbox: '3.1.0'
   });
   for (const [key, value] of Object.entries(upgraded)) {
     const name = '@bsv/' + ({ color: 'color-permission-module', toolbox: 'wallet-toolbox-client' }[key] ?? key);
@@ -112,6 +112,15 @@ test('upgrade pins match the registry lock and reject mixed-generation receipts'
 
 test('replays complete prior inventory drivers without accepting a mixed driver set', () => {
   const prior = record({ control: sample(), upgrade: sample() });
+  Object.assign(prior.upgraded, { color: '0.4.0', toolbox: '3.0.2' });
+  Object.assign(prior.drivers, {
+    'source.mjs': '0a9c67e20dc0af42c845ba06a11027e04c2207af630787fd0f20ef6d2026c327',
+    'package-lock.json': '3112cafeba302b7ac0fef5f0f1d8f470b1db052a585733ec833c8dd70efe4c85',
+    'verify.mjs': 'fd1884f1fd144f39e73bd4c2ff376661ee85d9aca595664bfe748e958e2925af'
+  });
+  delete prior.sha256;
+  prior.sha256 = hashJson(prior);
+  assert.equal(verify(prior)[0].results[cases[2]], 'FAIL');
   const actual = prior.drivers['transfer.mjs'];
   prior.drivers['transfer.mjs'] = '8f815a4695a7372c55b3d329295dde56428b4f5e21e92cf4551c5db23ad5509b';
   prior.drivers['verify.mjs'] = 'ccfd2eb506074a3e37feb9703876bccde2afc272c04c51f31d2fb3edefa41a5e';
