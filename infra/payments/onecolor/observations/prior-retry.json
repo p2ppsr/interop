@@ -1,0 +1,523 @@
+{
+  "payload": {
+    "program": "ISI-8/0.1.0",
+    "scope": "LAB_SELF_TEST_ONLY",
+    "harness": "0833bc953c7f1276dcf806b50ee2dd2079a5487eaa6485a1d254ceffc7115f41",
+    "pins": [
+      {
+        "name": "@bsv/overlay-topics",
+        "version": "2.0.5",
+        "sha256": "d155fac54c3dbaba29e703d02baca916bb4fe9c55b76311dd1562966045c1ff9",
+        "mode": "archive"
+      },
+      {
+        "name": "@bsv/wallet-toolbox-client",
+        "version": "3.0.1",
+        "sha256": "abb401519346d0fed55270d4d07ba2225cbce4c6da46a1375c0be8435ed80378",
+        "mode": "archive"
+      },
+      {
+        "name": "@bsv/color-permission-module",
+        "version": "0.3.1",
+        "sha256": "1c00debd753f67064ee3d28057114078b8bc145b9af9a4b76be68d93376f673d",
+        "mode": "archive"
+      },
+      {
+        "mode": "registry",
+        "name": "@bsv/sdk",
+        "version": "4.4.0",
+        "integrity": "sha512-GWyAwiCo1foErLTenVdVgRiBbFYRg/ZV7lvgzm6rZAPfH5mCUEtoIYuRI6oa6znGlqHL/Uc9q197CbRhaJa1kw=="
+      },
+      {
+        "mode": "registry",
+        "name": "@bsv/templates",
+        "version": "2.5.0",
+        "integrity": "sha512-OXK2pe0mmcf2ZHR0FScoNqxOquzGMeTblKlNo80d2rlPyI0fgao+tjaQhJoJLYxfVQcXv3r3ZtEFn1dluZUuDw=="
+      }
+    ],
+    "node": "v24.22.1",
+    "externalRequests": 0,
+    "runs": [
+      {
+        "facts": {
+          "issuance": {
+            "version": "bsvwt-1.0.0~J",
+            "deploy": "2757b893b7272109d49cb82f432f7bfbbbe116fce2d1a14280fd05ca0d49e1c3",
+            "payment": "2164825b3ea0632dab23ac391a73c6c90946a31f1d95eae881f2c5130458568c",
+            "carrier": 7,
+            "identities": 2,
+            "issued": 100,
+            "sent": 71,
+            "declined": 1,
+            "senderPrompts": 3
+          },
+          "query": {
+            "rejectedQuestions": 11,
+            "corruptProofRejected": true,
+            "current": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lifecycle": {
+            "missingParentRejected": true,
+            "invalidSpendRejected": true,
+            "reopen": true,
+            "duplicateRows": 0,
+            "competingSpendsRefused": 1,
+            "history": 2,
+            "current": 1,
+            "disagreements": 2,
+            "failover": true,
+            "removal": true,
+            "rewind": true,
+            "restoredRows": 2
+          },
+          "receiptChecks": {
+            "refused": 8,
+            "credited": 0,
+            "submissions": 0
+          },
+          "credit": {
+            "inline": 61,
+            "listed": 61,
+            "credited": 29,
+            "replay": 29,
+            "rows": 1
+          },
+          "return": {
+            "txid": "9425631a569496dd4aafa86c61b81c652848faf9a21f26ec2b3e103d2dd98fd8",
+            "final": [
+              80,
+              20
+            ],
+            "txs": 3,
+            "liveOutputs": 3
+          },
+          "transitions": {
+            "admitted": 15,
+            "rejected": 5,
+            "authorities": 9,
+            "legacyBurnHistoryOnly": 5,
+            "walletOperations": 10
+          },
+          "legacy": {
+            "legacyIndex": 1,
+            "binaryReferenceBytes": 36,
+            "rejected": [
+              "deploy+mint",
+              "transfer",
+              "mint"
+            ]
+          },
+          "split": {
+            "packets": [
+              {
+                "count": 2,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 2
+              }
+            ],
+            "completed": true
+          },
+          "unavailable": {
+            "txid": "d8280fa3e0df02df019647fb18b56c7a0e5d985a76d9c30d3804bc0da10b1e4f",
+            "checks": 1,
+            "signed": 1,
+            "returned": false,
+            "balance": 0,
+            "pendingAfterRestart": 1,
+            "foreignPending": 0,
+            "uniqueBEEF": 1,
+            "attempts": 1,
+            "recovered": 100,
+            "faults": [
+              {
+                "fault": "unseeded",
+                "original": 0,
+                "pending": true,
+                "before": 1,
+                "resubmits": 1,
+                "recovered": 100
+              },
+              {
+                "fault": "missingHistory",
+                "original": 0,
+                "pending": true,
+                "before": 1,
+                "resubmits": 0,
+                "recovered": 100
+              },
+              {
+                "fault": "cleanup",
+                "original": 100,
+                "pending": true,
+                "before": 1,
+                "resubmits": 0,
+                "recovered": 100
+              },
+              {
+                "fault": "lost",
+                "original": 0,
+                "pending": true,
+                "before": 3,
+                "resubmits": 0,
+                "recovered": 100
+              }
+            ]
+          },
+          "metadata": {
+            "reordered": true,
+            "refused": 10,
+            "canonicalIssueKey": true
+          },
+          "authority": {
+            "deploy": "7fcae1e808ddd9b7cd9e6e206a21a4b3f6fc0161bf04695f2211cfdede99a807",
+            "authority": 1,
+            "value": 0,
+            "remaining": 0,
+            "received": 1,
+            "receivedValue": 0,
+            "afterMint": [
+              12,
+              1
+            ],
+            "afterBurn": [
+              0,
+              1
+            ],
+            "afterEnd": [
+              0,
+              0
+            ]
+          },
+          "proven": {
+            "txid": "6d90dc718358206e542ef3eedf913055b46b552bd0af2c59b2bca79bbce1e10e",
+            "refused": [
+              "missingHeader",
+              "wrongRoot",
+              "unadmitted"
+            ],
+            "error": "MISSING_SOURCE"
+          },
+          "spentCredit": {
+            "txid": "2adea2afa4f842666c7e49601aefb4a35e91031d6c15fdf07356b29bb7f32c97",
+            "credits": 1,
+            "error": "SPENT_CREDIT_PENDING"
+          }
+        },
+        "rows": [
+          {
+            "vector": "ISI-8-V001",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V002",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V003",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V004",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V005",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V006",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V007",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V008",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V009",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V010",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V017",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V018",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V021",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V022",
+            "outcome": "FAIL"
+          }
+        ]
+      },
+      {
+        "facts": {
+          "issuance": {
+            "version": "bsvwt-1.0.0~J",
+            "deploy": "6764adc0c81fccb81ae80d4fb4499f4be1df1685144663c5cb9f4cd9cc7ee1cf",
+            "payment": "945f37ab246b9ddb89f395b0a3872e70eb36c15e1353c52b55a62cd45a57b51c",
+            "carrier": 7,
+            "identities": 2,
+            "issued": 100,
+            "sent": 71,
+            "declined": 1,
+            "senderPrompts": 3
+          },
+          "query": {
+            "rejectedQuestions": 11,
+            "corruptProofRejected": true,
+            "current": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lifecycle": {
+            "missingParentRejected": true,
+            "invalidSpendRejected": true,
+            "reopen": true,
+            "duplicateRows": 0,
+            "competingSpendsRefused": 1,
+            "history": 2,
+            "current": 1,
+            "disagreements": 2,
+            "failover": true,
+            "removal": true,
+            "rewind": true,
+            "restoredRows": 2
+          },
+          "receiptChecks": {
+            "refused": 8,
+            "credited": 0,
+            "submissions": 0
+          },
+          "credit": {
+            "inline": 61,
+            "listed": 61,
+            "credited": 29,
+            "replay": 29,
+            "rows": 1
+          },
+          "return": {
+            "txid": "70199a58d96ffa5c5c648d62617fcdf6813c32053f87f1c95a929c1a64217621",
+            "final": [
+              80,
+              20
+            ],
+            "txs": 3,
+            "liveOutputs": 3
+          },
+          "transitions": {
+            "admitted": 15,
+            "rejected": 5,
+            "authorities": 9,
+            "legacyBurnHistoryOnly": 5,
+            "walletOperations": 10
+          },
+          "legacy": {
+            "legacyIndex": 1,
+            "binaryReferenceBytes": 36,
+            "rejected": [
+              "deploy+mint",
+              "transfer",
+              "mint"
+            ]
+          },
+          "split": {
+            "packets": [
+              {
+                "count": 2,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 2
+              }
+            ],
+            "completed": true
+          },
+          "unavailable": {
+            "txid": "3962485b4f44778390ee5c5f45e9eeac2fac2d8b237f888f8c91e5dc3b2fb6b6",
+            "checks": 1,
+            "signed": 1,
+            "returned": false,
+            "balance": 0,
+            "pendingAfterRestart": 1,
+            "foreignPending": 0,
+            "uniqueBEEF": 1,
+            "attempts": 1,
+            "recovered": 100,
+            "faults": [
+              {
+                "fault": "unseeded",
+                "original": 0,
+                "pending": true,
+                "before": 1,
+                "resubmits": 1,
+                "recovered": 100
+              },
+              {
+                "fault": "missingHistory",
+                "original": 0,
+                "pending": true,
+                "before": 1,
+                "resubmits": 0,
+                "recovered": 100
+              },
+              {
+                "fault": "cleanup",
+                "original": 100,
+                "pending": true,
+                "before": 1,
+                "resubmits": 0,
+                "recovered": 100
+              },
+              {
+                "fault": "lost",
+                "original": 0,
+                "pending": true,
+                "before": 3,
+                "resubmits": 0,
+                "recovered": 100
+              }
+            ]
+          },
+          "metadata": {
+            "reordered": true,
+            "refused": 10,
+            "canonicalIssueKey": true
+          },
+          "authority": {
+            "deploy": "b21352a4d28e5f757d118ee339e7f76315378185ace75ee6226f5a0bda36161d",
+            "authority": 1,
+            "value": 0,
+            "remaining": 0,
+            "received": 1,
+            "receivedValue": 0,
+            "afterMint": [
+              12,
+              1
+            ],
+            "afterBurn": [
+              0,
+              1
+            ],
+            "afterEnd": [
+              0,
+              0
+            ]
+          },
+          "proven": {
+            "txid": "ef58dc6639a028988aa7bf37bc2fb1d3b58ea0946192eeb5be00d4e9b8c3494e",
+            "refused": [
+              "missingHeader",
+              "wrongRoot",
+              "unadmitted"
+            ],
+            "error": "MISSING_SOURCE"
+          },
+          "spentCredit": {
+            "txid": "05a05d8048c52906802f4170a98cf279fa3f98dcda22a0d28117b6cee42ab558",
+            "credits": 1,
+            "error": "SPENT_CREDIT_PENDING"
+          }
+        },
+        "rows": [
+          {
+            "vector": "ISI-8-V001",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V002",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V003",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V004",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V005",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V006",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V007",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V008",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V009",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V010",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V017",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V018",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V021",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V022",
+            "outcome": "FAIL"
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "PASS": 24,
+      "FAIL": 4,
+      "BLOCKED": 0
+    }
+  },
+  "sha256": "88232bbbc2503bd3cfe23a58f4b1772e81813ee96cfb6e0966ad448c4985b5cb"
+}

@@ -64,7 +64,8 @@ export function evaluate(plan, observations) {
   return { schemaVersion: VERSION, claim: 'LAB_SELF_TEST_ONLY', planHash: hashJson(plan), observationsHash: hashJson(observations), overall, outcomes };
 }
 export function checkCatalog(catalog) {
-  checkSchema(catalog.schemaVersion === '0.2.0' ? 'catalog-v2' : 'catalog', catalog);
+  const schema = { '0.2.0': 'catalog-v2', '0.3.0': 'catalog-v3' }[catalog.schemaVersion] ?? 'catalog';
+  checkSchema(schema, catalog);
   unique(catalog.vectors.map(v => v.id), 'vector ID');
   unique(catalog.vectors.map(v => v.requirementId), 'requirement ID');
   for (const v of catalog.vectors) {
@@ -78,7 +79,8 @@ export function checkRepository() {
   const indexVersions = {
     '0.1.0': { schema: 'program-index', count: 4 },
     '0.2.0': { schema: 'program-index-v2', count: 6 },
-    '0.3.0': { schema: 'program-index-v3', count: 7 }
+    '0.3.0': { schema: 'program-index-v3', count: 7 },
+    '0.4.0': { schema: 'program-index-v4', count: 8 }
   };
   const format = Object.hasOwn(indexVersions, index.schemaVersion) ? indexVersions[index.schemaVersion] : null;
   if (!format) throw new Error('Unknown program index version');

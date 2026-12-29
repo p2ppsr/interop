@@ -1,0 +1,393 @@
+{
+  "payload": {
+    "program": "ISI-8/0.1.0",
+    "scope": "LAB_SELF_TEST_ONLY",
+    "harness": "0833bc953c7f1276dcf806b50ee2dd2079a5487eaa6485a1d254ceffc7115f41",
+    "pins": [
+      {
+        "name": "@bsv/overlay-topics",
+        "mode": "source",
+        "revision": "a9ac003451f4f93423169924029b98247e2edf48",
+        "sha256": "d8ee31605558836d81434d477877e868b9dad2ed8df96f030d983db35a138799"
+      },
+      {
+        "mode": "registry",
+        "name": "@bsv/wallet-toolbox-client",
+        "version": "3.0.1",
+        "integrity": "sha512-L3pWdVs9Z7omBJ8aMtCHPOeP45lTEJSpSeR+qZNz1Ts8hXepgsHwCnHUkWIdyxJwFbF+y7JMXDW1Jr//Ufj4Dg=="
+      },
+      {
+        "mode": "registry",
+        "name": "@bsv/color-permission-module",
+        "version": "0.3.1",
+        "integrity": "sha512-mXaMsuF7wLSBJ8aHtFBfe3/AaO82dRLzAAIMewTsqR1+Sanr+Zk3I2yLU/xQ9HFcGpF3Eppi9lwyKalpKPbEvg=="
+      },
+      {
+        "mode": "registry",
+        "name": "@bsv/sdk",
+        "version": "4.4.0",
+        "integrity": "sha512-GWyAwiCo1foErLTenVdVgRiBbFYRg/ZV7lvgzm6rZAPfH5mCUEtoIYuRI6oa6znGlqHL/Uc9q197CbRhaJa1kw=="
+      },
+      {
+        "mode": "registry",
+        "name": "@bsv/templates",
+        "version": "2.5.0",
+        "integrity": "sha512-OXK2pe0mmcf2ZHR0FScoNqxOquzGMeTblKlNo80d2rlPyI0fgao+tjaQhJoJLYxfVQcXv3r3ZtEFn1dluZUuDw=="
+      }
+    ],
+    "node": "v24.22.1",
+    "externalRequests": 0,
+    "runs": [
+      {
+        "facts": {
+          "issuance": {
+            "version": "bsvwt-1.0.0~J",
+            "deploy": "b97c370ca808c4e8535331f8309e9a867e7e511e63cc49b117f330f90b7438e4",
+            "payment": "8de113ed30a4213f677a12a8091e1415d1c773d6bedb257a6e7d914e2a2e6c78",
+            "carrier": 7,
+            "identities": 2,
+            "issued": 100,
+            "sent": 71,
+            "declined": 1,
+            "senderPrompts": 3
+          },
+          "query": {
+            "rejectedQuestions": 11,
+            "corruptProofRejected": true,
+            "current": [
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "lifecycle": {
+            "missingParentRejected": true,
+            "invalidSpendRejected": true,
+            "reopen": true,
+            "duplicateRows": 0,
+            "competingSpendsRefused": 1,
+            "history": 2,
+            "current": 1,
+            "disagreements": 2,
+            "failover": true,
+            "removal": true,
+            "rewind": true,
+            "restoredRows": 2
+          },
+          "receiptChecks": {
+            "refused": 8,
+            "credited": 0,
+            "submissions": 0
+          },
+          "credit": {
+            "inline": 61,
+            "listed": 0,
+            "error": "MISSING_INLINE_SCRIPT"
+          },
+          "transitions": {
+            "admitted": 15,
+            "rejected": 5,
+            "authorities": 9,
+            "legacyBurnHistoryOnly": 5,
+            "walletOperations": 10
+          },
+          "legacy": {
+            "legacyIndex": 1,
+            "binaryReferenceBytes": 36,
+            "rejected": []
+          },
+          "split": {
+            "packets": [
+              {
+                "count": 2,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 0
+              }
+            ],
+            "completed": false
+          },
+          "unavailable": {
+            "txid": "c44d074a42f5f26103580e6621347086b995763cea73baa9c17186c87da7accc",
+            "checks": 0,
+            "signed": 1,
+            "returned": true,
+            "balance": 100
+          },
+          "metadata": {
+            "reordered": true,
+            "refused": 10,
+            "canonicalIssueKey": true
+          },
+          "authority": {
+            "deploy": "5cf6b0d8769d59af06b3f7ab190ec9bbc33f8734331be4298c5bf463e324f388",
+            "authority": 1,
+            "value": 0,
+            "remaining": 0,
+            "error": "MISSING_INLINE_SCRIPT"
+          },
+          "proven": {
+            "txid": "8f80e7d12587c4cfb11093f5c6f0ee68d25aba8844a456a98e22ec81aa39e349",
+            "refused": [
+              "missingHeader",
+              "wrongRoot",
+              "unadmitted"
+            ],
+            "error": "MISSING_SOURCE"
+          },
+          "spentCredit": {
+            "error": "NO_DEPLOYMENT_RETRY"
+          }
+        },
+        "rows": [
+          {
+            "vector": "ISI-8-V001",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V002",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V003",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V004",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V005",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V006",
+            "outcome": "BLOCKED"
+          },
+          {
+            "vector": "ISI-8-V007",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V008",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V009",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V010",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V017",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V018",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V021",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V022",
+            "outcome": "BLOCKED"
+          }
+        ]
+      },
+      {
+        "facts": {
+          "issuance": {
+            "version": "bsvwt-1.0.0~J",
+            "deploy": "072e743a88f010c2a3a63195996e14f13d4342bb0581b940a1ccbf471b31cfab",
+            "payment": "112a95151d49446974a2442e35d9472bb367e290e64db9cd5567b14fbd9d3fe3",
+            "carrier": 7,
+            "identities": 2,
+            "issued": 100,
+            "sent": 71,
+            "declined": 1,
+            "senderPrompts": 3
+          },
+          "query": {
+            "rejectedQuestions": 11,
+            "corruptProofRejected": true,
+            "current": [
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "lifecycle": {
+            "missingParentRejected": true,
+            "invalidSpendRejected": true,
+            "reopen": true,
+            "duplicateRows": 0,
+            "competingSpendsRefused": 1,
+            "history": 2,
+            "current": 1,
+            "disagreements": 2,
+            "failover": true,
+            "removal": true,
+            "rewind": true,
+            "restoredRows": 2
+          },
+          "receiptChecks": {
+            "refused": 8,
+            "credited": 0,
+            "submissions": 0
+          },
+          "credit": {
+            "inline": 61,
+            "listed": 0,
+            "error": "MISSING_INLINE_SCRIPT"
+          },
+          "transitions": {
+            "admitted": 15,
+            "rejected": 5,
+            "authorities": 9,
+            "legacyBurnHistoryOnly": 5,
+            "walletOperations": 10
+          },
+          "legacy": {
+            "legacyIndex": 1,
+            "binaryReferenceBytes": 36,
+            "rejected": []
+          },
+          "split": {
+            "packets": [
+              {
+                "count": 2,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 0
+              },
+              {
+                "count": 1,
+                "bytes": 0
+              }
+            ],
+            "completed": false
+          },
+          "unavailable": {
+            "txid": "5882e7d17be22fca4bfff88fed7402abfb4a540ec72bfe18ca4e0a9445c4a702",
+            "checks": 0,
+            "signed": 1,
+            "returned": true,
+            "balance": 100
+          },
+          "metadata": {
+            "reordered": true,
+            "refused": 10,
+            "canonicalIssueKey": true
+          },
+          "authority": {
+            "deploy": "70762f38fda088f8248c85f7b9b48a1026de4c7a51571d35076eca3658ecc6e6",
+            "authority": 1,
+            "value": 0,
+            "remaining": 0,
+            "error": "MISSING_INLINE_SCRIPT"
+          },
+          "proven": {
+            "txid": "bdaa8435b58ee8951ca7b4e1c46941d023b864d24c02e1a2ce5d8eaa77bb6460",
+            "refused": [
+              "missingHeader",
+              "wrongRoot",
+              "unadmitted"
+            ],
+            "error": "MISSING_SOURCE"
+          },
+          "spentCredit": {
+            "error": "NO_DEPLOYMENT_RETRY"
+          }
+        },
+        "rows": [
+          {
+            "vector": "ISI-8-V001",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V002",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V003",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V004",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V005",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V006",
+            "outcome": "BLOCKED"
+          },
+          {
+            "vector": "ISI-8-V007",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V008",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V009",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V010",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V017",
+            "outcome": "PASS"
+          },
+          {
+            "vector": "ISI-8-V018",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V021",
+            "outcome": "FAIL"
+          },
+          {
+            "vector": "ISI-8-V022",
+            "outcome": "BLOCKED"
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "PASS": 10,
+      "FAIL": 14,
+      "BLOCKED": 4
+    }
+  },
+  "sha256": "c4c3afc0fbd50130ac72c0ec3432b86590b44749780e9a2e8ec6326b8c3bcdd3"
+}
