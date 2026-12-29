@@ -6,6 +6,8 @@ able to credit every intended output once, distinguish an outage from an
 empty inbox, and reopen without a second actionable copy. A payment
 substituted after review must never reach wallet acceptance.
 
+The [send and return replay](costs.md) independently checks disclosed charges, unsigned destinations and recovery after an interrupted wallet response.
+
 ## What ran
 
 Each profile used 19 cases twice. The [runner](run.mjs) sends synthetic
