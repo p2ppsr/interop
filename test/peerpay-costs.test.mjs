@@ -5,7 +5,16 @@ import test from 'node:test';
 import { hashJson, parseJson } from '../src/json.mjs';
 import { verify } from '../infra/payments/peerpay-inbox/costs-verify.mjs';
 
-const raw = readFileSync(new URL('../infra/payments/peerpay-inbox/observations/2026-12-29/costs.json', import.meta.url));
+const dir = new URL('../infra/payments/peerpay-inbox/observations/2026-12-29/', import.meta.url);
+const raw = readFileSync(new URL('costs-proof-refresh.json', dir));
+test('the original PeerPay price replay remains bound to its own reviewed driver', () => {
+  const prior = parseJson(readFileSync(new URL('costs.json', dir)));
+  assert.deepEqual(verify(prior), { PASS: 20, FAIL: 0 });
+  prior.payload.driver = parseJson(raw).payload.driver;
+  prior.sha256 = hashJson(prior.payload);
+  assert.throws(() => verify(prior), assert.AssertionError);
+});
+
 function mismatch(action, change) {
   const report = parseJson(raw);
   const row = report.payload.rows.find(item => item.action === action);

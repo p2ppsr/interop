@@ -13,17 +13,23 @@ export const cases = [
   [hosted, 'return', 1999], [hosted, 'return', 2000], [hosted, 'lost-return', 5000], [hosted, 'lost-send', 5000]
 ];
 
-export const source = '09bd6eb7d30538db986da0fd3115b76c59939d3799ea39ee495d0ef6a738d227';
-export function seal(rows, network) {
+// Frozen app and driver at the first recorded run (acfdacf).
+const priorSource = '09bd6eb7d30538db986da0fd3115b76c59939d3799ea39ee495d0ef6a738d227';
+const priorDriver = 'e15983ec48a218462d7be1e40c8c1cdf11c8a274ae00871afb071c6939fe8a6a';
+export const source = '89fd865b8f1a1cac5d93adada31a9b0f03803088175821c95956e5d47d433e16';
+export function seal(rows, network, historical = false) {
   const files = ['costs-run.mjs', 'costs-verify.mjs', 'package-lock.json'];
   const driver = hashJson(files.map(file => [file, digest(readFileSync(new URL(file, import.meta.url)))]));
-  const payload = { claim: 'LAB_SELF_TEST_ONLY', source, driver, rows, network };
+  const payload = {
+    claim: 'LAB_SELF_TEST_ONLY', source: historical ? priorSource : source,
+    driver: historical ? priorDriver : driver, rows, network
+  };
   return { payload, sha256: hashJson(payload) };
 }
 
 export function verify(report) {
   const { rows } = report.payload;
-  assert.ok(equal(report, seal(rows, 0)), 'Unexpected source, driver, digest or network use');
+  assert.ok(equal(report, seal(rows, 0, report.payload.source === priorSource)), 'Unexpected source, driver, digest or network use');
   assert.equal(rows.length, cases.length * 2);
   const results = { PASS: 0, FAIL: 0 };
   for (const [index, row] of rows.entries()) {

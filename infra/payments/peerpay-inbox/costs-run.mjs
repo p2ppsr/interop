@@ -90,6 +90,7 @@ async function exercise([origin, action, amount], repetition) {
     amount, transaction: tx.toAtomicBEEF(), customInstructions: { derivationPrefix: 'AQ==', derivationSuffix: 'Ag==' }
   } };
   class Wallet {
+    async getNetwork() { return { network: 'mainnet' }; }
     async createHmac() { return { hmac: Array(32).fill(4) }; }
     async getPublicKey({ counterparty }) {
       assert.ok([recipient, platform].includes(counterparty));
