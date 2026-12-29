@@ -1,6 +1,6 @@
 # ISI-5: Multicast transaction and object delivery
 
-Version **0.1.0**, status **DRAFT**, profile `multicast-delivery`, environment **ITCVE-2@0.1.0**.
+Version **0.1.0**, status **DRAFT**, profile `multicast-delivery`, environment **ITCVE-2@0.2.0**.
 
 ISI-5 evaluates delivery over the BSV Layered Multicast fabric between
 unmodified BSV services. Every frame carries a per-flow sequence number, so
@@ -12,7 +12,7 @@ delivery is counted and each gap is detected, then repaired or reported.
 - **Overlay tier.** BEEF objects between overlay hosts on the BEEF object
   plane, each ending in a BRC-22 submission.
 
-The [catalog](catalog.json) defines draft requirements, vector plans, references, observations, evidence, and outstanding prerequisites. `npm run check` validates its structure. [ITCVE-2](../../../itcves/ITCVE-2/0.1.0/README.md) defines the environment.
+The [catalog](catalog.json) defines draft requirements, vector plans, references, observations, evidence, and outstanding prerequisites. `npm run check` validates its structure. [ITCVE-2](../../../itcves/ITCVE-2/0.2.0/README.md) defines the environment.
 
 | Requirement / vector | Intended assertion family | Requirement origin | State |
 | --- | --- | --- | --- |
