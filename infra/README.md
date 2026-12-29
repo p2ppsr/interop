@@ -257,6 +257,91 @@ requires one byte-identical delivery in the declared observation window. The
 result qualifies that infrastructure assertion. The full V008 vector requires
 the other declared predicates and SUT admission.
 
+### Independent V009 proof-path observation
+
+The [V009 workflow](../.github/workflows/isi5-v009-qualification.yml) runs the proof path twice on fresh
+Linux/amd64 hosts, from the same pinned source and with the same tools as the V008 one:
+
+```sh
+bash infra/isi5/v009/run.sh out/v009-work out/v009-evidence
+python3 infra/isi5/v009/verify.py out/v009-evidence
+```
+
+The runner freezes the Extended Format bytes, waits out the processor bridge's start-up grace, submits to
+Broadcaster and mines one block. A host capture records everything Merkle Service exchanges over TCP, apart
+from its database and its message broker. The offline verifier requires four things:
+
+| Assertion | Requirement | Oracle |
+| --- | --- | --- |
+| V008 mined bytes | The mined transaction is the fixture's standard serialization and hashes to its txid; the processor lists it in the subtree, and the subtree in the block | The processor's RPC and asset services; the conversion from Extended Format is done by the verifier |
+| V009 objects from the fabric | Merkle Service fetched the mined block and its subtree from the proof bridge, and each body equals the processor's answer on the same route | The capture; the processor's asset service |
+| V009 proof root | Broadcaster reports the transaction mined in that block, and its merkle path computes the merkle root of the block header | The processor's RPC service; the path is computed by the verifier |
+| V009 fabric only | Merkle Service counted no libp2p announcement, and asked nothing but the proof bridge for anything that names the block or its subtree | Merkle Service's own metrics; the capture |
+
+The last assertion matters because the fabric-only configuration leaves Broadcaster a second route to a proof
+(see [ITCVE-2](../itcves/ITCVE-2/0.1.0/README.md#ready-restore-reset)): a mined proof alone does not show that
+the fabric carried the block. The offline controls reject a changed object, proof or transaction and a direct
+fetch, and classify a missing observation as BLOCKED. The result qualifies these infrastructure assertions;
+the full vectors need SUT admission.
+
+### Independent V010 repair-under-loss observation
+
+The [V010 workflow](../.github/workflows/isi5-v010-qualification.yml) runs repair under a declared loss twice
+on fresh Linux/amd64 hosts, from the same pinned source and with the same tools as the V008 one:
+
+```sh
+bash infra/isi5/v010/run.sh out/v010-work out/v010-evidence
+python3 infra/isi5/v010/verify.py out/v010-evidence
+```
+
+The runner freezes 116 Extended Format transactions. It submits 8 without loss, 100 under a 5 percent loss on
+IPv6 UDP into the delivery edge, applied with `tc` on the host side of the edge's fabric link, and 8 more
+without loss, so that every lost frame has a later one that exposes it. One host capture records the
+transaction lane into the processor bridge; another records the repair traffic on the fabric segment, upstream
+of the loss. The offline verifier requires four things:
+
+| Assertion | Requirement | Oracle |
+| --- | --- | --- |
+| Loss applied | The declared loss dropped at least one packet on the delivery edge's link | The kernel's queue statistics, read with `tc` before the loss is lifted |
+| Repair on the fabric | The delivery edge asked the retransmission endpoint for repair, and the endpoint answered and sent frames to the fabric again | The repair capture |
+| Each delivered once | The lane carried exactly the 116 frozen transactions, each once and unchanged, from the delivery edge | The lane capture |
+| All mined | The processor lists every transaction in a subtree of a block mined during the run | The processor's asset service |
+
+Delivery lanes are not impaired: repair belongs to the fabric segment. The offline controls reject a missing, a
+repeated and a changed transaction, and classify a run without dropped packets or without a lane observation as
+BLOCKED. The result qualifies these infrastructure assertions; the full vector needs SUT admission.
+
+### Independent V011 overlay delivery observation
+
+The [V011 workflow](../.github/workflows/isi5-v011-qualification.yml) runs overlay delivery twice on fresh
+Linux/amd64 hosts, from the same pinned source and with the same tools as the V008 one, with the overlay tier
+added:
+
+```sh
+bash infra/isi5/v011/run.sh out/v011-work out/v011-evidence
+python3 infra/isi5/v011/verify.py out/v011-evidence
+```
+
+The runner has the processor mine a transaction, freezes its Atomic BEEF, and submits it to the publishing
+host's bridge on the BRC-22 route. One host capture records the delivery lane into the receiving bridge;
+another records everything the receiving host exchanges, in any protocol, its database included. The offline
+verifier requires five things:
+
+| Assertion | Requirement | Oracle |
+| --- | --- | --- |
+| Delivered on the lane | Before the repeat, the lane carried the frozen object exactly once, from the delivery edge | The lane capture |
+| Submitted to the engine | Every submission the receiving host was handed has the frozen object as its body, names the topic, and comes from its bridge; the first is answered with an admittance of output 0 | The host capture |
+| No other route | The two hosts exchanged no packet; nothing but the bridge and the observer asked the receiving host anything; it opened connections only to its bridge and its database, and never named the other host's database | The host capture |
+| Lookup | Before, neither host holds the output; after, both answer the same lookup with one output, whose BEEF holds the transaction | Each host's BRC-24 route |
+| A repeat admits nothing | Twenty seconds after a second submission both hosts still answer with one output | Each host's BRC-24 route |
+
+The receiving bridge names the topic to its engine as a comma-separated list of one, a form both engines read;
+BRC-22 specifies a JSON array. The verifier accepts either and reports which it saw. The offline controls reject
+a changed submission, a second lane delivery, a packet between the hosts, a mention of the other host's database
+and a second output, and classify a
+missing observation as BLOCKED. The result qualifies these infrastructure assertions; the full vector needs SUT
+admission.
+
 ### Delivery-edge repair
 
 `multicast-listener-nack-repair.json` (ISI-5 V010) runs the gap tracker's tests

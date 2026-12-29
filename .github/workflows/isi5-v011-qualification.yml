@@ -1,0 +1,53 @@
+name: ISI-5 V011 independent overlay delivery observation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/isi5-v011-qualification.yml'
+      - 'infra/isi5/v011/**'
+permissions:
+  contents: read
+jobs:
+  observe:
+    name: Linux/amd64 repetition ${{ matrix.repetition }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        repetition: [1, 2]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: infra/isi5/v011
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - name: Install the Docker Engine and passive observation tools
+        run: |
+          if ! grep -Rqs 'download.docker.com/linux/ubuntu' /etc/apt/sources.list.d /etc/apt/sources.list; then
+            sudo -n install -d -m 0755 /etc/apt/keyrings
+            curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o "$RUNNER_TEMP/docker.asc"
+            fingerprint=$(gpg --show-keys --with-colons "$RUNNER_TEMP/docker.asc" | awk -F: '$1 == "fpr" {print $10; exit}')
+            test "$fingerprint" = 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
+            sudo -n install -m 0644 "$RUNNER_TEMP/docker.asc" /etc/apt/keyrings/tpnil-docker.asc
+            printf '%s\n' 'deb [arch=amd64 signed-by=/etc/apt/keyrings/tpnil-docker.asc] https://download.docker.com/linux/ubuntu noble stable' | sudo -n tee /etc/apt/sources.list.d/tpnil-docker.list >/dev/null
+          fi
+          sudo -n apt-get update -qq
+          version='5:28.5.2-1~ubuntu.24.04~noble'
+          sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            "docker-ce=$version" "docker-ce-cli=$version" tcpdump tshark
+          sudo -n systemctl restart docker
+          test "$(sudo -n docker version --format '{{.Server.Version}}')" = 28.5.2
+      - name: Run and replay the overlay delivery observation
+        run: bash infra/isi5/v011/run.sh "$RUNNER_TEMP/v011-work" "$RUNNER_TEMP/v011-evidence"
+      - name: Preserve the observation and any failed attempt
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        if: always()
+        with:
+          name: isi5-v011-${{ github.run_attempt }}-${{ matrix.repetition }}
+          path: ${{ runner.temp }}/v011-evidence
+          if-no-files-found: error
+          retention-days: 90

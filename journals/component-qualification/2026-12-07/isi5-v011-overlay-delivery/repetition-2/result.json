@@ -1,0 +1,51 @@
+{
+  "assertion": "ISI-5-V011 overlay delivery between engines",
+  "assertions": {
+    "v011DeliveredOnLane": "PASS",
+    "v011Lookup": "PASS",
+    "v011NoOtherRoute": "PASS",
+    "v011RepeatAdmitsNothing": "PASS",
+    "v011SubmittedToEngine": "PASS"
+  },
+  "claim": "INFRASTRUCTURE_QUALIFICATION_ONLY",
+  "connectionsJoinedMidway": 0,
+  "connectionsOpenedByReceivingHost": [
+    "172.22.0.3:27017",
+    "172.22.0.4:9178"
+  ],
+  "controls": {
+    "duplicateLaneDelivery": "FAIL",
+    "hostToHostConnection": "FAIL",
+    "missingObservation": "BLOCKED",
+    "oneByteChangedSubmission": "FAIL",
+    "otherHostsDatabase": "FAIL",
+    "secondOutputAfterRepeat": "FAIL"
+  },
+  "fixtureBytes": 306,
+  "fixtureSha256": "afdbceea7377ba4d9cd6b1284f6f8f0eeff4e03f76172acb395a5d3041306555",
+  "hostCaptureSha256": "08d43e58637494b37dbc020568034c84e93578d365436421f0c9527ab87593f8",
+  "hostToHostPackets": 0,
+  "laneBeforeRepeat": [
+    {
+      "bytes": 372,
+      "copies": 1,
+      "sender": "172.21.0.6"
+    }
+  ],
+  "laneCaptureSha256": "b3d470c5abd519c9585a5004e7fc159f7f4faff521f49d445c8278c891372dcf",
+  "laneCopiesInAll": 1,
+  "outcome": "PASS",
+  "planSha256": "519377c7a0a9bd0afdc9427b388019c2427fc27efda9a993a3fb6f63f9e8995f",
+  "requestsToReceivingHost": 4,
+  "submissions": [
+    {
+      "answer": "{\"tm_tpnil_cuaqcemdwene\":{\"outputsToAdmit\":[0],\"coinsToRetain\":[]}}\n",
+      "bytes": 306,
+      "client": "172.22.0.4",
+      "sha256": "afdbceea7377ba4d9cd6b1284f6f8f0eeff4e03f76172acb395a5d3041306555",
+      "status": 200,
+      "topicsForm": "comma-list"
+    }
+  ],
+  "topic": "tm_tpnil_cuaqcemdwene"
+}

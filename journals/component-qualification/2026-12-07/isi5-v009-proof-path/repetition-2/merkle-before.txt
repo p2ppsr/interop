@@ -1,0 +1,371 @@
+# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+# TYPE go_gc_duration_seconds summary
+go_gc_duration_seconds{quantile="0"} 3.8694e-05
+go_gc_duration_seconds{quantile="0.25"} 3.9124e-05
+go_gc_duration_seconds{quantile="0.5"} 4.6087e-05
+go_gc_duration_seconds{quantile="0.75"} 8.8848e-05
+go_gc_duration_seconds{quantile="1"} 9.2685e-05
+go_gc_duration_seconds_sum 0.000344632
+go_gc_duration_seconds_count 6
+# HELP go_gc_gogc_percent Heap size target percentage configured by the user, otherwise 100. This value is set by the GOGC environment variable, and the runtime/debug.SetGCPercent function. Sourced from /gc/gogc:percent.
+# TYPE go_gc_gogc_percent gauge
+go_gc_gogc_percent 100
+# HELP go_gc_gomemlimit_bytes Go runtime memory limit configured by the user, otherwise math.MaxInt64. This value is set by the GOMEMLIMIT environment variable, and the runtime/debug.SetMemoryLimit function. Sourced from /gc/gomemlimit:bytes.
+# TYPE go_gc_gomemlimit_bytes gauge
+go_gc_gomemlimit_bytes 9.223372036854776e+18
+# HELP go_goroutines Number of goroutines that currently exist.
+# TYPE go_goroutines gauge
+go_goroutines 199
+# HELP go_info Information about the Go environment.
+# TYPE go_info gauge
+go_info{version="go1.27.1"} 1
+# HELP go_memstats_alloc_bytes Number of bytes allocated in heap and currently in use. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_alloc_bytes gauge
+go_memstats_alloc_bytes 1.8836016e+07
+# HELP go_memstats_alloc_bytes_total Total number of bytes allocated in heap until now, even if released already. Equals to /gc/heap/allocs:bytes.
+# TYPE go_memstats_alloc_bytes_total counter
+go_memstats_alloc_bytes_total 3.0708144e+07
+# HELP go_memstats_buck_hash_sys_bytes Number of bytes used by the profiling bucket hash table. Equals to /memory/classes/profiling/buckets:bytes.
+# TYPE go_memstats_buck_hash_sys_bytes gauge
+go_memstats_buck_hash_sys_bytes 1.460068e+06
+# HELP go_memstats_frees_total Total number of heap objects frees. Equals to /gc/heap/frees:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_frees_total counter
+go_memstats_frees_total 120043
+# HELP go_memstats_gc_sys_bytes Number of bytes used for garbage collection system metadata. Equals to /memory/classes/metadata/other:bytes.
+# TYPE go_memstats_gc_sys_bytes gauge
+go_memstats_gc_sys_bytes 3.954944e+06
+# HELP go_memstats_heap_alloc_bytes Number of heap bytes allocated and currently in use, same as go_memstats_alloc_bytes. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_heap_alloc_bytes gauge
+go_memstats_heap_alloc_bytes 1.8836016e+07
+# HELP go_memstats_heap_idle_bytes Number of heap bytes waiting to be used. Equals to /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_idle_bytes gauge
+go_memstats_heap_idle_bytes 8.97024e+06
+# HELP go_memstats_heap_inuse_bytes Number of heap bytes that are in use. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes
+# TYPE go_memstats_heap_inuse_bytes gauge
+go_memstats_heap_inuse_bytes 2.2421504e+07
+# HELP go_memstats_heap_objects Number of currently allocated objects. Equals to /gc/heap/objects:objects.
+# TYPE go_memstats_heap_objects gauge
+go_memstats_heap_objects 91138
+# HELP go_memstats_heap_released_bytes Number of heap bytes released to OS. Equals to /memory/classes/heap/released:bytes.
+# TYPE go_memstats_heap_released_bytes gauge
+go_memstats_heap_released_bytes 8.216576e+06
+# HELP go_memstats_heap_sys_bytes Number of heap bytes obtained from system. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes + /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_sys_bytes gauge
+go_memstats_heap_sys_bytes 3.1391744e+07
+# HELP go_memstats_last_gc_time_seconds Number of seconds since 1970 of last garbage collection.
+# TYPE go_memstats_last_gc_time_seconds gauge
+go_memstats_last_gc_time_seconds 1.7966673472077699e+09
+# HELP go_memstats_mallocs_total Total number of heap objects allocated, both live and gc-ed. Semantically a counter version for go_memstats_heap_objects gauge. Equals to /gc/heap/allocs:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_mallocs_total counter
+go_memstats_mallocs_total 211181
+# HELP go_memstats_mcache_inuse_bytes Number of bytes in use by mcache structures. Equals to /memory/classes/metadata/mcache/inuse:bytes.
+# TYPE go_memstats_mcache_inuse_bytes gauge
+go_memstats_mcache_inuse_bytes 36736
+# HELP go_memstats_mcache_sys_bytes Number of bytes used for mcache structures obtained from system. Equals to /memory/classes/metadata/mcache/inuse:bytes + /memory/classes/metadata/mcache/free:bytes.
+# TYPE go_memstats_mcache_sys_bytes gauge
+go_memstats_mcache_sys_bytes 48216
+# HELP go_memstats_mspan_inuse_bytes Number of bytes in use by mspan structures. Equals to /memory/classes/metadata/mspan/inuse:bytes.
+# TYPE go_memstats_mspan_inuse_bytes gauge
+go_memstats_mspan_inuse_bytes 368800
+# HELP go_memstats_mspan_sys_bytes Number of bytes used for mspan structures obtained from system. Equals to /memory/classes/metadata/mspan/inuse:bytes + /memory/classes/metadata/mspan/free:bytes.
+# TYPE go_memstats_mspan_sys_bytes gauge
+go_memstats_mspan_sys_bytes 375360
+# HELP go_memstats_next_gc_bytes Number of heap bytes when next garbage collection will take place. Equals to /gc/heap/goal:bytes.
+# TYPE go_memstats_next_gc_bytes gauge
+go_memstats_next_gc_bytes 2.7828186e+07
+# HELP go_memstats_other_sys_bytes Number of bytes used for other system allocations. Equals to /memory/classes/other:bytes.
+# TYPE go_memstats_other_sys_bytes gauge
+go_memstats_other_sys_bytes 2.789916e+06
+# HELP go_memstats_stack_inuse_bytes Number of bytes obtained from system for stack allocator in non-CGO environments. Equals to /memory/classes/heap/stacks:bytes.
+# TYPE go_memstats_stack_inuse_bytes gauge
+go_memstats_stack_inuse_bytes 2.162688e+06
+# HELP go_memstats_stack_sys_bytes Number of bytes obtained from system for stack allocator. Equals to /memory/classes/heap/stacks:bytes + /memory/classes/os-stacks:bytes.
+# TYPE go_memstats_stack_sys_bytes gauge
+go_memstats_stack_sys_bytes 2.162688e+06
+# HELP go_memstats_sys_bytes Number of bytes obtained from system. Equals to /memory/classes/total:byte.
+# TYPE go_memstats_sys_bytes gauge
+go_memstats_sys_bytes 4.2182936e+07
+# HELP go_sched_gomaxprocs_threads The current runtime.GOMAXPROCS setting, or the number of operating system threads that can execute user-level Go code simultaneously. Sourced from /sched/gomaxprocs:threads.
+# TYPE go_sched_gomaxprocs_threads gauge
+go_sched_gomaxprocs_threads 16
+# HELP go_threads Number of OS threads created.
+# TYPE go_threads gauge
+go_threads 18
+# HELP merkle_blobstore_swept_bytes_total Bytes reclaimed by the blob-store age sweeper.
+# TYPE merkle_blobstore_swept_bytes_total counter
+merkle_blobstore_swept_bytes_total 0
+# HELP merkle_blobstore_swept_files_total Blob files removed by the blob-store age sweeper (orphaned subtree blobs and zero-byte litter).
+# TYPE merkle_blobstore_swept_files_total counter
+merkle_blobstore_swept_files_total 0
+# HELP merkle_bump_encode_duration_seconds Duration of STUMP encode operations.
+# TYPE merkle_bump_encode_duration_seconds histogram
+merkle_bump_encode_duration_seconds_bucket{le="0.0001"} 0
+merkle_bump_encode_duration_seconds_bucket{le="0.00031471693574246755"} 0
+merkle_bump_encode_duration_seconds_bucket{le="0.0009904674964312846"} 0
+merkle_bump_encode_duration_seconds_bucket{le="0.0031171689542936728"} 0
+merkle_bump_encode_duration_seconds_bucket{le="0.009810258614868565"} 0
+merkle_bump_encode_duration_seconds_bucket{le="0.03087454530112579"} 0
+merkle_bump_encode_duration_seconds_bucket{le="0.09716742289612308"} 0
+merkle_bump_encode_duration_seconds_bucket{le="0.30580233587860334"} 0
+merkle_bump_encode_duration_seconds_bucket{le="0.962411740906029"} 0
+merkle_bump_encode_duration_seconds_bucket{le="3.0288727402051907"} 0
+merkle_bump_encode_duration_seconds_bucket{le="9.532375475512685"} 0
+merkle_bump_encode_duration_seconds_bucket{le="29.99999999999999"} 0
+merkle_bump_encode_duration_seconds_bucket{le="+Inf"} 0
+merkle_bump_encode_duration_seconds_sum 0
+merkle_bump_encode_duration_seconds_count 0
+# HELP merkle_bump_encoded_size_bytes Size of encoded STUMP payloads.
+# TYPE merkle_bump_encoded_size_bytes histogram
+merkle_bump_encoded_size_bytes_bucket{le="64"} 0
+merkle_bump_encoded_size_bytes_bucket{le="198.96400406667766"} 0
+merkle_bump_encoded_size_bytes_bucket{le="618.541795535077"} 0
+merkle_bump_encoded_size_bytes_bucket{le="1922.9305050351743"} 0
+merkle_bump_encoded_size_bytes_bucket{le="5978.0305128712025"} 0
+merkle_bump_encoded_size_bytes_bucket{le="18584.576363650453"} 0
+merkle_bump_encoded_size_bytes_bucket{le="57775.96448741923"} 0
+merkle_bump_encoded_size_bytes_bucket{le="179614.64426923599"} 0
+merkle_bump_encoded_size_bytes_bucket{le="558388.2627002989"} 0
+merkle_bump_encoded_size_bytes_bucket{le="1.73592444641699e+06"} 0
+merkle_bump_encoded_size_bytes_bucket{le="5.396663728380549e+06"} 0
+merkle_bump_encoded_size_bytes_bucket{le="1.677721599999999e+07"} 0
+merkle_bump_encoded_size_bytes_bucket{le="+Inf"} 0
+merkle_bump_encoded_size_bytes_sum 0
+merkle_bump_encoded_size_bytes_count 0
+# HELP merkle_bump_leaves_count Number of leaves in the merkle tree per STUMP build.
+# TYPE merkle_bump_leaves_count histogram
+merkle_bump_leaves_count_bucket{le="1"} 0
+merkle_bump_leaves_count_bucket{le="3.5111917342151315"} 0
+merkle_bump_leaves_count_bucket{le="12.328467394420663"} 0
+merkle_bump_leaves_count_bucket{le="43.287612810830595"} 0
+merkle_bump_leaves_count_bucket{le="151.9911082952934"} 0
+merkle_bump_leaves_count_bucket{le="533.6699231206311"} 0
+merkle_bump_leaves_count_bucket{le="1873.8174228603846"} 0
+merkle_bump_leaves_count_bucket{le="6579.332246575683"} 0
+merkle_bump_leaves_count_bucket{le="23101.297000831608"} 0
+merkle_bump_leaves_count_bucket{le="81113.08307896875"} 0
+merkle_bump_leaves_count_bucket{le="284803.58684358036"} 0
+merkle_bump_leaves_count_bucket{le="1.0000000000000007e+06"} 0
+merkle_bump_leaves_count_bucket{le="+Inf"} 0
+merkle_bump_leaves_count_sum 0
+merkle_bump_leaves_count_count 0
+# HELP merkle_bump_registered_indices_count Number of registered leaf indices included in each STUMP.
+# TYPE merkle_bump_registered_indices_count histogram
+merkle_bump_registered_indices_count_bucket{le="1"} 0
+merkle_bump_registered_indices_count_bucket{le="3.5111917342151315"} 0
+merkle_bump_registered_indices_count_bucket{le="12.328467394420663"} 0
+merkle_bump_registered_indices_count_bucket{le="43.287612810830595"} 0
+merkle_bump_registered_indices_count_bucket{le="151.9911082952934"} 0
+merkle_bump_registered_indices_count_bucket{le="533.6699231206311"} 0
+merkle_bump_registered_indices_count_bucket{le="1873.8174228603846"} 0
+merkle_bump_registered_indices_count_bucket{le="6579.332246575683"} 0
+merkle_bump_registered_indices_count_bucket{le="23101.297000831608"} 0
+merkle_bump_registered_indices_count_bucket{le="81113.08307896875"} 0
+merkle_bump_registered_indices_count_bucket{le="284803.58684358036"} 0
+merkle_bump_registered_indices_count_bucket{le="1.0000000000000007e+06"} 0
+merkle_bump_registered_indices_count_bucket{le="+Inf"} 0
+merkle_bump_registered_indices_count_sum 0
+merkle_bump_registered_indices_count_count 0
+# HELP merkle_bump_tree_height STUMP merkle tree height.
+# TYPE merkle_bump_tree_height histogram
+merkle_bump_tree_height_bucket{le="0"} 0
+merkle_bump_tree_height_bucket{le="1"} 0
+merkle_bump_tree_height_bucket{le="2"} 0
+merkle_bump_tree_height_bucket{le="3"} 0
+merkle_bump_tree_height_bucket{le="4"} 0
+merkle_bump_tree_height_bucket{le="5"} 0
+merkle_bump_tree_height_bucket{le="6"} 0
+merkle_bump_tree_height_bucket{le="7"} 0
+merkle_bump_tree_height_bucket{le="8"} 0
+merkle_bump_tree_height_bucket{le="9"} 0
+merkle_bump_tree_height_bucket{le="10"} 0
+merkle_bump_tree_height_bucket{le="11"} 0
+merkle_bump_tree_height_bucket{le="12"} 0
+merkle_bump_tree_height_bucket{le="13"} 0
+merkle_bump_tree_height_bucket{le="14"} 0
+merkle_bump_tree_height_bucket{le="15"} 0
+merkle_bump_tree_height_bucket{le="16"} 0
+merkle_bump_tree_height_bucket{le="17"} 0
+merkle_bump_tree_height_bucket{le="18"} 0
+merkle_bump_tree_height_bucket{le="19"} 0
+merkle_bump_tree_height_bucket{le="20"} 0
+merkle_bump_tree_height_bucket{le="21"} 0
+merkle_bump_tree_height_bucket{le="22"} 0
+merkle_bump_tree_height_bucket{le="23"} 0
+merkle_bump_tree_height_bucket{le="24"} 0
+merkle_bump_tree_height_bucket{le="25"} 0
+merkle_bump_tree_height_bucket{le="26"} 0
+merkle_bump_tree_height_bucket{le="27"} 0
+merkle_bump_tree_height_bucket{le="28"} 0
+merkle_bump_tree_height_bucket{le="29"} 0
+merkle_bump_tree_height_bucket{le="30"} 0
+merkle_bump_tree_height_bucket{le="31"} 0
+merkle_bump_tree_height_bucket{le="32"} 0
+merkle_bump_tree_height_bucket{le="+Inf"} 0
+merkle_bump_tree_height_sum 0
+merkle_bump_tree_height_count 0
+# HELP merkle_callback_messages_total Callback delivery messages classified by outcome.
+# TYPE merkle_callback_messages_total counter
+merkle_callback_messages_total{outcome="dedup_hit"} 0
+merkle_callback_messages_total{outcome="delivered"} 0
+merkle_callback_messages_total{outcome="dlq"} 0
+merkle_callback_messages_total{outcome="retry_scheduled"} 0
+# HELP merkle_callback_retry_attempt RetryCount observed at the moment a callback delivery succeeded.
+# TYPE merkle_callback_retry_attempt histogram
+merkle_callback_retry_attempt_bucket{le="0"} 0
+merkle_callback_retry_attempt_bucket{le="1"} 0
+merkle_callback_retry_attempt_bucket{le="2"} 0
+merkle_callback_retry_attempt_bucket{le="3"} 0
+merkle_callback_retry_attempt_bucket{le="4"} 0
+merkle_callback_retry_attempt_bucket{le="5"} 0
+merkle_callback_retry_attempt_bucket{le="6"} 0
+merkle_callback_retry_attempt_bucket{le="7"} 0
+merkle_callback_retry_attempt_bucket{le="8"} 0
+merkle_callback_retry_attempt_bucket{le="9"} 0
+merkle_callback_retry_attempt_bucket{le="10"} 0
+merkle_callback_retry_attempt_bucket{le="+Inf"} 0
+merkle_callback_retry_attempt_sum 0
+merkle_callback_retry_attempt_count 0
+# HELP merkle_coinbase_bump_validation_failures_total Coinbase BUMPs withheld from BLOCK_PROCESSED because their folded root did not match the header merkle root.
+# TYPE merkle_coinbase_bump_validation_failures_total counter
+merkle_coinbase_bump_validation_failures_total 0
+# HELP merkle_datahub_peer_healthy Whether a DataHub peer is currently considered healthy (1) or in its unhealthy cooldown (0).
+# TYPE merkle_datahub_peer_healthy gauge
+merkle_datahub_peer_healthy{peer_host="172.17.0.1"} 1
+# HELP merkle_db_sql_pool_idle Idle SQL connections.
+# TYPE merkle_db_sql_pool_idle gauge
+merkle_db_sql_pool_idle 2
+# HELP merkle_db_sql_pool_in_use SQL connections currently checked out.
+# TYPE merkle_db_sql_pool_in_use gauge
+merkle_db_sql_pool_in_use 0
+# HELP merkle_db_sql_pool_open Open SQL connections (in use + idle).
+# TYPE merkle_db_sql_pool_open gauge
+merkle_db_sql_pool_open 2
+# HELP merkle_db_sql_pool_wait_count_total Cumulative count of connection waits.
+# TYPE merkle_db_sql_pool_wait_count_total counter
+merkle_db_sql_pool_wait_count_total 0
+# HELP merkle_db_sql_pool_wait_duration_seconds_total Cumulative time spent waiting for a connection, in seconds.
+# TYPE merkle_db_sql_pool_wait_duration_seconds_total counter
+merkle_db_sql_pool_wait_duration_seconds_total 0
+# HELP merkle_kafka_consume_handle_duration_seconds Duration of consumer message handler by topic and outcome.
+# TYPE merkle_kafka_consume_handle_duration_seconds histogram
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.001"} 32
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.002331041987158314"} 32
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.005433756745894982"} 59
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.012666315122685934"} 60
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.029525712373559224"} 60
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.06882567524352633"} 60
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.16043553878718236"} 60
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.3739819771452884"} 60
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="0.8717676911661483"} 65
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="2.0321270911563536"} 65
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="4.736973572727351"} 65
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="11.042084290086784"} 65
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="25.739562105933498"} 65
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="60.000000000000064"} 65
+merkle_kafka_consume_handle_duration_seconds_bucket{outcome="success",topic="block",le="+Inf"} 65
+merkle_kafka_consume_handle_duration_seconds_sum{outcome="success",topic="block"} 2.6037993730000006
+merkle_kafka_consume_handle_duration_seconds_count{outcome="success",topic="block"} 65
+# HELP merkle_kafka_in_flight_messages Messages currently being handled per topic + group.
+# TYPE merkle_kafka_in_flight_messages gauge
+merkle_kafka_in_flight_messages{group="merkle-service-block",topic="block"} 0
+# HELP merkle_kafka_message_size_bytes Kafka message payload size by topic and direction.
+# TYPE merkle_kafka_message_size_bytes histogram
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="64"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="198.96400406667766"} 0
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="618.541795535077"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="1922.9305050351743"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="5978.0305128712025"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="18584.576363650453"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="57775.96448741923"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="179614.64426923599"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="558388.2627002989"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="1.73592444641699e+06"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="5.396663728380549e+06"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="1.677721599999999e+07"} 65
+merkle_kafka_message_size_bytes_bucket{direction="in",topic="block",le="+Inf"} 65
+merkle_kafka_message_size_bytes_sum{direction="in",topic="block"} 26721
+merkle_kafka_message_size_bytes_count{direction="in",topic="block"} 65
+# HELP merkle_kafka_messages_consumed_total Messages consumed from Kafka, by topic and consumer group.
+# TYPE merkle_kafka_messages_consumed_total counter
+merkle_kafka_messages_consumed_total{group="merkle-service-block",topic="block"} 65
+# HELP merkle_subtree_attempt_count Retry attempt count at the moment a subtree message was successfully processed.
+# TYPE merkle_subtree_attempt_count histogram
+merkle_subtree_attempt_count_bucket{le="0"} 0
+merkle_subtree_attempt_count_bucket{le="1"} 0
+merkle_subtree_attempt_count_bucket{le="2"} 0
+merkle_subtree_attempt_count_bucket{le="3"} 0
+merkle_subtree_attempt_count_bucket{le="4"} 0
+merkle_subtree_attempt_count_bucket{le="5"} 0
+merkle_subtree_attempt_count_bucket{le="6"} 0
+merkle_subtree_attempt_count_bucket{le="7"} 0
+merkle_subtree_attempt_count_bucket{le="8"} 0
+merkle_subtree_attempt_count_bucket{le="9"} 0
+merkle_subtree_attempt_count_bucket{le="10"} 0
+merkle_subtree_attempt_count_bucket{le="+Inf"} 0
+merkle_subtree_attempt_count_sum 0
+merkle_subtree_attempt_count_count 0
+# HELP merkle_subtree_registered_txid_count Number of registered txids matched per subtree.
+# TYPE merkle_subtree_registered_txid_count histogram
+merkle_subtree_registered_txid_count_bucket{le="1"} 0
+merkle_subtree_registered_txid_count_bucket{le="3.5111917342151315"} 0
+merkle_subtree_registered_txid_count_bucket{le="12.328467394420663"} 0
+merkle_subtree_registered_txid_count_bucket{le="43.287612810830595"} 0
+merkle_subtree_registered_txid_count_bucket{le="151.9911082952934"} 0
+merkle_subtree_registered_txid_count_bucket{le="533.6699231206311"} 0
+merkle_subtree_registered_txid_count_bucket{le="1873.8174228603846"} 0
+merkle_subtree_registered_txid_count_bucket{le="6579.332246575683"} 0
+merkle_subtree_registered_txid_count_bucket{le="23101.297000831608"} 0
+merkle_subtree_registered_txid_count_bucket{le="81113.08307896875"} 0
+merkle_subtree_registered_txid_count_bucket{le="284803.58684358036"} 0
+merkle_subtree_registered_txid_count_bucket{le="1.0000000000000007e+06"} 0
+merkle_subtree_registered_txid_count_bucket{le="+Inf"} 0
+merkle_subtree_registered_txid_count_sum 0
+merkle_subtree_registered_txid_count_count 0
+# HELP merkle_subtree_txid_count Number of txids parsed per subtree.
+# TYPE merkle_subtree_txid_count histogram
+merkle_subtree_txid_count_bucket{le="1"} 0
+merkle_subtree_txid_count_bucket{le="3.5111917342151315"} 0
+merkle_subtree_txid_count_bucket{le="12.328467394420663"} 0
+merkle_subtree_txid_count_bucket{le="43.287612810830595"} 0
+merkle_subtree_txid_count_bucket{le="151.9911082952934"} 0
+merkle_subtree_txid_count_bucket{le="533.6699231206311"} 0
+merkle_subtree_txid_count_bucket{le="1873.8174228603846"} 0
+merkle_subtree_txid_count_bucket{le="6579.332246575683"} 0
+merkle_subtree_txid_count_bucket{le="23101.297000831608"} 0
+merkle_subtree_txid_count_bucket{le="81113.08307896875"} 0
+merkle_subtree_txid_count_bucket{le="284803.58684358036"} 0
+merkle_subtree_txid_count_bucket{le="1.0000000000000007e+06"} 0
+merkle_subtree_txid_count_bucket{le="+Inf"} 0
+merkle_subtree_txid_count_sum 0
+merkle_subtree_txid_count_count 0
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 1
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 524287
+# HELP process_network_receive_bytes_total Number of bytes received by the process over the network.
+# TYPE process_network_receive_bytes_total counter
+process_network_receive_bytes_total 343676
+# HELP process_network_transmit_bytes_total Number of bytes sent by the process over the network.
+# TYPE process_network_transmit_bytes_total counter
+process_network_transmit_bytes_total 247616
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 30
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.17850112e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79666733193e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.448108032e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes 1.8446744073709552e+19
+# HELP promhttp_metric_handler_errors_total Total number of internal errors encountered by the promhttp metric handler.
+# TYPE promhttp_metric_handler_errors_total counter
+promhttp_metric_handler_errors_total{cause="encoding"} 0
+promhttp_metric_handler_errors_total{cause="gathering"} 0
