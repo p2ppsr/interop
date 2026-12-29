@@ -72,6 +72,44 @@ digest. All results carry `LAB_SELF_TEST_ONLY`. Native wallet qualification
 still requires admitted artifacts, controlled funding, authenticated services,
 UI observations and spendability evidence.
 
+## Verify an already credited payment after restart
+
+The [optional PAY-04 replay](../src/payment-replay.mjs) has its own
+`tpnil-routing-replay@2.0.0` report. The 44-attempt routing exercise above
+keeps its original criteria and results. To run both synthetic fixtures,
+use `node --test test/payment-routing.test.mjs test/payment-replay.test.mjs`.
+
+Call `runPaymentReplay(collect, { relay, signedDirections })` with
+`relay` set to `legacy` or `conditional`. List the directions requesting a
+signed receipt (`A-to-B`, `B-to-A`, both or neither) before collection.
+Each direction repeats a lost acknowledgement and a delayed copy under
+a new ID twice. Conditional relays also run each case with a competing
+notice arriving under the same ID just before deletion. This gives eight
+legacy attempts or sixteen conditional attempts.
+
+| Delivery after restart | Expected evidence |
+| --- | --- |
+| Ordinary delivery on a legacy relay | Two durable credit reads around a fresh authenticated lookup. The matching notice remains on the service and the wallet suppresses the credited payment. No deletion request. |
+| Original requesting a signed receipt after a lost acknowledgement | One independently verified, free receipt before the first acknowledgement. After restart the wallet verifies the original and its credit again and retries the acknowledgement without another receipt. A late copy has its own ordinary ID. |
+| Conditional relay | Every acknowledgement names the exact host, ID and revision. A match clears only that notice. Replacement yields 409 and leaves the new notice intact, with no fallback by ID. |
+
+The [fixture](../test/payment-replay.test.mjs) defines the trace format.
+Each collector call uses a fresh output and isolated stores. Read the
+original from the sender, the notice and remaining rows from the relay,
+and the credit from recipient storage. Bind `scope` to the network,
+recipient, authenticated sender and derivation. Use SHA-256 digests for
+the scope, message IDs and remittance tokens. Record all import attempts,
+authenticated reads, positive credit lookups and writes in order, including
+failed writes. Verify a requested signature independently against the
+original before recording `verified`. Observe whether the already credited
+payment is actionable on replay. A receipt retry on a legacy service
+cannot establish protection against a concurrent replacement.
+
+These `LAB_SELF_TEST_ONLY` reports retain each attempt. An explicitly
+unavailable capability raises `UnsupportedRoute` and records BLOCKED.
+Missing or conflicting proof fails the affected assertion. The collector
+owns cleanup and must propagate unexpected errors.
+
 ## Exercise authenticated PeerPay notices
 
 The [inbox recovery replay](../infra/payments/peerpay-inbox/README.md)
