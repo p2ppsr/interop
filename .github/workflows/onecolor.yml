@@ -59,6 +59,10 @@ jobs:
             @bsv/wallet-toolbox-client@3.0.2 @bsv/color-permission-module@0.4.0 @bsv/overlay-topics@2.1.0
           node infra/payments/onecolor/restart/run.mjs out/onecolor/restart.json out/isi8-archives
           node infra/payments/onecolor/restart/verify.mjs out/onecolor/restart.json
+      - name: Record return attempts after insufficient fees and lost wallet replies
+        run: |
+          node infra/payments/onecolor/fees/run.mjs out/onecolor/fees.json out/isi8-archives
+          node infra/payments/onecolor/fees/verify.mjs out/onecolor/fees.json
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         if: always()
         with:
