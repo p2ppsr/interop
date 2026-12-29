@@ -48,7 +48,7 @@ export function record(observations) {
 }
 
 export function combinedReceipt(overlay, candidate, layers) {
-  const drivers = ['combined.mjs', '../onecolor/package-lock.json', '../onecolor/wallet.mjs',
+  const drivers = ['combined.mjs', 'bindings.mjs', '../onecolor/package-lock.json', '../onecolor/wallet.mjs',
     '../onecolor/packages.mjs', '../onecolor/provider.mjs'];
   const combinedDrivers = Object.fromEntries(drivers.map(name =>
     [name, digest(readFileSync(new URL(name, import.meta.url)))]));
