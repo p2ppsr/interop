@@ -4,8 +4,7 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { canonical } from '../../../src/json.mjs';
-import { host } from '../onecolor/wallet.mjs';
-import { commit, loadCandidate, Provider, sourceHash } from '../onecolor/provider.mjs';
+import { host, installed, commit, loadCandidate, Provider, sourceHash } from './bindings.mjs';
 import { packed } from '../onecolor/packages.mjs';
 import { checkpointCalls } from './transfer.mjs';
 import { load } from './source.mjs';
@@ -64,7 +63,7 @@ async function round(source, target, api) {
 }
 
 const layers = {};
-for (const [name, api] of [['published', undefined], ['candidate', candidate.api]]) {
+for (const [name, api] of [['published', installed], ['candidate', candidate.api]]) {
   layers[name] = [await round(m, b, api), await round(b, m, api)];
 }
 const report = combinedReceipt({ commit, sourceHash }, candidate.pin, layers);

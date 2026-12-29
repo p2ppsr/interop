@@ -56,6 +56,21 @@ The [observations](observations) bind the exact source or archive hash, dependen
 
 The [desktop source replay](../onecolor-wallet/README.md) has separate private inputs and outcomes. Its cases, native acceptance and unevaluated profile groups are excluded from these counts.
 
+## Released package observations
+
+The npm archives for overlay topics 2.1.0, Wallet Toolbox client 3.0.2 and Color Permission Module 0.4.0 passed all 28 component checks in [run 1](observations/release-component-1.json) and [run 2](observations/release-component-2.json), each with fresh synthetic transactions. The same archives passed [four profile and signature checks](observations/release-profiles.json) and [four EPIC 0.1.2 funding checks](observations/release-funding.json). Each receipt retains the exact archive SHA-256 values and its original harness identity. These are laboratory self-tests. Desktop source receipts remain separate.
+
+Run the following commands from the repository root to recompute the observations and compare their release pins. The original harness and its dependency locks are available at [7d6c773](https://github.com/p2ppsr/interop/tree/7d6c7735e848f3112d808f24f1970f9b0b013536/infra/payments).
+
+```sh
+lane=infra/payments/onecolor
+node "$lane/verify.mjs" "$lane/observations/release-component-1.json"
+node "$lane/verify.mjs" "$lane/observations/release-component-2.json"
+node "$lane/verify-extra.mjs" "$lane/observations/release-profiles.json"
+node "$lane/verify-extra.mjs" "$lane/observations/release-funding.json"
+node --test test/onecolor.test.mjs
+```
+
 ## Optional profile, signature and invoice funding observations
 
 Use the three independently verified archives together. The EPIC command uses the adjacent adapter lockfile for runtime dependencies. It does not need source checkouts or private bindings. Keep the SDK and templates on the same module instance across package boundaries. Both commands use new output paths and execute two fresh repetitions.

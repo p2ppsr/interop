@@ -31,7 +31,7 @@ Run from the repository root. Set the variables to the respective local checkout
 ```sh
 export ISI8_ADAPTERS="$PRIVATE/manifest.json"
 lane=infra/payments/onecolor-wallet
-npm ci --prefix "$lane" --legacy-peer-deps --ignore-scripts
+npm ci --prefix "$lane" --ignore-scripts
 npm ci --prefix infra/payments/onecolor --ignore-scripts
 node "$lane/run.mjs" "$LEFT" "$RIGHT" "$OUT/adapters.json"
 node "$lane/verify.mjs" "$OUT/adapters.json"
@@ -41,13 +41,15 @@ unset ISI8_ADAPTERS
 node --test test/onecolor-wallet.test.mjs
 ```
 
+The [workflow](../../../.github/workflows/onecolor.yml) also checks the installed wallet bindings without any application checkouts. Run `node infra/payments/onecolor-wallet/bindings.mjs "$STACK"` after the two installs to repeat the synthetic 100-unit issuance, transfer of 29 and return of nine. This small check covers the dependency binding and balance changes. Case 06 additionally exercises both adapters in both directions.
+
 Cases 01–03 exercise issuance, transfer, parsing and acceptance with synthetic wallet actions. The fixture checks signatures, verifies the destination independently and enforces one credit per outpoint. Case 03 retains only the transaction after a failed response. It measures whether the adapter can recover the handoff. A transaction ID cannot replace the private derivation data.
 
 Cases 04–05 construct a sealed invoice and a signed payment locally. The payer and recipient independently open the invoice. The fixture initializes the journal **after signing** and reopens the actual delivery and collection controllers. The mailbox compares the original receipt and payment bytes. An acknowledgement failure, wallet credit and successful reconciliation are separate observations. Registration, live discovery, normal password entry, a crash during signing and actual block inclusion require separate evidence.
 
-Case 06 prints distinct published and candidate results. The overlay and wallet services use recording fixtures. The laboratory supplies local consent, the checkpoint and key access. This path tests wallet storage and permissions processing without qualifying native prompts or vault behavior.
+Case 06 compares the published Wallet Toolbox client 3.0.2 to the supplied archive in both directions. It resolves the shared host against this adapter lock, including Color Permission Module 0.4.0. The separate component control retains its earlier versions. The invoice replay uses EPIC 0.1.2. The overlay and wallet services use recording fixtures. The laboratory supplies local consent, the checkpoint and key access. This path tests wallet storage and permissions processing without qualifying native prompts or vault behavior.
 
-Receipts include versions, driver digests and observed counts. The verifier recomputes verdicts from those observations. A valid receipt can contain failures. These records provide local reproducibility, without attesting a signed distribution build, real balances, or third-party conformance.
+Receipts include versions, driver digests and observed counts. The verifier also recognizes the complete earlier driver and lock combinations from [the initial replay](https://github.com/p2ppsr/interop/tree/7d6c7735e848f3112d808f24f1970f9b0b013536/infra/payments/onecolor-wallet) and rejects combinations of old and current pins. The verifier recomputes verdicts from those observations. A valid receipt can contain failures. These records provide local reproducibility, without attesting a signed distribution build, real balances, or third-party conformance.
 
 ### Optional recovery adapters
 

@@ -75,3 +75,36 @@ test('a verified pre-credit interruption requires a fresh attempt but only one e
     assert.equal(verify(record({ control: sample(), upgrade: altered }))[1].results[cases[4]], 'FAIL');
   }
 });
+
+test('upgrade pins match the registry lock and reject mixed-generation receipts', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { upgraded } = await import('../infra/payments/onecolor-wallet/source.mjs');
+  const read = path => JSON.parse(readFileSync(new URL('../infra/payments/onecolor-wallet/' + path, import.meta.url)));
+  const lock = read('package-lock.json').packages;
+  const deps = read('package.json').dependencies;
+  assert.deepEqual(upgraded, {
+    sdk: '4.4.0', color: '0.4.0', epic: '0.1.2', templates: '2.5.0', toolbox: '3.0.2'
+  });
+  for (const [key, value] of Object.entries(upgraded)) {
+    const name = '@bsv/' + ({ color: 'color-permission-module', toolbox: 'wallet-toolbox-client' }[key] ?? key);
+    const pkg = lock['node_modules/' + name];
+    assert.equal(deps[name], value);
+    assert.equal(pkg.version, value);
+    assert.equal(new URL(pkg.resolved).origin, 'https://registry.npmjs.org');
+    assert.match(pkg.integrity, /^sha512-/);
+  }
+  const old = structuredClone(record({ control: sample(), upgrade: sample() }));
+  Object.assign(old.upgraded, { color: '0.3.1', epic: '0.1.1', toolbox: '3.0.1' });
+  Object.assign(old.drivers, {
+    'source.mjs': 'e3ed9cb6cbf730e7a4118364718a5653da679ff3f8eafc6ef33077749522b97d',
+    'package-lock.json': '8837e509f8be9c88d5bc84d5ee606782ccde1206b99d0af42d7cd76793b82107',
+    'verify.mjs': '48408ea29d555c199cba9c506bebc82f756551e7024db121edb5c0257bdf921e'
+  });
+  delete old.sha256;
+  old.sha256 = hashJson(old);
+  assert.equal(verify(old)[1].results[cases[2]], 'FAIL');
+  old.upgraded.toolbox = upgraded.toolbox;
+  delete old.sha256;
+  old.sha256 = hashJson(old);
+  assert.throws(() => verify(old));
+});

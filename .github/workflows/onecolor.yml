@@ -40,6 +40,10 @@ jobs:
           sparse-checkout: packages/overlays/topics/src/color
           persist-credentials: false
       - run: npm ci --ignore-scripts --prefix infra/payments/onecolor
+      - name: Check issuance, receipt and return with the published wallet packages
+        run: |
+          npm ci --ignore-scripts --prefix infra/payments/onecolor-wallet
+          node infra/payments/onecolor-wallet/bindings.mjs out/stack
       - name: Repeat both source revisions and verify every observation
         run: |
           mkdir -p out/onecolor

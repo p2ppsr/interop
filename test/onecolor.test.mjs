@@ -134,3 +134,40 @@ test('archive evidence binds trials, scope, consent, custody and exact delivery'
     assert.throws(() => verifyExtra(receipt));
   }
 });
+
+test('published archives bind two independent component runs, profiles and EPIC funding', async () => {
+  const { verifyExtra } = await import('../infra/payments/onecolor/verify-extra.mjs');
+  const [one, two, profiles, funding] = ['component-1', 'component-2', 'profiles', 'funding']
+    .map(name => observation('release-' + name));
+  const pins = one.payload.pins;
+  assert.deepEqual(pins.slice(0, 3).map(pin => [pin.version, pin.sha256]), [
+    ['2.1.0', '6ee8e1c7ddcab6bc171c813111bd456de8d373476df8a6879d7cfcdaf1da500d'],
+    ['3.0.2', 'd6c5f7ceaf069de53fc84f81a7dd96267b7534a7622a26dc623859e8adcbc95f'],
+    ['0.4.0', '830212f0895e69c79b13fdcae129cf3125234fdef3291bfdbc34a191afaf917d']
+  ]);
+  const ids = new Set();
+  for (const receipt of [one, two]) {
+    assert.deepEqual(verify(receipt), { PASS: 28, FAIL: 0, BLOCKED: 0 });
+    assert.deepEqual(receipt.payload.pins, pins);
+    for (const { facts } of receipt.payload.runs) {
+      for (const id of [facts.issuance.deploy, facts.issuance.payment, facts.authority.deploy,
+        facts.unavailable.txid, facts.proven.txid, facts.spentCredit.txid, facts.return.txid]) {
+        assert.ok(!ids.has(id));
+        ids.add(id);
+      }
+    }
+  }
+  for (const receipt of [profiles, funding]) {
+    assert.deepEqual(receipt.payload.pins.slice(0, 5), [pins[1], pins[2], pins[0], pins[3], pins[4]]);
+    assert.deepEqual(verifyExtra(receipt), { PASS: 4, FAIL: 0 });
+  }
+  assert.equal(profiles.payload.lane, 'profiles');
+  assert.equal(funding.payload.lane, 'funding');
+  assert.deepEqual({ ...funding.payload.pins.at(-1) }, {
+    name: '@bsv/epic', version: '0.1.2', mode: 'archive',
+    sha256: 'ce3ede09098dffe49b2c899d92097553d17047743c26aeaf3628189fd269d668'
+  });
+  funding.payload.harness = profiles.payload.harness;
+  funding.sha256 = hashJson(funding.payload);
+  assert.throws(() => verifyExtra(funding));
+});

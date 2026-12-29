@@ -48,7 +48,7 @@ export function record(observations) {
 }
 
 export function combinedReceipt(overlay, candidate, layers) {
-  const drivers = ['combined.mjs', '../onecolor/package-lock.json', '../onecolor/wallet.mjs',
+  const drivers = ['combined.mjs', 'bindings.mjs', '../onecolor/package-lock.json', '../onecolor/wallet.mjs',
     '../onecolor/packages.mjs', '../onecolor/provider.mjs'];
   const combinedDrivers = Object.fromEntries(drivers.map(name =>
     [name, digest(readFileSync(new URL(name, import.meta.url)))]));
@@ -86,14 +86,30 @@ export function combinedReceipt(overlay, candidate, layers) {
   return { ...result, sha256: hashJson(result) };
 }
 
+// Historical receipts keep their engine, lock and driver identities. Match
+// the entire prior bundle at 7d6c773 and still derive every verdict and pin.
+function compare(receipt, expected) {
+  const { drivers, upgraded, combinedDrivers } = receipt;
+  const previous = combinedDrivers
+    ? 'dc41b611fcd436e368fa558ce0fe384da9066ec47c5f587d2d6ed50a833fdd0d'
+    : 'e44cdb3f69f6562f7422899bc946a6d02615d786746e63e288fbe1804f106da1';
+  const bundle = { drivers, upgraded };
+  if (expected.combinedDrivers) bundle.combinedDrivers = combinedDrivers;
+  if (hashJson(bundle) === previous) {
+    const { sha256, ...body } = { ...expected, ...bundle };
+    expected = { ...body, sha256: hashJson(body) };
+  }
+  assert.equal(canonical(receipt), canonical(expected), 'Invalid receipt or different source, order or verdict');
+}
+
 export function verify(receipt) {
   if (receipt.schema === 'tpnil-isi8-wallet-storage@1') {
     const result = combinedReceipt(receipt.overlay, receipt.candidate, receipt.layers);
-    assert.equal(canonical(receipt), canonical(result), 'Invalid wallet storage evidence');
+    compare(receipt, result);
     return result.layers;
   }
   const recomputed = record(Object.fromEntries(receipt.attempts.map(a => [a.layer, a.cases])));
-  assert.equal(canonical(receipt), canonical(recomputed), 'Invalid receipt or different source, order or verdict');
+  compare(receipt, recomputed);
   return recomputed.attempts.map(a => ({
     layer: a.layer, results: Object.fromEntries(a.cases.map(row => [row.id, row.verdict]))
   }));
