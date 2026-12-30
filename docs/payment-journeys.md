@@ -111,6 +111,47 @@ unavailable capability raises `UnsupportedRoute` and records BLOCKED.
 Missing or conflicting proof fails the affected assertion. The collector
 owns cleanup and must propagate unexpected errors.
 
+## Check whether a recipient can spend an unmined payment
+
+The [optional pickup check](../src/payment-pickup.mjs) evaluates one
+isolated direction at a time. It leaves the routing and replay reports
+unchanged. Run `node --test test/payment-pickup.test.mjs` for the
+[trace examples](../test/payment-pickup.test.mjs).
+
+Call `runPaymentPickup(collect, { amount, pickup, receipt, ack })`. Fix
+these values before collecting evidence. Start with an empty recipient
+wallet. Bind each payment to its amount, original `txid:index` and a
+SHA-256 `scope` covering network, recipient, authenticated sender and
+derivation. Observe the approved total and actual debit separately.
+Record every creation, submission, import and relay write. A recipient
+provider checking the same bytes must establish the original transaction
+identity independently. Record its `ACCEPTED_BY_NETWORK`, `SEEN_ON_NETWORK`
+or `SEEN_MULTIPLE_NODES` verdict. The fixture simulates provider responses.
+A simulated verdict proves behavior under that response only.
+
+| Pickup | Expected observation |
+| --- | --- |
+| `unmined` | Network acceptance of the original, one spendable credit and the full amount available before and after reopening the wallet. Build an unsigned draft with that output as the only input. Abort it without posting and check the balance again before mining. |
+| `no-pickup` | The original was stored, but an authenticated read of the intended inbox is empty. The recipient has no credit. |
+| `intake-only` | The original arrived. The provider reported only `RECEIVED` during import. The notice remains and the balance stays unchanged. |
+
+The last two rows are negative controls. Only `unmined` demonstrates
+spendability. Use `receipt: 'none'` for ordinary delivery, `verified` for
+a confirmed receipt, `reply-lost` when the sender verifies a receipt
+despite an interrupted reply, or `undelivered` when no receipt arrives.
+Verify signatures independently against the original. Only verified
+receipts support the sender state `received`. Record relay cleanup
+separately as `ack: 'none'`, `cleared` or `lost`. A lost acknowledgement
+in this trial leaves the original on the relay. Observe passive restart
+before any explicit recovery.
+
+Results carry `LAB_SELF_TEST_ONLY`. The collector owns isolation, fresh
+authenticated reads, signature checks and cleanup. Retain digest references
+instead of secrets or payment bytes. Raise `UnsupportedRoute` for an
+unavailable capability. Missing, malformed or unexpected fields fail the
+check. Failures omit the supplied trace and retain its digest when
+available. Unexpected collector errors propagate.
+
 ## Exercise authenticated PeerPay notices
 
 The [inbox recovery replay](../infra/payments/peerpay-inbox/README.md)
