@@ -1,18 +1,29 @@
+import { readFileSync } from 'node:fs'
+import { findPackageJSON } from 'node:module'
 import { Transaction } from '@bsv/sdk'
 import { OverlayGASPStorage } from '@bsv/overlay/GASP/OverlayGASPStorage.ts'
 
-/** Overlay 2.7.0 traverses outpoint nodes but emits one historical transaction
- * per node. Two referenced outputs of one transaction consequently make its
- * single input look double-spent. Keep graph traversal and every validation in
- * upstream; only admit the identical transaction once. Distinct transactions
- * spending the same outpoint remain present and are rejected by upstream.
- */
-export function uniqueHistoricalTransactions(beefs: number[][]): number[][] {
-  const seen = new Set<string>()
-  return beefs.filter(beef => { const txid = Transaction.fromBEEF(beef).id('hex'); if (seen.has(txid)) return false; seen.add(txid); return true })
-}
-export class LabOverlayGASPStorage extends OverlayGASPStorage {
-  override computeOrderedBEEFsForGraph(graphID: string): number[][] {
-    return uniqueHistoricalTransactions(super.computeOrderedBEEFsForGraph(graphID))
+const manifest = findPackageJSON('@bsv/overlay', import.meta.url)
+if (!manifest) throw new Error('Missing @bsv/overlay package metadata')
+export const usesPinnedTraversal = JSON.parse(readFileSync(manifest, 'utf8')).version === '2.7.0'
+
+/** The pinned 2.7.0 traversal replays a transaction once per referenced outpoint.
+ * Limit the workaround to that exact implementation. Newer engines own graph
+ * ordering, parent hydration, admission and conflict detection end to end. */
+export function createGASPStorage(topic: string, engine: OverlayGASPStorage['engine']): OverlayGASPStorage {
+  const storage = new OverlayGASPStorage(topic, engine)
+  if (usesPinnedTraversal) {
+    const legacy = storage as unknown as { computeOrderedBEEFsForGraph(graphID: string): number[][] }
+    const ordered = legacy.computeOrderedBEEFsForGraph.bind(storage)
+    legacy.computeOrderedBEEFsForGraph = graphID => {
+      const seen = new Set<string>()
+      return ordered(graphID).filter(beef => {
+        const id = Transaction.fromBEEF(beef).id('hex')
+        if (seen.has(id)) return false
+        seen.add(id)
+        return true
+      })
+    }
   }
+  return storage
 }

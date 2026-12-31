@@ -50,10 +50,12 @@ these are diagnostic observations, not revised passing results.
   transaction and nonempty proof/metadata remain unchanged.
 * Overlay 2.7.0 emits a historical transaction once per traversed outpoint node.
   A graph referencing two outputs of one transaction therefore falsely fails its
-  conflicting-spend check. `LabOverlayGASPStorage` deduplicates those identical
-  transaction IDs after upstream traversal. Every distinct transaction remains
-  subject to the upstream conflict and SPV checks. A regression test proves a
-  genuine pair of conflicting transactions is still rejected.
+  conflicting-spend check. The factory deduplicates by transaction ID only for
+  the installed 2.7.0 artifact. Other versions use native OverlayGASPStorage.
+  The regression exercises graph admission and finalization, including a
+  genuine conflict, missing ancestry and a locally held parent. The 2.7.0
+  pin requires an explicit parent. Candidate engines must recover an omitted
+  parent from storage and count only its unspent outputs as previous coins.
 * GASP's injected transport maps exactly one logical HTTPS peer to a loopback HTTP
   service, admitting only its two GASP paths. This is an isolated transport mapping,
   not evidence of TLS or public-network interoperability. Automatic public
