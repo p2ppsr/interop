@@ -89,9 +89,11 @@ export function fixture(sdk, adapter) {
     bind: () => client.bindSession(expected), switchTo,
     finalReadSwitch: () => { afterRead = () => switchTo('B'); },
     promptSwitch: () => { pendingApproval = async () => { switchTo('B'); pendingApproval = undefined; }; },
-    networkSwitch: () => { current = { ...current, network: 'test', epoch: current.epoch + 1 }; },
+    networkSwitch: () => { current = { ...current, network: 'test' }; },
+    epochSwitch: () => { current = { ...current, epoch: current.epoch + 1 }; },
     replacePermissions: () => { current = { ...current, permissionsManager: permissions('A') }; },
-    epochSwitchBack: () => { switchTo('B'); switchTo('A'); },
+    epochSwitchBack: () => { const saved = { ...current }; switchTo('B'); current = { ...saved, epoch: saved.epoch + 2 }; },
+    context: () => ({ ...current }),
     tick: ms => { clock += ms; },
     expire: () => { clock += 300_000; },
     promptExpire: () => { pendingApproval = async () => { clock += 300_000; pendingApproval = undefined; }; },
@@ -115,7 +117,7 @@ export async function exercise(sdk, adapter) {
   const observations = [];
   const run = async (name, operation) => {
     const f = fixture(sdk, adapter);
-    await operation(f);
+    try { await operation(f); } catch (error) { error.message = '[' + name + '] ' + error.message; throw error; }
     assert.deepEqual(f.calls.B, { actions: 0, credits: 0, authorizations: 0, acknowledgments: 0 });
     observations.push({ name, outcome: 'PASS', calls: f.calls, trace: f.trace });
   };
@@ -126,8 +128,22 @@ export async function exercise(sdk, adapter) {
     });
     await run('approval-resume-' + task, async f => { const bound = await f.bind(); f.promptSwitch(); await denied(f, () => f.act(bound, task)); });
   }
-  for (const [name, update] of [['network', 'networkSwitch'], ['epoch-roundtrip', 'epochSwitchBack'], ['permissions', 'replacePermissions']]) {
-    await run(name, async f => { const bound = await f.bind(); f[update](); await denied(f, () => f.act(bound, 'send')); });
+  for (const [name, update, changed] of [
+    ['network', 'networkSwitch', 'network'], ['epoch', 'epochSwitch', 'epoch'],
+    ['epoch-roundtrip', 'epochSwitchBack', 'epoch'], ['permissions', 'replacePermissions', 'permissionsManager']
+  ]) {
+    await run(name, async f => {
+      const binding = await f.create(); const bound = new sdk.WalletClient(f.resolve(binding.sessionToken), f.origin);
+      const before = f.context(); f[update](); const after = f.context();
+      // Only the named capture dimension changes. In particular, epoch roundtrip
+      // restores the exact original raw wallet and permission manager references.
+      for (const key of Object.keys(before)) if (key !== changed) assert.equal(after[key], before[key], name + ' unexpectedly changes ' + key);
+      assert.notEqual(after[changed], before[changed]);
+      // Resolve itself must reject: the lab's raw effect guard cannot mask an
+      // omitted SDK registry dimension check. No effect is needed for this oracle.
+      assert.throws(() => f.resolve(binding.sessionToken), error => error.code === 'WALLET_SESSION_CHANGED');
+      await denied(f, () => f.act(bound, 'send'));
+    });
   }
   await run('exact-origin', async f => {
     const binding = await f.create();
@@ -172,4 +188,23 @@ export async function exercise(sdk, adapter) {
     });
   }
   return observations;
+}
+
+/** Negative controls remove one SDK capture comparison at a time. Each run must
+ * fail at resolve itself before the raw provider guard can hide the omission. */
+export async function registryControls(sdk, adapter) {
+  const outcomes = {};
+  for (const [name, field] of [['network', 'network'], ['epoch', 'epoch'], ['permissions', 'wallet']]) {
+    class OmittedCaptureDimension extends sdk.WalletSessionRegistry {
+      constructor(capture, options) {
+        let first;
+        super(() => { const current = capture(); first ??= current; return { ...current, [field]: first[field] }; }, options);
+      }
+    }
+    await assert.rejects(() => exercise({ ...sdk, WalletSessionRegistry: OmittedCaptureDimension }, adapter),
+      error => error.message.includes('[' + name + '] Missing expected exception'),
+      'Omitting ' + name + ' must fail at isolated resolve');
+    outcomes[name] = 'REJECTED_AT_RESOLVE';
+  }
+  return outcomes;
 }

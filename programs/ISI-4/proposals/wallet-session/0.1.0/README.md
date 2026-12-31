@@ -7,7 +7,7 @@ The [executable source fixtures](../../../../../infra/payments/wallet-session/RE
 | ID | Scenario and acceptance |
 | --- | --- |
 | SES-01 | For send, receive, return and authenticated relay acknowledgement, switch A→B on the same chain after the last network read or during approval. No effect reaches B and no stale A effect dispatches. Unchanged controls execute once. |
-| SES-02 | Change the network, concrete permission manager or profile epoch, including A→B→A. Refuse stale effects. Bind the exact transport scheme, host and port separately from the canonical permission hostname. |
+| SES-02 | Change only the network, concrete permission manager or profile epoch per case. Restore the original wallet and manager after A→B→A while retaining the advanced epoch. Require rejection at resolution before effect guards. Bind the exact transport scheme, host and port separately from the canonical permission hostname. |
 | SES-03 | Lose a receive response after credit and change profile. Preserve one original credit, send no replacement, and acknowledge only after original-profile rebind and credit verification. Changing profile between credit and return prevents the return. |
 | SES-04 | Reuse a token without renewing its five-minute admission lifetime. Refuse a fresh admission after expiry. An already admitted unchanged context may finish a delayed permission or raw effect result; a context change still prevents the next effect. |
 | SES-05 | Keep ordinary calls working for a legacy provider. Requesting optional binding fails as typed unsupported before effects and is reported separately from passing binding support. |
