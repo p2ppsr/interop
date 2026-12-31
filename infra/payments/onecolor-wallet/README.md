@@ -58,6 +58,26 @@ Case 06 compares the published Wallet Toolbox client 3.1.0 to the supplied archi
 
 Receipts include versions, driver digests and observed counts. The verifier also recognizes the complete earlier driver and lock combinations from [the initial replay](https://github.com/p2ppsr/interop/tree/7d6c7735e848f3112d808f24f1970f9b0b013536/infra/payments/onecolor-wallet) and rejects combinations of old and current pins. The verifier recomputes verdicts from those observations. A valid receipt can contain failures. These records provide local reproducibility, without attesting a signed distribution build, real balances, or third-party conformance.
 
+### Compare the installed wallet bindings with two candidate packages
+
+The [offline comparison](compare-bindings.mjs) exercises [bindings.mjs](bindings.mjs) twice per dependency set. It first uses the wallet lock with SDK 4.4.0 and Wallet Toolbox client 3.1.0. A second installation replaces only those packages with reviewed local archives. The comparison checks the archive names, versions, SHA-256 digests and dependency declarations before installation. A change to the dependency graph requires separate review.
+
+Use Node 24.22.1 with a populated npm cache for [the wallet lock](package-lock.json), a writable private temporary directory and network access disabled. The runner uses `npm ci --offline --ignore-scripts` in disposable directories. Set `STACK` to a TS Stack checkout containing commit `dccee0c7120e72ceb172d6f2c6d0e6fe20ebfd88` for the pinned [color overlay source](../onecolor/provider.mjs). Set `RECEIPT` to a new private path. Supply trusted version numbers and lowercase SHA-256 digests recorded independently of the archives and receipt.
+
+```sh
+compare=infra/payments/onecolor-wallet/compare-bindings.mjs
+node "$compare" "$STACK" "$RECEIPT" \
+  "$SDK_TGZ" "$SDK_VERSION" "$SDK_SHA256" \
+  "$TOOLBOX_TGZ" "$TOOLBOX_VERSION" "$TOOLBOX_SHA256"
+node "$compare" --verify "$RECEIPT" \
+  "$SDK_VERSION" "$SDK_SHA256" "$TOOLBOX_VERSION" "$TOOLBOX_SHA256"
+node --test test/onecolor-compare-bindings.test.mjs
+```
+
+Each fresh process issues 100 synthetic units, transfers 29 and returns nine. The receipt records sender and recipient balances after both actions. The verifier recomputes each verdict against the expected pairs `[71, 29]` and `[80, 20]` and checks both lock identities and the driver digests. Missing dependencies, archive mismatches or an interrupted driver stop collection. Preserve the error and use a new output path for a retry.
+
+This `LAB_SELF_TEST_ONLY` comparison covers the local wallet bindings. The application adapters, [five component lanes](../onecolor/release.mjs), production services and signed wallet builds require separate evidence.
+
 ### Optional recovery adapters
 
 Each side may add a `recovery` object to its local manifest. Set `path` to a trusted standalone ES module outside the public workspace, `sha256` to its reviewed digest and `imports` to the list of additional, revision-bound application modules it needs. The loader exposes these as `app.recoveryImports[path]`. The local binding runs with the same privileges as the replay. Review the implementation and every transitive input before running it.

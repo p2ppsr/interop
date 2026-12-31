@@ -76,3 +76,45 @@ candidate profile must independently match the same expected attempts.
 The lab uses synthetic identities, no-input funding parents, local IndexedDB
 fixtures and loopback HTTP. These checks grant no release or conformance
 credit. They cover neither live payments nor deployed vendor clients.
+
+## Compare a new package set
+
+Use [compare.mjs](compare.mjs) to compare the historical client controls with
+an independently pinned SDK, Wallet Toolbox client and Message Box client.
+This supplementary TypeScript check keeps the original 4.4.0 comparison and
+the Rust controls separate. The checker uses the same pinned relay ID
+validation and synthetic funding rules. It requires a trusted local TS
+Stack checkout, cached dependencies for both lanes and the repository
+Node version. Supply an exact stable version and an independent SHA-256
+for each tarball. Repeat with a new output directory for each package set.
+
+```sh
+driver=infra/payments/packed-candidate/compare.mjs
+node "$driver" "$STACK" "$NEW_DIR" \
+  "$SDK" "$SDK_VERSION" "$SDK_SHA" \
+  "$TOOLBOX_CLIENT" "$TOOLBOX_VERSION" "$TOOLBOX_SHA" \
+  "$MESSAGE_CLIENT" "$MESSAGE_VERSION" "$MESSAGE_SHA"
+node "$driver" --verify "$NEW_DIR" \
+  "$SDK_VERSION" "$SDK_SHA" "$TOOLBOX_VERSION" "$TOOLBOX_SHA" "$MESSAGE_VERSION" "$MESSAGE_SHA"
+node --test test/payment-packed-components.test.mjs
+```
+
+The control uses the original 4.3.0 and 4.2.2 SDK locks. The other lane
+substitutes the three checked archives in disposable copies. A changed
+dependency contract requires review. Each lane exercises primary selection
+after reopening, spending an existing receipt and an interrupted delivery.
+The published control retains the earlier two advertisement attempts.
+The candidate uses [four independent advertisement attempts](advertisement.mjs).
+An inactive entry on an earlier page permits reuse of the sole matching
+advertisement. An extra spendable entry absent from discovery requires
+an explicit unresolved result. Neither case permits a new funding request,
+including during a lookup outage.
+
+The control and candidate therefore have different denominators.
+The control retains its expected failures. A complete comparison includes
+each raw report and an independently verifiable `comparison.json` bound
+to the package set and drivers. A changed outcome stops comparison and
+leaves available reports for investigation. This check runs only against
+local IndexedDB and loopback fixtures. The installed wallet, Rust peer,
+live discovery and relay deployments require separate evidence. See also
+the [1Color wallet comparison](../onecolor-wallet/README.md#compare-the-installed-wallet-bindings-with-two-candidate-packages).
