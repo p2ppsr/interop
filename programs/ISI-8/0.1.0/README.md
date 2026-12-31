@@ -24,6 +24,8 @@ The [BSV Browser source tests](../../../infra/payments/onecolor-browser/README.m
 
 The [additional archive runs](../../../infra/payments/onecolor/README.md#optional-profile-signature-and-invoice-funding-observations) cover portions of V014, V019 and V020 beyond the original component map. They keep the eight static A.141a scripts separate from a synthetic live processing profile. Neither result completes the blocked processor or revision-profile groups.
 
+The optional [wallet-session extension](../../ISI-4/proposals/wallet-session/0.1.0/README.md) registers profile-change and admission-lifetime scenarios for ISI-4 and ISI-8 clients. Its executable source helpers exercise shared BRC-100 effects only; they provide no token, overlay or native acceptance result.
+
 ## Conditions for scored execution
 
 1. Admit the exact binaries, platform, source or archive digests, configured trust policy, handlers, service identities and execution environment under [governance](../../../GOVERNANCE.md). Build an inventory of declared wallet roles and execute both directions. Retain a reason for each unsupported capability. Missing artifacts or unavailable devices remain blocked.
