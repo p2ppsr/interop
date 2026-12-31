@@ -1,0 +1,62 @@
+{
+  "id": "ISI-4-ISI-8-wallet-session@0.1.0",
+  "status": "PROPOSED",
+  "origin": "laboratory-profile",
+  "claim": "LAB_SELF_TEST_ONLY",
+  "programs": [
+    "ISI-4",
+    "ISI-8"
+  ],
+  "networkBoundary": "local-source-fixtures-no-network",
+  "vectors": [
+    {
+      "id": "SES-01",
+      "cases": [
+        "control-send",
+        "final-network-read-send",
+        "approval-resume-send",
+        "control-receive",
+        "final-network-read-receive",
+        "approval-resume-receive",
+        "control-return",
+        "final-network-read-return",
+        "approval-resume-return",
+        "control-acknowledgment",
+        "final-network-read-acknowledgment",
+        "approval-resume-acknowledgment"
+      ]
+    },
+    {
+      "id": "SES-02",
+      "cases": [
+        "network",
+        "epoch",
+        "epoch-roundtrip",
+        "permissions",
+        "exact-origin"
+      ]
+    },
+    {
+      "id": "SES-03",
+      "cases": [
+        "one-credit-after-uncertain-write",
+        "return-after-credit-profile-change"
+      ]
+    },
+    {
+      "id": "SES-04",
+      "cases": [
+        "ttl-no-renewal",
+        "ttl-expired-next-invocation",
+        "ttl-delayed-permission",
+        "ttl-inflight-result"
+      ]
+    },
+    {
+      "id": "SES-05",
+      "cases": [
+        "legacy-unsupported"
+      ]
+    }
+  ]
+}
