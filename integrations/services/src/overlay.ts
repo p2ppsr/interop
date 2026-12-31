@@ -6,7 +6,7 @@ import OverlayExpress from '@bsv/overlay-express'
 import { Transaction, PushDrop } from '@bsv/sdk'
 import { GASP } from '@bsv/gasp'
 import { OverlayGASPRemote } from '@bsv/overlay/GASP/OverlayGASPRemote.ts'
-import { LabOverlayGASPStorage } from './gasp-storage.js'
+import { createGASPStorage } from './gasp-storage.js'
 import IdentityTopicManager from '../vendor/identity/IdentityTopicManager.js'
 import identityLookup from '../vendor/identity/IdentityLookupServiceFactory.js'
 
@@ -91,7 +91,7 @@ export async function syncPeer(destination: any, sourceOrigin: string, topic = '
   }
   const engine = destination.node.engine
   const previous = await engine.storage.getLastInteraction(sourceOrigin, topic)
-  const gasp = new GASP(new LabOverlayGASPStorage(topic, engine), new OverlayGASPRemote(endpoint, topic, transport), previous, '[TPNIL GASP]', true, true)
+  const gasp = new GASP(createGASPStorage(topic, engine), new OverlayGASPRemote(endpoint, topic, transport), previous, '[TPNIL GASP]', true, true)
   await gasp.sync(endpoint, 1000)
   if (gasp.lastInteraction > previous) await engine.storage.updateLastInteraction(sourceOrigin, topic, gasp.lastInteraction)
 }

@@ -66,3 +66,44 @@ Each side may add a `recovery` object to its local manifest. Set `path` to a tru
 - `attachReceiptStore({app, wallet, observe})` connects the application's read path to the controlled store. `observe()` returns the original `txid`, insertion `receipt`, effective `credit` and signed Atomic BEEF `tx`. A break before credit requires a second attempt. A break after credit requires no second internalization. Both outcomes require one effective credit, one deposit and no new signature.
 
 Without these hooks the fixture exercises the adapter's default APIs. A lost transfer code or an unresolved pre-credit interruption remains visible in the result.
+
+## Transfer and invoice observations
+
+**LAB_SELF_TEST_ONLY.** The [paired verifier](transfer-invoice.mjs) checks
+a fixed-supply transfer followed by an invoice payment in the opposite
+direction. The original recipient must recognize the first receipt after
+spending its output. Correct balances alone cannot establish that outcome.
+This supplement adds no scored vectors.
+
+Run the [synthetic tests](../../../test/onecolor-transfer-invoice.test.mjs)
+from the repository root. They need only Node.js.
+
+```sh
+node --test test/onecolor-transfer-invoice.test.mjs
+```
+
+For recorded observations, freeze the profile before the exercise. The
+profile specifies the three source revisions, dependency versions, supply,
+transfer amount and payment amount. All three amounts are positive integers.
+Each transfer and payment must leave positive change. The test file gives
+a complete example of the profile and observations.
+
+An adapter records two fresh trials in one JSON array. The left wallet
+issues first and the right wallet issues second. Each trial supplies the
+issuance, transfer, invoice marker and payment transaction identifiers.
+The observer records actual balances, wallet import counts, payment
+submissions, settlement, input outpoints and both overlay answer sets.
+The sender keeps transfer output one. The recipient spends transfer output
+zero and marker output zero. Payment output zero pays the invoice and
+output one holds the remaining units.
+
+```sh
+node infra/payments/onecolor-wallet/transfer-invoice.mjs "$PROFILE" "$OBSERVATIONS"
+```
+
+A valid trial with an unresolved prior receipt receives a FAIL verdict
+even if the final balance is correct. The command prints both verdicts and
+exits unsuccessfully if either recipient fails. A malformed observation or inconsistent
+transaction history fails verification. External observers remain responsible
+for signature, transaction, provenance and execution evidence. This checker
+cannot establish those facts from a summary.
