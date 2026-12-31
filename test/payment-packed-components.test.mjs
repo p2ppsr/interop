@@ -28,6 +28,7 @@ function fixtures(candidate) {
     fallback.relay = digest(notice.drivers['relay.mjs']);
     if (packed) {
       funded.sdk = candidate.sdk.version;
+      anointment.lockSha256 = fallback.lockSha256 = digest(notice.lockBytes);
       anointment.client = fallback.client = { name: candidate.message.name, sha256: candidate.message.sha256 };
       delete anointment.completed;
       anointment.version = candidate.message.version;
@@ -99,5 +100,33 @@ test('a rehashed extra credit, repeated funding request, false reuse, missing pa
     mutate(report.attempts);
     report.attemptsSha256 = hashJson(report.attempts);
     assert.throws(() => receipt(current, trials));
+  }
+});
+
+test('each candidate notice report binds its own SDK dependency lock', () => {
+  const ordinary = fixtures(current);
+  for (const sdkVersion of ['4.5.0', '4.5.1']) {
+    const alternative = pins(sdkVersion, 'd'.repeat(64), ...args.slice(2));
+    const changedSdk = fixtures(alternative);
+    for (const name of ['anointment', 'fallback']) {
+      const pristine = ordinary.candidate[name];
+      assert.deepEqual(pristine.client, changedSdk.candidate[name].client);
+      assert.notEqual(pristine.lockSha256, changedSdk.candidate[name].lockSha256);
+      const missing = { ...pristine };
+      delete missing.lockSha256;
+      for (const report of [
+        missing,
+        { ...pristine, lockSha256: '0'.repeat(64) },
+        changedSdk.candidate[name]
+      ]) {
+        const trials = fixtures(current);
+        trials.candidate[name] = report;
+        assert.throws(() => receipt(current, trials), /notice dependency lock/);
+        const record = receipt(current, fixtures(current));
+        record.payload.results.candidate.reports[name] = report;
+        record.sha256 = hashJson(record.payload);
+        assert.throws(() => verify(record, current), /notice dependency lock/);
+      }
+    }
   }
 });

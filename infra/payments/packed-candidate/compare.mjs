@@ -55,7 +55,15 @@ export function project(lane, candidate) {
       const integrity = 'sha256-' + Buffer.from(sha256, 'hex').toString('base64');
       Object.assign(lock.packages['node_modules/' + name], { version, integrity, resolved });
     }
-    if (lane === 'notice') drivers['advertisement.mjs'] = read('advertisement.mjs');
+    if (lane === 'notice') {
+      drivers['advertisement.mjs'] = read('advertisement.mjs');
+      const name = 'fallback.mjs';
+      const original = drivers[name].toString();
+      const anchor = "driver: digest(read('fallback.mjs')), relay:";
+      assert.equal(original.split(anchor).length, 2, 'Review the changed notice report');
+      drivers[name] = Buffer.from(original.replace(anchor,
+        "lockSha256: digest(read('package-lock.json')), " + anchor));
+    }
     if (lane === 'storage') {
       const name = 'verify-funded.mjs';
       const original = drivers[name].toString();
@@ -114,9 +122,10 @@ export function receipt(candidate, trials) {
         assert.equal(observed.lockSha256, lock);
         if (name === 'funded') assert.equal(observed.sdk, packed ? candidate.sdk.version : ref.sdk);
       } else {
+        if (packed) assert.equal(observed.lockSha256, lock, name + ' changed notice dependency lock');
         if (packed && name === 'anointment') {
           assert.deepEqual(Object.keys(observed).sort(), ['attempts', 'attemptsSha256', 'claim', 'client',
-            'driver', 'externalRequests', 'schema', 'version']);
+            'driver', 'externalRequests', 'lockSha256', 'schema', 'version']);
           assert.equal(observed.driver, drivers['advertisement.mjs']);
           assert.equal(observed.schema, 'tpnil-advertisement-reuse@1');
           assert.equal(observed.version, pack.version);
