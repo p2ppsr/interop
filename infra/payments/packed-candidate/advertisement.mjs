@@ -90,5 +90,5 @@ for (const repetition of [1, 2]) {
   for (const ambiguous of [false, true]) attempts.push(await exercise(MessageBoxClient, repetition, ambiguous));
 }
 const report = { claim: 'LAB_SELF_TEST_ONLY', schema: 'tpnil-advertisement-reuse@1', client, version,
-  driver: digest(read('advertisement.mjs')), externalRequests, attempts, attemptsSha256: hashJson(attempts) };
+  driver: digest(read('advertisement.mjs')), lockSha256: digest(read('package-lock.json')), externalRequests, attempts, attemptsSha256: hashJson(attempts) };
 writeFileSync(file, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });

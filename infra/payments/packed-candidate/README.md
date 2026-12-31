@@ -113,7 +113,12 @@ including during a lookup outage.
 The control and candidate therefore have different denominators.
 The control retains its expected failures. A complete comparison includes
 each raw report and an independently verifiable `comparison.json` bound
-to the package set and drivers. A changed outcome stops comparison and
+to the package set and drivers. Each candidate notice report also records
+its own dependency-lock SHA-256, including the SDK archive identity and
+transitive dependencies. The verifier checks each report against the
+projected candidate lock before accepting a comparison assembled from
+separate reports. Historical controls retain their original reports.
+A changed outcome stops comparison and
 leaves available reports for investigation. This check runs only against
 local IndexedDB and loopback fixtures. The installed wallet, Rust peer,
 live discovery and relay deployments require separate evidence. See also
