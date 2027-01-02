@@ -10,6 +10,8 @@
 
 ## Unreleased
 
+- Add the optional [ISI-4 reader consent exercise 0.1.0](programs/ISI-4/proposals/reader-consent/0.1.0/README.md) with separate read and purchase decisions, interrupted recovery and offline replay. No historical requirement changes.
+
 - Add the optional PAY-04 [routing replay observer 2.0.0](docs/payment-journeys.md#verify-an-already-credited-payment-after-restart) for credited payments, signed receipts and concurrent notice replacements. The v1 observer and earlier results remain unchanged.
 
 - Propose the optional ISI-4 wallet recovery profile 0.1.0 with seven replayable vectors spanning payments, permissions, storage and opt-in profile continuity. Add a signed synthetic fixture and an offline evaluator. Existing program selection, payment inventory and results remain unchanged. No migration is required.
