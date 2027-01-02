@@ -54,6 +54,10 @@ PASS requires every applicable mandatory vector to execute successfully in two c
 | ISI-1 | The miner tier follows the joined transaction path of [ISI-1 decision 0002](../../ISI-1/decisions/0002-executable-profiles.md). Here the processor's own blockchain notifications drive the announcements to Merkle Service, so that path runs end to end without a laboratory publisher. ISI-1 results and evidence are unchanged. |
 | ISI-2 | The overlay tier ends in a BRC-22 submission. The [BRC-22 submit boundary vectors](../proposals/brc22-submit-boundary/0.1.0/README.md) define V012 and are proposed as inputs to ISI-2 V002 and V006. |
 
+## Proposals
+
+[Topic interest between a host and a delivery edge](../proposals/topic-interest/0.1.0/README.md) proposes one further draft vector: how the edge learns which topics a host needs. Its text is proposed as BRC-223 and is not merged. It changes no vector of this version.
+
 ## Evidence
 
 | Evidence | Plans | Journal |

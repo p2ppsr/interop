@@ -277,3 +277,22 @@ node bin/tpnil.mjs run-component-qualification \
   infra/plans/multicast-listener-nack-repair.json ws/shard-listener \
   out/multicast-listener-nack-repair independent-operator
 ```
+
+### Topic interest (proposal)
+
+Six plans back the [topic interest proposal](../programs/ISI-5/proposals/topic-interest/0.1.0/README.md). They need Go 1.27.4 and no Docker; the vector plans also need Node.js, and `interest-relay-netns.json` needs unprivileged user namespaces.
+
+| Plan | Repository | Commit |
+| --- | --- | --- |
+| `multicast-interest-vectors-reference.json`, `multicast-interest-vectors-independent.json` | `lightwebinc/multicast-test` | `6daed9e462aa46f4d5f22b417b8016beb4609b17` |
+| `multicast-interest-protocol.json` | `lightwebinc/shard-common` | `4d28925a9af464e95ffc50664e5e5bb1e3cfbb9e` |
+| `overlay-bridge-interest-announcer.json` | `lightwebinc/overlay-bridge` | `e2c9cd208c6d75204d4f59a3bc72d1628eb60a18` |
+| `interest-relay.json`, `interest-relay-netns.json` | `lightwebinc/interest-relay` | `08c012e89c88a1125369a67d3b6201930de674f7` |
+
+```sh
+git clone https://github.com/lightwebinc/shard-common.git ws/shard-common
+git -C ws/shard-common checkout 4d28925a9af464e95ffc50664e5e5bb1e3cfbb9e
+node bin/tpnil.mjs run-component-qualification \
+  infra/plans/multicast-interest-protocol.json ws/shard-common \
+  out/multicast-interest-protocol independent-operator
+```
