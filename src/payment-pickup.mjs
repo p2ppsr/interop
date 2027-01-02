@@ -37,15 +37,19 @@ function snapshot(value) {
   return { trace, traceSha256: hashJson(trace) };
 }
 
-function inspect({ amount, pickup, receipt, ack }, trace) {
-  assert.deepEqual(Object.keys(trace ?? {}).sort(), fields, 'missing or unexpected observation');
-  const original = trace.original;
+function checkOriginal(original, amount) {
   assert.ok(original, 'missing original payment');
   assert.ok(typeof original.outpoint === 'string' && /^[a-f0-9]{64}:(0|[1-9][0-9]{0,9})$/.test(original.outpoint),
     'invalid outpoint');
   assert.ok(Number(original.outpoint.split(':')[1]) <= 0xffffffff, 'invalid output index');
   assert.ok(typeof original.scope === 'string' && /^[a-f0-9]{64}$/.test(original.scope), 'missing payment scope');
   assert.deepEqual(original, { outpoint: original.outpoint, amount, scope: original.scope }, 'wrong payment value or shape');
+}
+
+function inspect({ amount, pickup, receipt, ack }, trace) {
+  assert.deepEqual(Object.keys(trace ?? {}).sort(), fields, 'missing or unexpected observation');
+  const original = trace.original;
+  checkOriginal(original, amount);
   const { outpoint } = original;
   assert.ok(Number.isSafeInteger(trace.reviewedDebit) && trace.reviewedDebit >= amount, 'invalid approved total');
   assert.deepEqual(trace.debits, [trace.reviewedDebit], 'wallet debit differs from approval');
@@ -112,6 +116,44 @@ export async function runPaymentPickup(collect, { amount, pickup, receipt, ack }
   }
   const plan = { amount, pickup, receipt, ack };
   const report = { schema: 'tpnil-payment-pickup@1', claim: 'LAB_SELF_TEST_ONLY', plan, outcome: 'PASS' };
+  return observe(collect, report, inspect);
+}
+
+// Isolate recipient signatures from credit and conditional notice removal.
+// Fix the capability before collection. An empty inbox cannot identify it.
+export async function runReceiptPickup(collect, { amount, issuance }) {
+  if (!Number.isSafeInteger(amount) || amount <= 0 || !['unsupported', 'signed'].includes(issuance)) {
+    throw Error('Declare the amount and receipt capability before collection');
+  }
+  const report = {
+    schema: 'tpnil-receipt-pickup@1', claim: 'LAB_SELF_TEST_ONLY', plan: { amount, issuance }, outcome: 'PASS'
+  };
+  const result = await observe(collect, report, inspectReceipt);
+  if (result.outcome === 'PASS') result.receipt = issuance === 'signed' ? 'VERIFIED' : 'UNSUPPORTED';
+  return result;
+}
+
+function inspectReceipt({ amount, issuance }, trace) {
+  const original = trace?.original;
+  checkOriginal(original, amount);
+  const signed = issuance === 'signed';
+  const events = ['create', 'sign', 'deliver', 'credit'];
+  // Both writes require credit. Some wallets issue a receipt after cleanup.
+  if (!signed) events.push('ack');
+  else if (trace.events?.[events.length] === 'ack') events.push('ack', 'receipt');
+  else events.push('receipt', 'ack');
+  events.push('recheck', 'restart');
+  assert.deepEqual(trace.events, events, 'missing, repeated or out-of-order payment effect');
+  const read = {
+    verified: signed, state: signed ? 'received' : 'submitted', requiresPayment: false,
+    requiresDelivery: false, credits: [original], remaining: 0
+  };
+  // The explicit check and fresh client must agree. Neither causes a write.
+  assert.deepEqual(trace, { original, events, reads: [read, read] }, 'incorrect sender guidance, pickup or restart');
+}
+
+async function observe(collect, report, inspect) {
+  const { plan } = report;
   let raw;
   try {
     raw = await collect({ ...plan });

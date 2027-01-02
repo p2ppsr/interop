@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hashJson } from '../src/json.mjs';
-import { runPaymentPickup } from '../src/payment-pickup.mjs';
+import { runPaymentPickup, runReceiptPickup } from '../src/payment-pickup.mjs';
 import { UnsupportedRoute } from '../src/payment-routing.mjs';
 
 // LAB_SELF_TEST_ONLY. A single payment in a fresh, empty recipient wallet.
@@ -155,4 +155,64 @@ test('fail closed without exposing unexpected fields or hashing invalid data', a
     assert.ok(!JSON.stringify(result).includes('unrelated-marker'));
   }
   assert.equal(getterCalled, false);
+});
+
+const ordinary = { amount: 731, issuance: 'unsupported' };
+const signing = { amount: 731, issuance: 'signed' };
+
+function collected(verified) {
+  const events = ['create', 'sign', 'deliver', 'credit'];
+  if (verified) events.push('receipt');
+  events.push('ack', 'recheck', 'restart');
+  const reads = [0, 1].map(() => ({
+    state: verified ? 'received' : 'submitted', verified, requiresDelivery: false,
+    requiresPayment: false, credits: [{ ...payment }], remaining: 0
+  }));
+  return { original: { ...payment }, events, reads };
+}
+
+test('credit and relay cleanup can succeed without a signed receipt', async () => {
+  const result = await runReceiptPickup(() => collected(false), ordinary);
+  assert.equal(result.claim, 'LAB_SELF_TEST_ONLY');
+  assert.equal(result.outcome, 'PASS');
+  assert.equal(result.receipt, 'UNSUPPORTED');
+  assert.equal(result.traceSha256, hashJson(collected(false)));
+  assert.equal((await runReceiptPickup(() => collected(true), signing)).receipt, 'VERIFIED');
+  const cleanupFirst = collected(true);
+  cleanupFirst.events.splice(4, 2, 'ack', 'receipt');
+  assert.equal((await runReceiptPickup(() => cleanupFirst, signing)).receipt, 'VERIFIED');
+  assert.equal((await runReceiptPickup(() => collected(false), signing)).outcome, 'FAIL');
+  assert.equal((await runReceiptPickup(() => collected(true), ordinary)).outcome, 'FAIL');
+  const missing = () => { throw new UnsupportedRoute('No recipient adapter'); };
+  assert.equal((await runReceiptPickup(missing, ordinary)).outcome, 'BLOCKED');
+  await assert.rejects(runReceiptPickup(missing, { amount: 731 }), /capability/);
+});
+
+test('receipt checks preserve one original on both refresh and restart', async () => {
+  for (const index of [0, 1]) {
+    for (const patch of [
+      { state: 'unpaid' }, { state: 'received' }, { state: 'not_sent' }, { verified: true },
+      { requiresDelivery: true }, { requiresPayment: true }, { remaining: 1 }, { credits: [] },
+      { credits: [payment, payment] }, { credits: [{ ...payment, scope: hashJson('different recipient') }] },
+      { credits: [{ ...payment, outpoint: point.slice(0, -1) + '2' }] }, { credits: [{ ...payment, amount: 730 }] }
+    ]) {
+      const trace = collected(false);
+      Object.assign(trace.reads[index], patch);
+      const result = await runReceiptPickup(() => trace, ordinary);
+      assert.equal(result.outcome, 'FAIL');
+      assert.equal(result.trace, undefined);
+      assert.equal(result.traceSha256, hashJson(trace));
+    }
+    const invalid = collected(true);
+    invalid.reads[index].verified = false;
+    assert.equal((await runReceiptPickup(() => invalid, signing)).outcome, 'FAIL');
+  }
+  for (const event of ['create', 'sign', 'deliver', 'credit', 'ack', 'receipt']) {
+    const trace = collected(false);
+    trace.events.splice(-1, 0, event);
+    assert.equal((await runReceiptPickup(() => trace, ordinary)).outcome, 'FAIL');
+  }
+  const early = collected(true);
+  early.events.splice(3, 2, 'receipt', 'credit');
+  assert.equal((await runReceiptPickup(() => early, signing)).outcome, 'FAIL');
 });
