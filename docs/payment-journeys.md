@@ -152,6 +152,48 @@ unavailable capability. Missing, malformed or unexpected fields fail the
 check. Failures omit the supplied trace and retain its digest when
 available. Unexpected collector errors propagate.
 
+## Check pickup with and without a signed receipt
+
+The [PAY-04 receipt exercise](../infra/payments/peerpay-current/receipt.mjs)
+separates recipient credit, conditional notice removal and a signed statement.
+Both paths credit one original output and clear one notice. Only the signed
+path issues a free receipt. A changed signature must fail verification.
+
+| Recipient path fixed before the run | Receipt result | Sender on recheck and reopen |
+| --- | --- | --- |
+| Ordinary acceptance without receipt issuance | `UNSUPPORTED` | Submitted |
+| Acceptance with a verified signature | `VERIFIED` | Received |
+
+A missing receipt tells the sender neither whether the recipient issues receipts
+nor whether pickup succeeded. The sender has no reason to require another
+delivery or payment. The observer checks both reads, the original scope and
+amount, and the ordered effects. It rejects any repeated debit, delivery,
+credit or cleanup. A missing required signature fails the signed case. An
+unavailable collector records BLOCKED through `UnsupportedRoute`.
+
+Run the two cases in a dedicated process. Set `FRONTEND` to a trusted,
+lockfile-installed package directory with Message Box client 2.11.0 sharing
+SDK 4.6.0. The separate synthetic wallet fixture uses its existing lockfile.
+Keep the report and both lockfiles for replay.
+
+```sh
+npm ci --ignore-scripts --prefix infra/payments/peerpay-notice
+node infra/payments/peerpay-current/receipt.mjs "$FRONTEND"
+node --test test/payment-pickup.test.mjs
+```
+
+This self-test expects both named synthetic controls to pass. It prints
+the structured report and exits nonzero on a missing, failed or blocked
+control. The observer preserves each recorded outcome.
+
+The driver uses an in-memory relay and fresh clients over the retained
+journal and ledger. It projects sender status and retry requirements from
+SDK evidence. To check an application, pass a collector to `runReceiptPickup`
+that observes the actual sender state and actions. The
+[tests](../test/payment-pickup.test.mjs) show the trace format.
+These `LAB_SELF_TEST_ONLY` checks exercise no live relay, native UI or network
+acceptance. The separate pickup exercise above covers unmined spendability.
+
 ## Exercise authenticated PeerPay notices
 
 The [inbox recovery replay](../infra/payments/peerpay-inbox/README.md)
