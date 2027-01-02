@@ -182,6 +182,10 @@ node infra/payments/peerpay-current/receipt.mjs "$FRONTEND"
 node --test test/payment-pickup.test.mjs
 ```
 
+This self-test expects both named synthetic controls to pass. It prints
+the structured report and exits nonzero on a missing, failed or blocked
+control. The observer preserves each recorded outcome.
+
 The driver uses an in-memory relay and fresh clients over the retained
 journal and ledger. It projects sender status and retry requirements from
 SDK evidence. To check an application, pass a collector to `runReceiptPickup`

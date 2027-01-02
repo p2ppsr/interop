@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { hashJson } from '../src/json.mjs';
 import { runPaymentPickup, runReceiptPickup } from '../src/payment-pickup.mjs';
@@ -215,4 +216,25 @@ test('receipt checks preserve one original on both refresh and restart', async (
   const early = collected(true);
   early.events.splice(3, 2, 'receipt', 'credit');
   assert.equal((await runReceiptPickup(() => early, signing)).outcome, 'FAIL');
+});
+
+test('the SDK self-test prints both controls and exits nonzero on a failed or missing result', async () => {
+  const ordinaryResult = await runReceiptPickup(() => collected(false), ordinary);
+  const signedResult = await runReceiptPickup(() => collected(true), signing);
+  const failed = await runReceiptPickup(() => collected(false), signing);
+  const blocked = await runReceiptPickup(() => { throw new UnsupportedRoute('fixture'); }, ordinary);
+  const driver = new URL('../infra/payments/peerpay-current/receipt.mjs', import.meta.url);
+  const script = `import { emitReceiptSelfTest } from ${JSON.stringify(driver)};
+    emitReceiptSelfTest(JSON.parse(process.argv[1]));`;
+  for (const [attempts, status] of [
+    [[ordinaryResult, signedResult], 0],
+    [[ordinaryResult, failed], 1],
+    [[blocked, signedResult], 1],
+    [[ordinaryResult], 1],
+    [[signedResult, signedResult], 1]
+  ]) {
+    const child = spawnSync(process.execPath, ['--input-type=module', '-e', script, JSON.stringify({ attempts })]);
+    assert.equal(child.status, status, child.stderr.toString());
+    assert.deepEqual(JSON.parse(child.stdout), { claim: 'LAB_SELF_TEST_ONLY', attempts });
+  }
 });

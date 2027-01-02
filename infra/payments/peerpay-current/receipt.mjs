@@ -191,6 +191,20 @@ export async function collectReceipt(frontend, signed) {
   }
 }
 
+// This CLI tests a known pair of synthetic controls. Preserve the complete
+// observations even when a regression means the self-test cannot pass.
+export function emitReceiptSelfTest({ pins, attempts }) {
+  console.log(JSON.stringify({ claim: 'LAB_SELF_TEST_ONLY', pins, attempts }, null, 2));
+  const matches = (index, issuance, receipt) => {
+    const result = attempts?.[index];
+    return result?.plan?.issuance === issuance && result.outcome === 'PASS' && result.receipt === receipt;
+  };
+  if (!Array.isArray(attempts) || attempts.length !== 2 ||
+      !matches(0, 'unsupported', 'UNSUPPORTED') || !matches(1, 'signed', 'VERIFIED')) {
+    process.exitCode = 1;
+  }
+}
+
 if (import.meta.main) {
   const frontend = process.argv[2];
   assert.ok(frontend, 'Supply the installed package directory');
@@ -205,5 +219,5 @@ if (import.meta.main) {
     const collect = () => collectReceipt(frontend, issuance === 'signed');
     attempts.push(await runReceiptPickup(collect, { amount: 731, issuance }));
   }
-  console.log(JSON.stringify({ claim: 'LAB_SELF_TEST_ONLY', pins, attempts }, null, 2));
+  emitReceiptSelfTest({ pins, attempts });
 }
